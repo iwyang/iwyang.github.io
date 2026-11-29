@@ -1,5 +1,5 @@
 ---
-title: "智慧食堂走直连"
+title: "智慧食堂&&卡巴斯基走直连"
 slug: "be8ea9cd"
 description: ""
 date: 2026-03-04T22:39:20+08:00
@@ -16,7 +16,7 @@ shuoshuotags: ["技术"]
 
 **outboundTag (出站标签)**：选择 **`direct`**（这表示不走代理，直接连接）。
 
-**domain (域名)**：输入 `domain:sanxiacloud.com`。
+**domain (域名)**：输入 `domain:sanxiacloud.com`。（卡巴斯基 domain:kaspersky.com）
 
 **别名 (Alias)**：随便起个名字，比如 `智慧食堂直连`。
 
