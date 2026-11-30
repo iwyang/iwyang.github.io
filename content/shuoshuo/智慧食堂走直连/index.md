@@ -22,6 +22,8 @@ shuoshuotags: ["技术"]
 
 （卡巴斯基中国 domain:kaspersky.com.cn）
 
+（旧版本下载 domain:kaspersky-labs.com）
+
 **别名 (Alias)**：随便起个名字，比如 `智慧食堂直连`。
 
 其他选项（如 Port, Protocol 等）**保持为空**即可。
