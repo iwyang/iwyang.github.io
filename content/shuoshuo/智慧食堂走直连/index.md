@@ -12,13 +12,14 @@ categories: [""]
 shuoshuotags: ["技术"]
 ---
 
-智慧食堂走v2ray直连
+智慧食堂&&卡巴斯基走直连
 
 **outboundTag (出站标签)**：选择 **`direct`**（这表示不走代理，直接连接）。
 
 **domain (域名)**：输入 `domain:sanxiacloud.com`。
 
 （卡巴斯基 domain:kaspersky.com）
+
 （卡巴斯基中国 domain:kaspersky.com.cn）
 
 **别名 (Alias)**：随便起个名字，比如 `智慧食堂直连`。
