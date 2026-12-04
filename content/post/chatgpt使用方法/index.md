@@ -9,7 +9,7 @@ slug: 692a32c1
 date: 2023-03-05 20:21:02
 sticky:
 keywords:
-description:
+description: "整理ChatGPT使用中的几个要点，包括中转API代理地址填法、bwg无法使用的问题、设置定时任务和sed替换文本。"
 top_img:
 ---
 

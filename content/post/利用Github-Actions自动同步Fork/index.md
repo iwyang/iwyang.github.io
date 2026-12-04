@@ -10,7 +10,7 @@ slug: 12dd937c
 date: 2023-07-13 18:02:15
 sticky:
 keywords:
-description:
+description: "用 GitHub Actions 定时同步 Fork 与上游仓库保持一致，并自动备份上游的全部 Releases 到自己的仓库。"
 top_img:
 ---
 

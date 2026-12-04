@@ -1,5 +1,6 @@
 ---
 title: PS竖屏图片转横屏
+description: "记录三种PS竖屏图片转横屏方法，包括调整画布填充空白、套索选主体扩图、裁剪时勾选内容识别。"
 categories:
   - 技术
 tags:

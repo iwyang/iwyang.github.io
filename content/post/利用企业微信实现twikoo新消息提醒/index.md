@@ -9,7 +9,7 @@ slug: 9a366c6
 date: 2022-02-06 09:27:38
 sticky:
 keywords:
-description:
+description: "注册企业微信并创建自建应用，配合云函数实现 Twikoo 评论新消息的企业微信提醒与数据导出。"
 top_img:
 cover: false
 ---

@@ -1,5 +1,6 @@
 ---
 title: halo定时备份的方法
+description: "介绍Halo博客定时备份到QQ邮箱的方法，涵盖各系统邮件组件安装、附件大小限制修改和备份脚本配置。"
 categories:
   - 技术
 tags:

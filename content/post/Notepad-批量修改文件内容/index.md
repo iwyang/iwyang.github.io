@@ -10,7 +10,7 @@ slug: ef06a4ae
 date: 2022-07-13 17:43:13
 sticky:
 keywords:
-description:
+description: "用 Notepad++ 批量修改多个文件内容的简单方法：把待替换文件放进同一文件夹，打开其一执行查找替换即可一次改完。"
 top_img:
 ---
 

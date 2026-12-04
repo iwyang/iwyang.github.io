@@ -1,5 +1,6 @@
 ---
 title: hugo利用Github Actions自动构建博客
+description: "用GitHub Actions自动构建Hugo博客并通过FTP上传到服务器，涵盖部署密钥配置和vsftpd服务器搭建。"
 categories:
   - 技术
 tags:

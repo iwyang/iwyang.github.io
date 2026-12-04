@@ -10,7 +10,7 @@ slug: a4ea1c26
 date: 2023-06-22 15:15:15
 sticky:
 keywords:
-description:
+description: "用 Photoshop 修改图片中的文字并做出打印质感：内容识别填充原字、按样张调整字体，再加杂色与高斯模糊模拟印刷效果。"
 top_img:
 ---
 

@@ -1,5 +1,6 @@
 ---
 title: Excel如何随机排序&&换行
+description: "Excel 两个实用技巧：用 RAND 辅助列实现数据随机排序，以及自动换行、强制换行和公式换行三种单元格换行方法的区别与用法。"
 categories:
   - 技术
 tags:

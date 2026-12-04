@@ -1,5 +1,6 @@
 ---
 title: hexo版本升级
+description: "Hexo版本与插件升级的操作记录，强调升级前备份源文件，并给出升级后插件报错时的排查和退版本方法。"
 categories:
   - 技术
 tags:

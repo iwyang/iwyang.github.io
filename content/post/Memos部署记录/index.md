@@ -10,7 +10,7 @@ slug: d5e37958
 date: 2022-09-20 19:44:19
 sticky:
 keywords:
-description:
+description: "开源碎片笔记工具 Memos 的部署记录：Docker 两种安装方式、域名访问与 SSL 证书配置、证书自动续期和安卓快捷发送。"
 top_img:
 ---
 

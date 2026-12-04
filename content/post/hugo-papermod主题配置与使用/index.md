@@ -1,5 +1,6 @@
 ---
 title: Hugo Papermod主题配置与使用
+description: "记录Hugo PaperMod主题的基本操作与config.yml配置要点，包括导航设置、自定义模板和评论系统接入。"
 categories:
   - 技术
 tags:

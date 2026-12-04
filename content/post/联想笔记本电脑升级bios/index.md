@@ -1,5 +1,6 @@
 ---
 title: 联想笔记本电脑升级bios
+description: "联想小新 700 升级 BIOS 的步骤记录，包括查找驱动、安装新版 BIOS 以及升级后的问题处理。"
 categories:
   - 技术
 tags:

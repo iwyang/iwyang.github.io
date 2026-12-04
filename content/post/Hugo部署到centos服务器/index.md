@@ -1,5 +1,6 @@
 ---
 title: Hugo部署到centos服务器
+description: "把 Hugo 博客部署到 CentOS 8：安装 Git 与 Nginx、创建 git 用户、上传 SSH 公钥，并配置钩子实现推送部署。"
 categories:
   - 技术
 tags:

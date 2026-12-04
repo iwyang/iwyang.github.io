@@ -1,5 +1,6 @@
 ---
 title: Excel表格调整分页打印内容
+description: "通过分页预览拖动蓝色分页线，自由调整 Excel 表格每页的打印范围，最后用打印预览确认效果，解决打印分页不合心意的问题。"
 categories:
   - 技术
 tags:

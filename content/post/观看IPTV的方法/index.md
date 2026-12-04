@@ -9,7 +9,7 @@ slug: bf1a1de4
 date: 2022-04-11 21:32:56
 sticky:
 keywords:
-description:
+description: "观看 IPTV 的方法整理，包括查找直播源、格式转换，以及用工具检测并剔除失效的直播源。"
 top_img:
 cover: ../img/cover/iptv.jpg
 ---

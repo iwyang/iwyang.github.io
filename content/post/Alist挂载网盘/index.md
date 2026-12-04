@@ -11,7 +11,7 @@ slug: c6592a10
 date: 2024-04-06 17:19:21
 sticky:
 keywords:
-description:
+description: "记录 AList 的安装与使用：挂载本机磁盘、设置访客用户，再用 RaiDrive 把网盘挂到本地电脑配合 PotPlayer 播放。"
 top_img:
 typora-root-url: ./..
 ---

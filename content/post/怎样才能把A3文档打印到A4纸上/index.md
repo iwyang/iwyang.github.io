@@ -1,5 +1,6 @@
 ---
 title: 怎样才能把A3文档打印到A4纸上
+description: "把 A3 文档打印到 A4 纸上的方法，利用 Word 打印的按纸型缩放功能自动缩小页面适配纸张。"
 categories:
   - 技术
 tags:

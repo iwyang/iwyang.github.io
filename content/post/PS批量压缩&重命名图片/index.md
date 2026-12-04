@@ -1,5 +1,6 @@
 ---
 title: PS批量压缩&重命名图片
+description: "用 Photoshop 动作加批处理批量重命名和压缩图片的方法，并说明为何把重命名与压缩拆成两步分开做。"
 categories:
   - 技术
 tags:

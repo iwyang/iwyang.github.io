@@ -9,7 +9,7 @@ slug: 23a66736
 date: 2022-03-13 20:21:47
 sticky:
 keywords:
-description:
+description: "用命令行查看 Windows 10 与 Office 激活状态和剩余期限的方法，附 Office Tool Plus 安装说明。"
 top_img:
 cover: false
 typora-root-url: 

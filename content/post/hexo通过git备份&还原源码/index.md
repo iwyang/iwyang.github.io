@@ -1,5 +1,6 @@
 ---
 title: hexo通过git备份&还原源码
+description: "解决Hexo源文件只存本地易丢失的问题，介绍用git将源码备份到私人远程仓库并在需要时还原的方法。"
 categories:
   - 技术
 tags:

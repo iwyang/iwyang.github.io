@@ -1,5 +1,6 @@
 ---
 title: upptime-利用Github-Actions检测网站运行状态
+description: "利用Upptime和GitHub Actions搭建网站运行状态监测的记录，包含创建仓库、设置PAT令牌和配置运行的步骤。"
 categories:
   - 技术
 tags:

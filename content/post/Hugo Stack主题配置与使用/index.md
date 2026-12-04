@@ -1,5 +1,6 @@
 ---
 title: Hugo Stack主题配置与使用
+description: "Hugo 换用 Stack 主题的配置记录：主题克隆与子模块更新、文件名批量改成页面包、config 配置、默认模板和分类目录等设置。"
 categories:
   - 技术
 tags:

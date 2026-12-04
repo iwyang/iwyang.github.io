@@ -1,5 +1,6 @@
 ---
 title: 去掉试卷图片灰色背景的方法
+description: "汇总去掉试卷图片灰色背景的几种方法，包括浏览器工具、Word 与 WPS 调整，以及 PS 色阶去色处理。"
 categories:
   - 技术
 tags:

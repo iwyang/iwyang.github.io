@@ -7,7 +7,7 @@ slug: 313793f1
 date: 2022-06-28 23:18:14
 sticky:
 keywords:
-description:
+description: "几种求阴影部分面积的题型解法记录，涉及相似三角形、图形拼接，以及圆柱斜切求体积的补形思路。"
 top_img:   
 toc_number: false
 ---

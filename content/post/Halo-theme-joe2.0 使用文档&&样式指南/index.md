@@ -1,5 +1,6 @@
 ---
 title: Halo-theme-joe2.0 使用文档&&样式指南
+description: "Halo 博客 Joe2.0 主题的使用文档：安装更新与版本兼容说明，以及插入音乐、视频等多媒体内容和各种文本元素的样式用法。"
 categories:
   - 技术
 tags:

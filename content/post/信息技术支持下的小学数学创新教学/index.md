@@ -8,7 +8,7 @@ comments: true
 slug: 6d771a20
 date: 2020-06-26 16:56:10
 keywords:
-description:
+description: "探讨信息技术支持小学数学创新教学的论文：从工具支持等方面分析微课、直播课堂和多媒体在数学教学创新中的作用。"
 top_img:
 cover: false
 ---

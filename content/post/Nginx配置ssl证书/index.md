@@ -1,5 +1,6 @@
 ---
 title: Nginx配置ssl证书
+description: "给 Nginx 配置 SSL 证书的两种方案：阿里云免费 DV 证书申请，以及用 Certbot 获取 Let's Encrypt 证书。"
 categories:
   - 技术
 tags:

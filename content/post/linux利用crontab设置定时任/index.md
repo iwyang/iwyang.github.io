@@ -1,5 +1,6 @@
 ---
 title: linux利用crontab设置定时任务
+description: "Linux利用crontab设置定时任务的方法，包括更改服务器时区、查看编辑任务和常用时间表达式实例。"
 categories:
   - 技术
 tags:

@@ -1,5 +1,6 @@
 ---
 title: Win10 修改host文件的方法
+description: "在Win10中以管理员身份打开记事本修改host文件的方法，从开始菜单启动命令提示符到打开文件保存的步骤。"
 categories:
   - 技术
 tags:

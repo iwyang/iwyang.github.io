@@ -9,7 +9,7 @@ slug: 5b629e16
 date: 2022-02-04 09:20:42
 sticky:
 keywords:
-description:
+description: "记录Hexo Butterfly主题的安装升级与常用配置，包括Front-matter写法和Note、Tabs等标签外挂的用法。"
 top_img:
 cover: false
 ---

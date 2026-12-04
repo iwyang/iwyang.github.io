@@ -1,5 +1,6 @@
 ---
 title: hexo已使用插件备忘
+description: "备忘Hexo常用插件的安装配置，包括一键部署、本地搜索、站点地图sitemap和permalink转数字等功能。"
 categories:
   - 技术
 tags:

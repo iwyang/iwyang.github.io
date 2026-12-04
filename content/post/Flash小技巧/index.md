@@ -1,5 +1,6 @@
 ---
 title: Flash小技巧
+description: "记录 Flash 绘图小技巧：按住 Alt 拖动直线拉出尖点、绘图对象成组避免覆盖，以及线条与填充两种基本绘画对象的概念。"
 categories:
   - 技术
 tags:

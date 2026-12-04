@@ -1,5 +1,6 @@
 ---
 title: hexo利用Github Actions自动构建博客
+description: "用GitHub Actions自动构建Hexo博客的配置方法，包括生成SSH密钥、上传部署密钥和编写Workflow两种方案。"
 categories:
   - 技术
 tags:

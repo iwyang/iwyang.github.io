@@ -1,5 +1,6 @@
 ---
 title: 笔记本硬盘改移动硬盘&分区安装PE
+description: "笔记本换 SSD 后把旧机械硬盘改成移动硬盘的方法，并分区安装微 PE 方便装系统使用。"
 categories:
   - 技术
 tags:

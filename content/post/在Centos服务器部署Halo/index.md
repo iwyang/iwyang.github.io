@@ -1,5 +1,6 @@
 ---
 title: 在Centos服务器部署Halo
+description: "在 CentOS 服务器上部署 Halo 博客的教程，涵盖 JDK 安装、Java 环境变量配置与端口等注意事项。"
 categories:
   - 技术
 tags:

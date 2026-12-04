@@ -1,5 +1,6 @@
 ---
 title: 解决Github Port 443以及Port 22问题&&合并冲突问题&&codespaces
+description: "解决 GitHub 443 与 22 端口连接问题的方法，附 Git 中文路径显示与合并冲突自动化处理脚本。"
 categories:
   - 技术
 tags:

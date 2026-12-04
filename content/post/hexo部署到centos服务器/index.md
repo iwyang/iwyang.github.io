@@ -1,5 +1,6 @@
 ---
 title: hexo部署到centos服务器
+description: "将Hexo博客部署到CentOS 8服务器的完整步骤，包括本地安装Git与Node.js、配置SSH公钥和初始化站点。"
 categories:
   - 技术
 tags:

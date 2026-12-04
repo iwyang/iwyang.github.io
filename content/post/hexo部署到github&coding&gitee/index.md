@@ -1,5 +1,6 @@
 ---
 title: hexo部署到github&coding&gitee
+description: "记录Hexo博客多线部署到GitHub、Coding和Gitee的方法，从本地环境安装、SSH公钥配置到修改deploy参数。"
 categories:
   - 技术
 tags:

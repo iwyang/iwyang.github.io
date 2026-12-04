@@ -8,7 +8,7 @@ comments: true
 slug: b33dfdc7
 date: 2020-04-25 17:04:26
 keywords:
-description:
+description: "围绕微课的教学设计与制作展开的讨论，梳理微课兴起的背景、研究现状与设计制作要点。"
 top_img:
 cover: false
 toc_number: false

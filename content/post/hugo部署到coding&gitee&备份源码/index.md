@@ -1,5 +1,6 @@
 ---
 title: hugo部署到coding&备份源码
+description: "记录Hugo博客的本地搭建与部署，包括安装Git、配置SSH公钥、下载Hugo程序和创建配置站点。"
 categories:
   - 技术
 tags:

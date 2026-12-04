@@ -1,5 +1,6 @@
 ---
 title: Nginx开启目录浏览
+description: "在 CentOS 8 上为 Nginx 开启目录浏览功能：找到配置文件，在 server 段加入几行配置后重启服务，即可直接列出目录文件。"
 categories:
   - 技术
 tags:

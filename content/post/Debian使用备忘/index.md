@@ -1,5 +1,6 @@
 ---
 title: Debian使用备忘
+description: "服务器从 CentOS 换到 Debian 的备忘：更新报错处理、时区调整、PuTTY 保存登录、vi 异常、vsftpd 安装与端口开启。"
 categories:
   - 技术
 tags:

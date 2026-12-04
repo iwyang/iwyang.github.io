@@ -1,7 +1,7 @@
 ---
 title: "KOReader 自建进度同步与 Dropbox 全自动备份终极指南"
 slug: "f2d557e4"
-description: ""
+description: "在 VPS 上用 Docker 自建 KOReader 进度同步，解决 SQLite 权限报错，并用 Rclone 备份到 Dropbox。"
 date: 2026-02-26T22:57:28+08:00
 lastmod: 2026-02-26T22:57:28+08:00
 draft: false

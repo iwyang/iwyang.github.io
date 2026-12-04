@@ -1,5 +1,6 @@
 ---
 title: 用PC Logo画五环
+description: "用 PC Logo 的嵌套 repeat 命令画奥运五环的代码记录，来自一次青年教师考试的题目复盘。"
 categories:
   - 技术
 tags:

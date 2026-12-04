@@ -1,5 +1,6 @@
 ---
 title: Win10重装系统&清灰记录&整机&护眼
+description: "记录Win10重装系统全过程，包括进BIOS与PE、分区规划、原版与精简系统安装，以及笔记本清灰和常见问题处理。"
 categories:
   - 技术
 tags:

@@ -1,5 +1,6 @@
 ---
 title: AE学习笔记
+description: "整理 After Effects 常用操作：子工具快速切换、图层属性与关键帧快捷键、预览入出点控制、素材切割裁剪和帧标记方法。"
 categories:
   - 技术
 tags:

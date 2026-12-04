@@ -1,5 +1,6 @@
 ---
 title: 让PS支持.ico&webp格式
+description: "给 Photoshop 安装 ico 与 webp 插件的方法，让 PS 能打开、编辑并另存为这两种图片格式。"
 categories:
   - 技术
 tags:

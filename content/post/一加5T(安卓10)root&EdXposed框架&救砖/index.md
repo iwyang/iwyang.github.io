@@ -1,5 +1,6 @@
 ---
 title: 一加5T(安卓10)root&EdXposed框架&救砖&氧OS安装ColorOS的拨号程序
+description: "一加5T安卓10的Root与EdXposed框架安装记录，附防变砖的模块管理办法、救砖处理，以及氧OS安装ColorOS拨号程序的方法。"
 categories:
   - 技术
 tags:

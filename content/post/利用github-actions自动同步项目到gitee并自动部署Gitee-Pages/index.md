@@ -1,5 +1,6 @@
 ---
 title: 利用github Actions自动同步项目到gitee并自动部署Gitee Pages
+description: "通过 SSH 密钥配置 GitHub Actions，将项目自动同步到 Gitee，并部署 Gitee Pages 的完整步骤记录。"
 categories:
   - 技术
 tags:

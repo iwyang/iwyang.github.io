@@ -1,5 +1,6 @@
 ---
 title: Hexo迁移笔记
+description: "Hexo博客迁移笔记，记录更换电脑重装系统和更换服务器时重新安装Git、Node.js并配置SSH公钥的步骤。"
 categories:
   - 技术
 tags:

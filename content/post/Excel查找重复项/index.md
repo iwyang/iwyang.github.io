@@ -1,5 +1,6 @@
 ---
 title: Excel查找重复项
+description: "以 Excel 2019 为例，选中区域后用突出显示快速找出重复单元格，修改后高亮自动消失，适合快速排查表格中的重复数据。"
 categories:
   - 技术
 tags:

@@ -1,5 +1,6 @@
 ---
 title: Hugo迁移笔记
+description: "Hugo 博客迁移备忘：更换服务器、换电脑或重装系统后，如何备份源码、重新生成并配置 SSH 公钥，再把博客还原部署起来。"
 categories:
   - 技术
 tags:

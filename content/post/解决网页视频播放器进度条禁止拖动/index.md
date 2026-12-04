@@ -10,7 +10,7 @@ slug: 82f1bd2
 date: 2022-08-08 13:09:22
 sticky:
 keywords:
-description:
+description: "网页视频进度条禁止拖动时的解决办法，用浏览器开发者工具控制台代码设置播放速度或直接跳过。"
 top_img:
 ---
 

@@ -9,7 +9,7 @@ slug: 968db8c4
 date: 2022-03-17 23:06:45
 sticky:
 keywords:
-description:
+description: "系统学习Premiere Pro的笔记，记录源窗口入出点标记、标记点跳转、快速删音频和删除素材间空白等操作。"
 top_img:
 cover: ../img/cover/pr.jpg
 ---
