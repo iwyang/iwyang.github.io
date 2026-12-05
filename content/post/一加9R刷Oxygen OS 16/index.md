@@ -12,7 +12,7 @@ categories: ["技术"]
 tags: ["手机"]
 ---
 
- xda论坛上Oxygen OS 15下载链接没有了，问了几个AI，chatgp说4pad这个论坛上有，最终在telegram上找到了：[点击直达](https://t.me/bruce_roms)
+ xda论坛上Oxygen OS 15下载链接没有了，问了几个AI，chatgp说4pad这个论坛上有，最终在telegram上找到了Oxygen OS 16：[点击直达](https://t.me/bruce_roms)
 
 下载地址：[点击直达](https://drive.google.com/drive/folders/1HUq9tw_nvpRluUUenerGhkU9kLae7ex8)
 
