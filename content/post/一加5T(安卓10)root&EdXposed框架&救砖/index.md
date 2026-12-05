@@ -4,7 +4,7 @@ description: "一加5T安卓10的Root与EdXposed框架安装记录，附防变�
 categories:
   - 技术
 tags:
-  - tips
+  - 手机
 slug: a2a9d239
 date: 2020-07-10 10:34:25
 cover: false

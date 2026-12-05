@@ -9,7 +9,7 @@ toc: true
 weight: false
 image: ""
 categories: ["技术"]
-tags: ["AI", "Muse", "Github", "Hugo"]
+tags: ["AI", "Github", "Hugo"]
 ---
 
 ## 这篇文章是怎么来的
