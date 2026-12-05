@@ -1,7 +1,7 @@
 ---
 title: "一加9R刷Oxygen OS 16"
 slug: "be0baed7"
-description: ""
+description: "一加9R刷入Oxygen OS 16移植包的完整记录：9008线刷底包、解锁救砖、FastbootD刷机脚本，以及ReSukiSU root与隐藏环境配置。"
 date: 2026-12-05T20:03:48+08:00
 lastmod: 2026-12-05T20:03:48+08:00
 draft: false
