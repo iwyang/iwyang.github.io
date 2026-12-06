@@ -268,7 +268,13 @@ That's It!!
 
 还是安装`ReSukiSU v4.2.0-rc1 Spoofed (35107).apk`，隐藏Root也一样。
 
-### 常用 Fastboot 模式切换命令速查
+### 11. ColorOS 17部分设置
+
++ 卸载 `stdsp core`，安装软件不用安全检测
++ 双击空白锁屏：长按空白—桌面设置—打开`桌面空白处双击锁屏`
++ 搜索`息屏`，打开`锁屏时抬起亮屏`和`双击亮屏与息屏`
+
+### 12.常用 Fastboot 模式切换命令速查
 
 | 目标模式 | 当前状态 | 命令 |
 | :--- | :--- | :--- |
@@ -277,7 +283,7 @@ That's It!!
 | 回到传统 `Bootloader` | `fastbootd` 模式 | `fastboot reboot bootloader` |
 | 重启进入系统 | 任何 Fastboot 模式 | `fastboot reboot` |
 
-### readme.txt
+### 13.readme.txt
 
 ====================================================================
 
