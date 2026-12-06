@@ -12,4 +12,4 @@ categories: [""]
 shuoshuotags: ["技术"]
 ---
 
-  [LocalSend](https://localsend.org/) 是跨平台的局域网互传工具，支持 Windows、macOS、Linux 和 Android，走本地 Wi-Fi，速度通常能跑满局域网带宽，且不需要登录账号。电脑传手机文件很方便。
+  [LocalSend](https://github.com/localsend/localsend) 是跨平台的局域网互传工具，支持 Windows、macOS、Linux 和 Android，走本地 Wi-Fi，速度通常能跑满局域网带宽，且不需要登录账号。电脑传手机文件很方便。
