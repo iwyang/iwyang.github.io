@@ -643,6 +643,38 @@ if %ERRORLEVEL% EQU 0 (
 
 至此，这套坚如磐石、绝对幂等、涵盖手机与 PC 双平台的**真·极客闭环系统**已经完全确立。拿起设备安心阅读吧，剩下的繁杂代码，就交给服务器的齿轮去默默运转！
 
+## 附录：两套护眼样式 CSS 代码
+
+建议在 `styletweaks` 目录下新建两个独立的文件，方便日夜自由切换。
+
+### 方案 1：日间练习本/豆沙绿（浅色护眼）
+
+新建文件：`eye_care_green.css`
+
+```css
+html, body {
+    background-color: #C7EDCC !important; /* 经典豆沙绿 / 练习本护眼底色 */
+    color: #1A1A1A !important;            /* 深灰正文字体，保持阅读对比度 */
+}
+```
+
+*备选浅色系*：
+
+- 清新浅绿：`#CCE8CF`
+- 羊皮纸暖绿：`#D8E5D8`
+
+### 方案 2：夜间暗绿护眼（深色护眼）
+
+新建文件：`dark_green_mode.css`
+
+```css
+html, body {
+    background-color: #1B3320 !important; /* 深绿护眼底色，柔和不刺眼 */
+    color: #D8E6DC !important;            /* 柔和浅绿灰字体，不刺目 */
+}
+```
+
+
 ## 附录：win10 无法使用镜像网络模式
 
 win10 lstc2021无法使用镜像网络模式，解决方法：
