@@ -449,10 +449,16 @@ jobs:
             "eritpchy/FingerprintPay|FingerprintPay"
             "connectbot/connectbot|connectbot"
             "koreader/koreader|koreader"
-            "Dr-TSNG/ZygiskNext|ZygiskNext"
+            "LSPosed/ZygiskNext|ZygiskNext"
             "JingMatrix/LSPosed|LSPosed"
             "Xposed-Modules-Repo/com.y7.fingerpay|com.y7.fingerpay"
             "twoone-3/AdGuardHomeForRoot|AdGuardHomeForRoot"
+            "Xposed-Modules-Repo/com.luckyzyx.luckytool|luckytool" 
+            "MoonTechLab/Selene|Selene"
+            "henrypp/memreduct|memreduct"
+            "frknkrc44/HMA-OSS|HMA-OSS"  
+            "localsend/localsend|localsend"   
+            "HTryone/-typora-patcher|typora-patcher"
           )
 
           echo "正在获取各项目原作者发布时间..."
@@ -465,7 +471,7 @@ jobs:
             echo "$pub_date|$src|$alias" >> repo_list.txt
           done
 
-          # 核心修改：使用 -r 倒序排序（按时间从新到旧），确保最新的版本最先被处理并固定在顶部
+          # 使用 -r 倒序排序（按时间从新到旧），确保最新的版本最先被处理并固定在顶部
           sort -t'|' -k1,1 -r repo_list.txt -o repo_list_sorted.txt
           
           git config user.name "github-actions[bot]"
@@ -480,7 +486,9 @@ jobs:
             echo "正在处理 [$current_index/$total_items]: $alias"
             
             ORIGINAL_TAG=$(gh release view --repo "$src" --json tagName --jq .tagName)
-            NEW_TAG="${alias}-${ORIGINAL_TAG}"
+            # 兜底清理：移除别名开头可能误填的连字符，避免生成非法 Tag
+            SAFE_ALIAS="${alias#-}"
+            NEW_TAG="${SAFE_ALIAS}-${ORIGINAL_TAG}"
 
             if [ "$FORCE_SYNC" != "true" ]; then
               if gh release view "$NEW_TAG" > /dev/null 2>&1; then
@@ -490,7 +498,7 @@ jobs:
             fi
 
             # 清理旧版本
-            OLD_TAGS=$(gh release list --limit 100 --json tagName --jq ".[].tagName" | grep "^${alias}-" || true)
+            OLD_TAGS=$(gh release list --limit 100 --json tagName --jq ".[].tagName" | grep "^${SAFE_ALIAS}-" || true)
             for OLD_TAG in $OLD_TAGS; do
               gh release delete "$OLD_TAG" --yes --cleanup-tag 2>/dev/null || true
             done
@@ -527,7 +535,7 @@ jobs:
             echo "" >> release_notes.md
             echo "</details>" >> release_notes.md
 
-            # 核心修改：由于现在是最新的排在最前面，所以当 current_index 为 1 时打上 latest 标签
+            # 由于是最新的排在最前面，当 current_index 为 1 时打上 latest 标签
             LATEST_FLAG="--latest=false"
             if [ "$current_index" -eq 1 ]; then
               LATEST_FLAG="--latest"
