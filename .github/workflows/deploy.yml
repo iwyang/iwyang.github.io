@@ -31,7 +31,7 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          # 👇 锁定稳定版本，避免 latest 自动升级导致缺少 Dart Sass 报错
+          # 👇 使用最新 Hugo 版本，并在后续步骤安装 Dart Sass
           hugo-version: 'latest'
           extended: true
 
