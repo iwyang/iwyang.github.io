@@ -189,7 +189,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout develop
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: true
           fetch-depth: 0
@@ -206,7 +206,7 @@ jobs:
           extended: true
 
       - name: Cache Hugo resources
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cache/hugo_cache
@@ -240,7 +240,7 @@ jobs:
           commit_message: ${{ github.event.head_commit.message }}
 
       - name: Deploy to Server (Rsync)
-        uses: easingthemes/ssh-deploy@v5.1.0
+        uses: easingthemes/ssh-deploy@v6
         with:
           SSH_PRIVATE_KEY: ${{ secrets.SERVER_SSH_KEY }}
           ARGS: "-avzr --delete"
@@ -770,7 +770,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout master
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: true  # Fetch Hugo themes (true OR recursive)
           fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
@@ -782,7 +782,7 @@ jobs:
           extended: true
 
       - name: Cache Hugo resources
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cache/hugo_cache
@@ -836,7 +836,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout master
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: true  # Fetch Hugo themes (true OR recursive)
           fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
@@ -848,7 +848,7 @@ jobs:
           extended: true
           
       - name: Cache resources # 缓存 resource 文件加快生成速度
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: resources
          # 检查照片文件变化
@@ -900,7 +900,7 @@ jobs:
     deploy:
         runs-on: ubuntu-latest
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v7
               with:
                   submodules: true # clone submodules
                   fetch-depth: 0 # 克隆所有历史信息
@@ -913,7 +913,7 @@ jobs:
                   extended: true # hugo插件版 Stack主题 必须启用
 
             - name: Cache resources # 缓存 resource 文件加快生成速度
-              uses: actions/cache@v4
+              uses: actions/cache@v6
               with:
                   path: resources
                   # 检查照片文件变化
