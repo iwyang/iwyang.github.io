@@ -131,11 +131,22 @@ jobs:
         with:
           submodules: true  # Fetch Hugo themes (true OR recursive)
           fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
+          filter: blob:none
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: 'latest'
           extended: true
+
+      - name: Install Dart Sass
+        run: |
+          set -euo pipefail
+          LATEST_TAG=$(basename "$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/sass/dart-sass/releases/latest)")
+          echo "Installing Dart Sass ${LATEST_TAG}"
+          mkdir -p "$HOME/.local"
+          curl -fsSL "https://github.com/sass/dart-sass/releases/download/${LATEST_TAG}/dart-sass-${LATEST_TAG}-linux-x64.tar.gz" | tar -xz -C "$HOME/.local"
+          echo "$HOME/.local/dart-sass" >> "$GITHUB_PATH"
+          "$HOME/.local/dart-sass/sass" --version
 
       - name: Build Hugo
         run: hugo --gc --minify --logLevel info --buildFuture
@@ -176,6 +187,7 @@ jobs:
         with:
           submodules: true  # Fetch Hugo themes (true OR recursive)
           fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
+          filter: blob:none
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
@@ -189,6 +201,16 @@ jobs:
          # 检查照片文件变化
           key: ${{ runner.os }}-hugocache-${{ hashFiles('go.sum', 'config/_default/**') }}
           restore-keys: ${{ runner.os }}-hugocache-
+
+      - name: Install Dart Sass
+        run: |
+          set -euo pipefail
+          LATEST_TAG=$(basename "$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/sass/dart-sass/releases/latest)")
+          echo "Installing Dart Sass ${LATEST_TAG}"
+          mkdir -p "$HOME/.local"
+          curl -fsSL "https://github.com/sass/dart-sass/releases/download/${LATEST_TAG}/dart-sass-${LATEST_TAG}-linux-x64.tar.gz" | tar -xz -C "$HOME/.local"
+          echo "$HOME/.local/dart-sass" >> "$GITHUB_PATH"
+          "$HOME/.local/dart-sass/sass" --version
 
       - name: Build Hugo
         run: hugo --gc --minify --logLevel info --buildFuture
@@ -229,6 +251,7 @@ jobs:
               with:
                   submodules: true # clone submodules
                   fetch-depth: 0 # 克隆所有历史信息
+                  filter: blob:none
 
             - name: Setup Hugo
               uses: peaceiris/actions-hugo@v3
@@ -243,6 +266,16 @@ jobs:
                   # 检查照片文件变化
                   key: ${{ runner.os }}-hugocache-${{ hashFiles('go.sum', 'config/_default/**') }}
                   restore-keys: ${{ runner.os }}-hugocache-
+
+            - name: Install Dart Sass
+              run: |
+                set -euo pipefail
+                LATEST_TAG=$(basename "$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/sass/dart-sass/releases/latest)")
+                echo "Installing Dart Sass ${LATEST_TAG}"
+                mkdir -p "$HOME/.local"
+                curl -fsSL "https://github.com/sass/dart-sass/releases/download/${LATEST_TAG}/dart-sass-${LATEST_TAG}-linux-x64.tar.gz" | tar -xz -C "$HOME/.local"
+                echo "$HOME/.local/dart-sass" >> "$GITHUB_PATH"
+                "$HOME/.local/dart-sass/sass" --version
 
             - name: Build # 生成网页 删除无用 resource 文件 削减空行
               run: hugo --gc --minify --logLevel info --buildFuture
