@@ -338,7 +338,7 @@ git checkout -b develop
 git remote add origin git@github.com:iwyang/iwyang.github.io.git
 git add .
 git commit -m "备份源码"
-git push --force origin develop
+git push origin develop --force-with-lease
 ```
 
 ### 最终部署脚本
@@ -354,7 +354,7 @@ echo -e "\033[0;32mDeploying updates to gitee...\033[0m"
 git config --global core.autocrlf false
 git add .
 git commit -m "site backup"
-git push origin develop --force
+git push origin develop --force-with-lease
 ```
 
 ## 参考链接
