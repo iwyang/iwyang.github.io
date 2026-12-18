@@ -218,7 +218,7 @@ git init
 git remote add origin git@e.coding.net:iwyang/hugo/hugo.git
 git add .
 git commit -m "Add a new post"
-git push --force origin master
+git push --force-with-lease origin master
 ```
 
 ### 备份脚本
@@ -246,7 +246,7 @@ fi
 git commit -m "$msg"
 
 # Push source and build repos.
-git push origin master --force
+git push origin master --force-with-lease
 
 # Come Back up to the Project Root
 cd ..
@@ -271,7 +271,7 @@ git init
 git remote add origin git@gitee.com:iwyang/iwyang.git
 git add .
 git commit -m "Add a new post"
-git push origin master --force
+git push origin master --force-with-lease
 ```
 
 ### 备份hugo源码
@@ -283,7 +283,7 @@ git checkout -b backup
 git add .
 git commit -m "备份源码"
 git remote add origin git@gitee.com:iwyang/iwyang.git
-git push origin backup --force
+git push origin backup --force-with-lease
 ```
 
 ## 备份hugo源码
@@ -303,7 +303,7 @@ git init
 git add .
 git commit -m "备份源码"
 git remote add origin git@github.com:iwyang/hugo.git
-git push --force origin master
+git push --force-with-lease origin master
 ```
 
 ---
@@ -322,7 +322,7 @@ git config --global core.autocrlf false
 git add .
 git commit -m "备份源码"
 git remote add origin git@github.com:iwyang/hugo-backup.git
-git push origin master --force
+git push origin master --force-with-lease
 ```
 
 在部署脚本里也要作相应修改。
