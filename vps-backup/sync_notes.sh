@@ -9,11 +9,11 @@ WATCH_DIR="/root/Koreader"
 BLOG_DIR="/root/iwyang.github.io"        
 CONTENT_DIR="$BLOG_DIR/content/shuoshuo" 
 BACKUP_DIR="$BLOG_DIR/vps-backup"
-PROCESSED_LOG="$BLOG_DIR/.processed_notes.log"
+PROCESSED_LOG="/root/scripts/.processed_notes.log"
 PERL_ENGINE="/root/scripts/split_notes.pl"
 SERVICE_FILE="/etc/systemd/system/koreader-sync.service"
 
-mkdir -p "$WATCH_DIR" "$CONTENT_DIR"
+mkdir -p "$WATCH_DIR" "$CONTENT_DIR" "$(dirname "$PROCESSED_LOG")"
 touch "$PROCESSED_LOG"
 
 # --- 2. 自动释放 Perl 切割引擎 ---
