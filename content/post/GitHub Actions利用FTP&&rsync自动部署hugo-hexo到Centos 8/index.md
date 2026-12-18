@@ -196,7 +196,7 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          # 👇 锁定稳定版本，避免 latest 自动升级导致缺少 Dart Sass 报错
+          # 👇 使用最新 Hugo 版本，并在后续步骤安装 Dart Sass
           hugo-version: 'latest'
           extended: true
 
@@ -210,7 +210,14 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-hugo-
       - name: Install Dart Sass
-        run: sudo snap install dart-sass
+        run: |
+          set -euo pipefail
+          LATEST_TAG=$(basename "$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/sass/dart-sass/releases/latest)")
+          echo "Installing Dart Sass ${LATEST_TAG}"
+          mkdir -p "$HOME/.local"
+          curl -fsSL "https://github.com/sass/dart-sass/releases/download/${LATEST_TAG}/dart-sass-${LATEST_TAG}-linux-x64.tar.gz" | tar -xz -C "$HOME/.local"
+          echo "$HOME/.local/dart-sass" >> "$GITHUB_PATH"
+          "$HOME/.local/dart-sass/sass" --version
         
       - name: Build Hugo
         # 👇 核心修改：在这里加上了 --buildFuture，强制渲染刚发出来的“未来”文章
@@ -238,7 +245,6 @@ jobs:
           TARGET: "/var/www/blog/"
           EXCLUDE: "/.git/, /.github/"
           SSH_CMD_ARGS: "-o StrictHostKeyChecking=no"
-
 ```
 
 3. **推送代码，触发部署**：
