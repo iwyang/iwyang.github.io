@@ -22,8 +22,9 @@ jobs:
       - name: Checkout develop
         uses: actions/checkout@v4
         with:
-          submodules: recursive
+          submodules: true
           fetch-depth: 0
+          filter: blob:none
 
       - name: Git Configuration
         run: git config --global core.quotePath false
@@ -41,7 +42,7 @@ jobs:
           path: |
             ~/.cache/hugo_cache
             resources
-          key: ${{ runner.os }}-hugo-${{ hashFiles('go.sum') || hashFiles('hugo.*') }}
+          key: ${{ runner.os }}-hugo-${{ hashFiles('go.sum', 'config/_default/**') }}
           restore-keys: |
             ${{ runner.os }}-hugo-
       - name: Install Dart Sass
