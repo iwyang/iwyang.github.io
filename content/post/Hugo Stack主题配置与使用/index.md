@@ -528,10 +528,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout master
-        uses: actions/checkout@v2.3.4
+        uses: actions/checkout@v4
         with:
           submodules: true  # Fetch Hugo themes (true OR recursive)
           fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
+          filter: blob:none
           
       - name: Git Configuration
         run: |
@@ -541,21 +542,31 @@ jobs:
           git config --global core.ignorecase false 
           
       - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v2.5.0
+        uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: 'latest'
           extended: true
           
       - name: Cache resources # 缓存 resource 文件加快生成速度
-        uses: actions/cache@v2
+        uses: actions/cache@v4
         with:
           path: resources
          # 检查照片文件变化
-          key: ${{ runner.os }}-hugocache-${{ hashFiles('content/**/*') }}
+          key: ${{ runner.os }}-hugocache-${{ hashFiles('go.sum', 'config/_default/**') }}
           restore-keys: ${{ runner.os }}-hugocache-             
 
+      - name: Install Dart Sass
+        run: |
+          set -euo pipefail
+          LATEST_TAG=$(basename "$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/sass/dart-sass/releases/latest)")
+          echo "Installing Dart Sass ${LATEST_TAG}"
+          mkdir -p "$HOME/.local"
+          curl -fsSL "https://github.com/sass/dart-sass/releases/download/${LATEST_TAG}/dart-sass-${LATEST_TAG}-linux-x64.tar.gz" | tar -xz -C "$HOME/.local"
+          echo "$HOME/.local/dart-sass" >> "$GITHUB_PATH"
+          "$HOME/.local/dart-sass/sass" --version
+
       - name: Build Hugo
-        run: hugo -v --gc --minify
+        run: hugo --gc --minify --logLevel info --buildFuture
 
       - name: Deploy Hugo to gh-pages
         uses: peaceiris/actions-gh-pages@v3.8.0
@@ -568,14 +579,14 @@ jobs:
       - name: Deploy Hugo to Server
         uses: SamKirkland/FTP-Deploy-Action@4.3.0
         with:
-          server: 104.224.191.88
+          server: ${{ secrets.SERVER_HOST }}
           username: admin
           password: ${{ secrets.FTP_MIRROR_PASSWORD }}
           local-dir: ./public/
           server-dir: /var/www/speak/
 ```
 
-别人：
+别人（旧版参考示例）：
 
 ```yaml
 
