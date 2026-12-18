@@ -1,5 +1,5 @@
 baseURL      = "https://bore.vip/"
-languageCode = "zh-CN"
+locale = "zh-CN"
 theme = "hugo-theme-stack"
 title = "Bore's Notes"
 
