@@ -42,7 +42,7 @@ BEHIND_COUNT=$(git rev-list HEAD..origin/develop --count 2>/dev/null || echo 0)
 if [ "$BEHIND_COUNT" -gt 0 ]; then
     echo ""
     echo -e "${RED}❌ [危险拦截] 你的本地仓库落后于远程仓库 ${BEHIND_COUNT} 个提交！${NC}"
-    echo -e "${YELLOW}为了防止 --force 强推覆盖掉远程修改，已自动取消本次部署。${NC}"
+    echo -e "${YELLOW}为了防止覆盖远程修改（已启用 --force-with-lease 安全推送），已自动取消本次部署。${NC}"
     echo ""
     echo -e "👉 ${GREEN}请先运行你的 pull.sh，然后再重新部署。${NC}"
     echo ""
@@ -101,7 +101,7 @@ fi
 # 6. 尝试推送
 # ========================================================
 echo -e "${CYAN}正在推送至远程仓库...${NC}"
-if git push origin develop --force; then
+if git push origin develop --force-with-lease; then
     echo ""
     echo -e "${GREEN}✨ [成功] 博客已推送至 GitHub，同步完成！${NC}"
     echo -e "${GREEN}现在可以开始新的创作了。${NC}"
@@ -110,8 +110,8 @@ if git push origin develop --force; then
     exit 0
 else
     echo ""
-    echo -e "${RED}❌ [失败] 推送过程中出现错误。${NC}"
-    echo "请检查：1. 网络连接是否正常 2. 账号权限是否失效"
+    echo -e "${RED}❌ [安全拦截/失败] 推送被拒绝或出现错误（若远程有新提交，--force-with-lease 已安全阻止覆盖）。${NC}"
+    echo "请检查：1. 远程是否有新提交（若有请先运行 pull.sh 后再重新部署） 2. 网络连接是否正常 3. 账号权限是否失效"
     echo ""
     read -p "按回车键关闭窗口..."
     exit 1
