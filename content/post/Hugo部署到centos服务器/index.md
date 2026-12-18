@@ -287,7 +287,7 @@ fi
 git commit -m "$msg"
 
 # Push source and build repos.
-git push origin master --force
+git push origin master --force-with-lease
 
 # Come Back up to the Project Root
 cd ..
@@ -304,7 +304,7 @@ git init
 git remote add origin git@104.224.191.88:hexo.git
 git add .
 git commit -m "building site"
-git push origin master --force
+git push origin master --force-with-lease
 ```
 
 ## 总结
