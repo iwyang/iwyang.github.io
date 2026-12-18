@@ -76,8 +76,8 @@ jobs:
           SSH_PRIVATE_KEY: ${{ secrets.SERVER_SSH_KEY }}
           ARGS: "-avzr --delete"
           SOURCE: "public/"
-          REMOTE_HOST: "198.23.251.69"
-          REMOTE_USER: "admin"
+          REMOTE_HOST: ${{ secrets.SERVER_HOST }}
+          REMOTE_USER: ${{ secrets.SERVER_USER }}
           TARGET: "/var/www/blog/"
           EXCLUDE: "/.git/, /.github/"
           SSH_CMD_ARGS: "-o StrictHostKeyChecking=no"
