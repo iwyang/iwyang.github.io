@@ -226,10 +226,14 @@ ssh-keygen -t ed25519 -C "你的GitHub邮箱"
 
 ### 4. 克隆仓库与忽略日志
 
+现在 `.processed_notes.log` 已改为存放在博客仓库之外（`/root/scripts/.processed_notes.log`），新部署**无需**再将其加入 `.gitignore`。
+
 ```bash
 cd /root
 git clone git@github.com:你的用户名/你的仓库名.git
 cd /root/你的仓库名
+# 仅旧用户需要（新部署无需执行）：若此前已追踪 .processed_notes.log
+git rm --cached .processed_notes.log
 echo ".processed_notes.log" >> .gitignore
 git add .gitignore
 git commit -m "Chore: 忽略同步记录日志文件"
@@ -261,11 +265,11 @@ WATCH_DIR="/root/Koreader"
 BLOG_DIR="/root/iwyang.github.io"        
 CONTENT_DIR="$BLOG_DIR/content/shuoshuo" 
 BACKUP_DIR="$BLOG_DIR/vps-backup"
-PROCESSED_LOG="$BLOG_DIR/.processed_notes.log"
+PROCESSED_LOG="/root/scripts/.processed_notes.log" # 存放在 $BLOG_DIR 外，防止 git reset --hard / git clean -fd 清空去重历史
 PERL_ENGINE="/root/scripts/split_notes.pl"
 SERVICE_FILE="/etc/systemd/system/koreader-sync.service"
 
-mkdir -p "$WATCH_DIR" "$CONTENT_DIR"
+mkdir -p "$WATCH_DIR" "$CONTENT_DIR" "$(dirname "$PROCESSED_LOG")"
 touch "$PROCESSED_LOG"
 
 # --- 2. 自动释放 Perl 切割引擎 ---
