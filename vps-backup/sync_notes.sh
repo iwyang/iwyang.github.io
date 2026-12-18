@@ -54,7 +54,7 @@ foreach my $chunk (@chunks) {
         my $c = $1; $c =~ s/^\s+|\s+$//g;
         $next_chapter = $c if $c ne "";
     }
-    $chunk =~ s/^\s*##\s*$//mg;
+    $chunk =~ s/^\s*#{2,3}\s*$//mg;
 
     my ($page, $formatted_time, $dir_time, $fm_date, $slug) = ("", "", "", "", "");
     
