@@ -137,7 +137,6 @@ sudo chown admin:admin /home/admin/.ssh/authorized_keys
 cat /home/admin/.ssh/authorized_keys
 ```
 
-
 *确认看到的是你的新公钥。*
 
 ---
@@ -161,7 +160,7 @@ cat /home/admin/.ssh/authorized_keys
 **目标**：告诉 GitHub 怎么用这把钥匙。
 
 1. 打开项目中的 `.github/workflows/gh_pages.yml` 文件。
-2. **完全覆盖**为以下内容（ 锁定稳定版本，避免 latest （v0.170.0） 自动升级导致缺少 Dart Sass 报错）：
+2. **完全覆盖**为以下内容：
 
 ```yaml
 name: GitHub Page Deploy
@@ -198,7 +197,7 @@ jobs:
         uses: peaceiris/actions-hugo@v3
         with:
           # 👇 锁定稳定版本，避免 latest 自动升级导致缺少 Dart Sass 报错
-          hugo-version: '0.169.0'
+          hugo-version: 'latest'
           extended: true
 
       - name: Cache Hugo resources
@@ -210,7 +209,9 @@ jobs:
           key: ${{ runner.os }}-hugo-${{ hashFiles('go.sum') || hashFiles('hugo.*') }}
           restore-keys: |
             ${{ runner.os }}-hugo-
-
+      - name: Install Dart Sass
+        run: sudo snap install dart-sass
+        
       - name: Build Hugo
         # 👇 核心修改：在这里加上了 --buildFuture，强制渲染刚发出来的“未来”文章
         run: hugo --gc --minify --logLevel info --buildFuture
@@ -237,6 +238,7 @@ jobs:
           TARGET: "/var/www/blog/"
           EXCLUDE: "/.git/, /.github/"
           SSH_CMD_ARGS: "-o StrictHostKeyChecking=no"
+
 ```
 
 3. **推送代码，触发部署**：
