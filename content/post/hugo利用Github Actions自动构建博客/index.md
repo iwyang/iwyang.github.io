@@ -113,7 +113,7 @@ sudo systemctl restart vsftpd
 
 ## 配置 Github actions
 
-在博客根目录新建`.github/workflows/gh_pages.yml`文件。代码（**不添加缓存**）如下：最好使用下面添加了缓存的。
+在博客根目录新建`.github/workflows/deploy.yml`文件。代码（**不添加缓存**）如下：最好使用下面添加了缓存的。
 
 ```yaml
 name: GitHub Page Deploy
@@ -127,21 +127,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout master
-        uses: actions/checkout@v2.3.4
+        uses: actions/checkout@v4
         with:
           submodules: true  # Fetch Hugo themes (true OR recursive)
           fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
       - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v2.5.0
+        uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: 'latest'
           extended: true
 
       - name: Build Hugo
-        run: hugo --minify
+        run: hugo --gc --minify --logLevel info --buildFuture
 
       - name: Deploy Hugo to gh-pages
-        uses: peaceiris/actions-gh-pages@v3.8.0
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           PUBLISH_BRANCH: master
@@ -151,7 +151,7 @@ jobs:
       - name: Deploy Hugo to Server
         uses: SamKirkland/FTP-Deploy-Action@4.1.0
         with:
-          server: 104.224.191.88
+          server: ${{ secrets.SERVER_HOST }}
           username: git
           password: ${{ secrets.FTP_MIRROR_PASSWORD }}
           local-dir: ./public/
@@ -172,29 +172,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout master
-        uses: actions/checkout@v2.3.4
+        uses: actions/checkout@v4
         with:
           submodules: true  # Fetch Hugo themes (true OR recursive)
           fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
       - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v2.5.0
+        uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: 'latest'
           extended: true
           
       - name: Cache resources # 缓存 resource 文件加快生成速度
-        uses: actions/cache@v2
+        uses: actions/cache@v4
         with:
           path: resources
          # 检查照片文件变化
-          key: ${{ runner.os }}-hugocache-${{ hashFiles('content/**/*') }}
+          key: ${{ runner.os }}-hugocache-${{ hashFiles('go.sum', 'config/_default/**') }}
           restore-keys: ${{ runner.os }}-hugocache-
 
       - name: Build Hugo
-        run: hugo --minify --gc
+        run: hugo --gc --minify --logLevel info --buildFuture
 
       - name: Deploy Hugo to gh-pages
-        uses: peaceiris/actions-gh-pages@v3.8.0
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           PUBLISH_BRANCH: master
@@ -204,7 +204,7 @@ jobs:
       - name: Deploy Hugo to Server
         uses: SamKirkland/FTP-Deploy-Action@4.1.0
         with:
-          server: 104.224.191.88
+          server: ${{ secrets.SERVER_HOST }}
           username: git
           password: ${{ secrets.FTP_MIRROR_PASSWORD }}
           local-dir: ./public/
@@ -223,32 +223,32 @@ on:
 
 jobs:
     deploy:
-        runs-on: ubuntu-18.04
+        runs-on: ubuntu-latest
         steps:
-            - uses: actions/checkout@v2
+            - uses: actions/checkout@v4
               with:
                   submodules: true # clone submodules
                   fetch-depth: 0 # 克隆所有历史信息
 
             - name: Setup Hugo
-              uses: peaceiris/actions-hugo@v2
+              uses: peaceiris/actions-hugo@v3
               with:
-                  hugo-version: "0.87.0" # Hugo 版本
+                  hugo-version: 'latest' # Hugo 版本
                   extended: true # hugo插件版 Stack主题 必须启用
 
             - name: Cache resources # 缓存 resource 文件加快生成速度
-              uses: actions/cache@v2
+              uses: actions/cache@v4
               with:
                   path: resources
                   # 检查照片文件变化
-                  key: ${{ runner.os }}-hugocache-${{ hashFiles('content/**/*') }}
+                  key: ${{ runner.os }}-hugocache-${{ hashFiles('go.sum', 'config/_default/**') }}
                   restore-keys: ${{ runner.os }}-hugocache-
 
             - name: Build # 生成网页 删除无用 resource 文件 削减空行
-              run: hugo --minify --gc
+              run: hugo --gc --minify --logLevel info --buildFuture
 
             - name: Deploy # 部署到 GitHub Page
-              uses: peaceiris/actions-gh-pages@v3
+              uses: peaceiris/actions-gh-pages@v4
               with:
                   # 如果在同一个仓库下使用请使用 github_token 并注释 deploy_key
                   # github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -273,7 +273,7 @@ git checkout -b develop
 git remote add origin git@github.com:iwyang/iwyang.github.io.git
 git add .
 git commit -m "备份源码"
-git push --force origin develop
+git push origin develop --force-with-lease
 ```
 
  ### 最终部署脚本
@@ -287,7 +287,7 @@ echo -e "\033[0;32mDeploying updates to gitee...\033[0m"
 git config --global core.autocrlf false
 git add .
 git commit -m "site backup"
-git push origin develop --force
+git push origin develop --force-with-lease
 ```
 
 ## 本地操作
