@@ -67,6 +67,63 @@ hugo version
 Hugo Static Site Generator v0.70.0/extended windows/amd64 BuildDate: unknown
 ```
 
+#### 安装并配置 Dart Sass
+
+本教程用于解决在 Windows 系统下使用 Hugo（如 `hugo-theme-stack` 主题）构建网站时，因缺少 Dart Sass 导致的 `TOCSS-DART: failed to transform ... You need to install Dart Sass` 报错问题。
+
+##### 第一步：下载 Dart Sass 压缩包
+
+1. 打开 Dart Sass 的 GitHub 官方发布页面：
+   [https://github.com/sass/dart-sass/releases](https://github.com/sass/dart-sass/releases)
+2. 在页面最上方的最新版本（标记为 **Latest**）下方，展开 **Assets** 列表。
+3. 找到适用于 Windows 64 位系统的压缩包并点击下载，文件名格式通常为：
+   ```text
+   dart-sass-x.xx.x-windows-x64.zip
+   ```
+   > **提示**：如果你的电脑是 ARM64 架构，请选择 `windows-arm64.zip`。
+
+##### 第二步：解压到固定目录
+
+1. 下载完成后，右键解压该 `.zip` 压缩包。
+2. 将解压出来的 `dart-sass` 文件夹移动到一个**不会轻易删除或移动的固定目录**，且路径中**不要包含中文或空格**。例如：
+   ```text
+   C:\dart-sass
+   ```
+   或
+   ```text
+   D:\Tools\dart-sass
+   ```
+3. 打开该文件夹，确认里面直接包含 `sass.bat` 文件（如果多套了一层 `dart-sass` 文件夹，请以包含 `sass.bat` 的那一层路径为准）。
+
+##### 第三步：配置 Windows 环境变量
+
+为了让系统在任何终端窗口都能识别 `sass` 命令，需要将其目录添加到 `Path` 环境变量中：
+
+1. 按下键盘上的 `Win` 键，直接输入 **环境变量**。
+2. 点击搜索结果中的 **“编辑系统环境变量”**，打开“系统属性”窗口。
+3. 点击右下角的 **“环境变量(N)...”** 按钮。
+4. 在下方的 **“系统变量”**（或上方的“用户变量”）列表中，找到并选中 **`Path`**，然后点击 **“编辑(I)...”**。
+5. 在弹出的编辑窗口中，点击右侧的 **“新建(N)”**。
+6. 粘贴你刚才存放 `sass.bat` 的完整路径（例如 `C:\dart-sass`）。
+7. 依次点击所有窗口的 **“确定”** 按钮保存配置。
+
+##### 第四步：验证安装是否成功
+
+1. **关闭当前所有已打开的终端窗口**（如 PowerShell、CMD、VS Code 内置终端等），然后**重新打开**一个新的终端（环境变量修改后必须重启终端才会生效）。
+2. 在终端中输入以下命令并回车：
+   ```powershell
+   sass --version
+   ```
+3. **验证标准**：如果终端正常输出了版本号（例如 `1.xx.x`），说明 Dart Sass 已安装并配置成功。
+
+##### 常见问题排查
+
+* **输入 `sass --version` 提示“无法将 sass 项识别为 cmdlet...”**
+  * 确认是否**重启了终端**。
+  * 检查环境变量 `Path` 中填写的路径下，是否能直接看到 `sass.bat` 文件。
+* **配置好 Dart Sass 后，依然报 `this feature is not available in your current Hugo version`**
+  * 运行 `hugo version` 检查输出中是否包含 `+extended`。如果没有，请前往 [Hugo Releases](https://github.com/gohugoio/hugo/releases) 下载 `hugo_extended_..._windows-amd64.zip` 替换原有的 `hugo.exe`。
+
 #### 创建并配置站点
 
 > 以下命令均在'Git Bash'中运行
