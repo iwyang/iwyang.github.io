@@ -586,6 +586,10 @@ jobs:
           server-dir: /var/www/speak/
 ```
 
+> **配置 Secrets 说明**：在仓库中打开 **Settings → Secrets and variables → Actions → New repository secret**，添加以下两个变量：
+> - `SERVER_HOST`：填写服务器 IP 或域名
+> - `SERVER_USER`：填写 SSH 登录用户名（例如 `admin`）
+
 别人（旧版参考示例）：
 
 ```yaml
