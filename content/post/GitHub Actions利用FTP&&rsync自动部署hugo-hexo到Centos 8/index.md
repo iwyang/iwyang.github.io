@@ -152,6 +152,10 @@ cat /home/admin/.ssh/authorized_keys
 4. **粘贴阶段二里复制的私钥内容**。
 5. 点击 **Add secret**。
 
+> **配置 Secrets 说明**：在仓库中打开 **Settings → Secrets and variables → Actions → New repository secret**，添加以下两个变量：
+> - `SERVER_HOST`：填写服务器 IP 或域名
+> - `SERVER_USER`：填写 SSH 登录用户名（例如 `admin`）
+
 ---
 
 ### 阶段五：配置自动化脚本 (本地代码)
