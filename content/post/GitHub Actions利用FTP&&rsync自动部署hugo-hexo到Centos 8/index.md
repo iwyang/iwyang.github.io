@@ -159,7 +159,7 @@ cat /home/admin/.ssh/authorized_keys
 **场景**：在 VS Code 或本地编辑器里操作。
 **目标**：告诉 GitHub 怎么用这把钥匙。
 
-1. 打开项目中的 `.github/workflows/gh_pages.yml` 文件。
+1. 打开项目中的 `.github/workflows/deploy.yml` 文件。
 2. **完全覆盖**为以下内容：
 
 ```yaml
@@ -241,8 +241,8 @@ jobs:
           SSH_PRIVATE_KEY: ${{ secrets.SERVER_SSH_KEY }}
           ARGS: "-avzr --delete"
           SOURCE: "public/"
-          REMOTE_HOST: "198.23.251.69"
-          REMOTE_USER: "admin"
+          REMOTE_HOST: ${{ secrets.SERVER_HOST }}
+          REMOTE_USER: ${{ secrets.SERVER_USER }}
           TARGET: "/var/www/blog/"
           EXCLUDE: "/.git/, /.github/"
           SSH_CMD_ARGS: "-o StrictHostKeyChecking=no"
@@ -438,7 +438,7 @@ rsync 通常运行在 SSH 协议之上（即 **rsync over SSH**）。
 
 ### 您现在的部署状态
 
-您已经成功修复了服务器上的权限问题并安装了 rsync 软件。现在您的 **gh_pages.yml** 工作流已经利用了 rsync 的这些优势：通过加密的 `SERVER_SSH_KEY` 实现了秒级的增量同步，并能自动清理旧文章产生的冗余文件。
+您已经成功修复了服务器上的权限问题并安装了 rsync 软件。现在您的 **deploy.yml** 工作流已经利用了 rsync 的这些优势：通过加密的 `SERVER_SSH_KEY` 实现了秒级的增量同步，并能自动清理旧文章产生的冗余文件。
 
 **既然 rsync 已经通了，您想了解如何利用 rsync 配合脚本实现博客的“一键备份”到本地电脑吗？**
 
@@ -752,7 +752,7 @@ sudo systemctl restart vsftpd
 
 ### 配置 Github actions
 
-在博客根目录新建`.github/workflows/gh_pages.yml`文件。代码（**不添加缓存**）如下：最好使用下面添加了缓存的。
+在博客根目录新建`.github/workflows/deploy.yml`文件。代码（**不添加缓存**）如下：最好使用下面添加了缓存的。
 
 ```bash
 name: GitHub Page Deploy
@@ -766,21 +766,42 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout master
-        uses: actions/checkout@v2.3.4
+        uses: actions/checkout@v4
         with:
           submodules: true  # Fetch Hugo themes (true OR recursive)
           fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
+          filter: blob:none
       - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v2.5.0
+        uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: 'latest'
           extended: true
 
+      - name: Cache Hugo resources
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/hugo_cache
+            resources
+          key: ${{ runner.os }}-hugo-${{ hashFiles('go.sum', 'config/_default/**') }}
+          restore-keys: |
+            ${{ runner.os }}-hugo-
+
+      - name: Install Dart Sass
+        run: |
+          set -euo pipefail
+          LATEST_TAG=$(basename "$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/sass/dart-sass/releases/latest)")
+          echo "Installing Dart Sass ${LATEST_TAG}"
+          mkdir -p "$HOME/.local"
+          curl -fsSL "https://github.com/sass/dart-sass/releases/download/${LATEST_TAG}/dart-sass-${LATEST_TAG}-linux-x64.tar.gz" | tar -xz -C "$HOME/.local"
+          echo "$HOME/.local/dart-sass" >> "$GITHUB_PATH"
+          "$HOME/.local/dart-sass/sass" --version
+
       - name: Build Hugo
-        run: hugo --minify
+        run: hugo --gc --minify --logLevel info --buildFuture
 
       - name: Deploy Hugo to gh-pages
-        uses: peaceiris/actions-gh-pages@v3.8.0
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           PUBLISH_BRANCH: master
@@ -790,7 +811,7 @@ jobs:
       - name: Deploy Hugo to Server
         uses: SamKirkland/FTP-Deploy-Action@4.2.0
         with:
-          server: 104.224.191.88
+          server: ${{ secrets.SERVER_HOST }}
           username: admin
           password: ${{ secrets.FTP_MIRROR_PASSWORD }}
           local-dir: ./public/
@@ -811,29 +832,40 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout master
-        uses: actions/checkout@v2.3.4
+        uses: actions/checkout@v4
         with:
           submodules: true  # Fetch Hugo themes (true OR recursive)
           fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
+          filter: blob:none
       - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v2.5.0
+        uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: 'latest'
           extended: true
           
       - name: Cache resources # 缓存 resource 文件加快生成速度
-        uses: actions/cache@v2
+        uses: actions/cache@v4
         with:
           path: resources
          # 检查照片文件变化
-          key: ${{ runner.os }}-hugocache-${{ hashFiles('content/**/*') }}
-          restore-keys: ${{ runner.os }}-hugocache-          
+          key: ${{ runner.os }}-hugocache-${{ hashFiles('go.sum', 'config/_default/**') }}
+          restore-keys: ${{ runner.os }}-hugocache-
+
+      - name: Install Dart Sass
+        run: |
+          set -euo pipefail
+          LATEST_TAG=$(basename "$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/sass/dart-sass/releases/latest)")
+          echo "Installing Dart Sass ${LATEST_TAG}"
+          mkdir -p "$HOME/.local"
+          curl -fsSL "https://github.com/sass/dart-sass/releases/download/${LATEST_TAG}/dart-sass-${LATEST_TAG}-linux-x64.tar.gz" | tar -xz -C "$HOME/.local"
+          echo "$HOME/.local/dart-sass" >> "$GITHUB_PATH"
+          "$HOME/.local/dart-sass/sass" --version
 
       - name: Build Hugo
-        run: hugo --minify --gc
+        run: hugo --gc --minify --logLevel info --buildFuture
 
       - name: Deploy Hugo to gh-pages
-        uses: peaceiris/actions-gh-pages@v3.8.0
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           PUBLISH_BRANCH: master
@@ -843,7 +875,7 @@ jobs:
       - name: Deploy Hugo to Server
         uses: SamKirkland/FTP-Deploy-Action@4.3.0
         with:
-          server: 104.224.191.88
+          server: ${{ secrets.SERVER_HOST }}
           username: root
           password: ${{ secrets.FTP_MIRROR_PASSWORD }}
           local-dir: ./public/
@@ -862,32 +894,43 @@ on:
 
 jobs:
     deploy:
-        runs-on: ubuntu-18.04
+        runs-on: ubuntu-latest
         steps:
-            - uses: actions/checkout@v2
+            - uses: actions/checkout@v4
               with:
                   submodules: true # clone submodules
                   fetch-depth: 0 # 克隆所有历史信息
+                  filter: blob:none
 
             - name: Setup Hugo
-              uses: peaceiris/actions-hugo@v2
+              uses: peaceiris/actions-hugo@v3
               with:
-                  hugo-version: "0.87.0" # Hugo 版本
+                  hugo-version: 'latest' # Hugo 版本
                   extended: true # hugo插件版 Stack主题 必须启用
 
             - name: Cache resources # 缓存 resource 文件加快生成速度
-              uses: actions/cache@v2
+              uses: actions/cache@v4
               with:
                   path: resources
                   # 检查照片文件变化
-                  key: ${{ runner.os }}-hugocache-${{ hashFiles('content/**/*') }}
+                  key: ${{ runner.os }}-hugocache-${{ hashFiles('go.sum', 'config/_default/**') }}
                   restore-keys: ${{ runner.os }}-hugocache-
 
+            - name: Install Dart Sass
+              run: |
+                set -euo pipefail
+                LATEST_TAG=$(basename "$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/sass/dart-sass/releases/latest)")
+                echo "Installing Dart Sass ${LATEST_TAG}"
+                mkdir -p "$HOME/.local"
+                curl -fsSL "https://github.com/sass/dart-sass/releases/download/${LATEST_TAG}/dart-sass-${LATEST_TAG}-linux-x64.tar.gz" | tar -xz -C "$HOME/.local"
+                echo "$HOME/.local/dart-sass" >> "$GITHUB_PATH"
+                "$HOME/.local/dart-sass/sass" --version
+
             - name: Build # 生成网页 删除无用 resource 文件 削减空行
-              run: hugo --minify --gc
+              run: hugo --gc --minify --logLevel info --buildFuture
 
             - name: Deploy # 部署到 GitHub Page
-              uses: peaceiris/actions-gh-pages@v3
+              uses: peaceiris/actions-gh-pages@v4
               with:
                   # 如果在同一个仓库下使用请使用 github_token 并注释 deploy_key
                   # github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -914,7 +957,7 @@ git checkout -b develop
 git remote add origin git@github.com:iwyang/iwyang.github.io.git
 git add .
 git commit -m "备份源码"
-git push --force origin develop
+git push origin develop --force-with-lease
 ```
 
 最终部署脚本：
@@ -928,7 +971,7 @@ echo -e "\033[0;32mDeploying updates to gitee...\033[0m"
 git config --global core.autocrlf false
 git add .
 git commit -m "site backup"
-git push origin develop --force
+git push origin develop --force-with-lease
 ```
 
 ## 克隆源码到本地
