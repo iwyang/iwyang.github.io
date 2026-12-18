@@ -17,7 +17,7 @@ cover: false
 
 ## 本地操作
 
-参考：[hugo部署到coding&gitee-本地操作部分](https://bore.vip/hugo-install-on-coding-and-gitee/#1-%E6%9C%AC%E5%9C%B0%E6%93%8D%E4%BD%9C)
+参考：[hugo部署到coding&备份源码-本地操作部分](/archives/aa22a796/#本地操作)
 
 ## 服务器操作
 
