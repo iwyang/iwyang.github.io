@@ -1,6 +1,6 @@
 ---
 title: GitHub Actions利用FTP&&rsync自动部署hugo-hexo到Centos 8
-description: "用 GitHub Actions 加 rsync 自动部署 Hugo/Hexo 博客到 VPS，分阶段解决权限拒绝、rsync 缺失等报错。"
+description: "用 GitHub Actions 和 rsync 自动部署 Hugo 或 Hexo，涵盖目录权限和同步排错；旧 FTP 方案单独留作参考。"
 categories:
   - 技术
 tags:

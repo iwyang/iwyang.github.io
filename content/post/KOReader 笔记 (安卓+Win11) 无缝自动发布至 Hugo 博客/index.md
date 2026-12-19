@@ -1,7 +1,7 @@
 ---
 title: "KOReader 笔记 (安卓+Win11) 无缝自动发布至 Hugo 博客"
 slug: "koreader-sync-ultimate-guide"
-description: "从手机同步到桌面一键推送，从自动拆分排版到免冲突发布，打造涵盖全平台、坚不可摧的读书笔记全自动闭环。"
+description: "把安卓或 Win11 上的 KOReader 批注同步到 VPS，自动拆分为 Hugo 读书笔记，再通过 GitHub Actions 发布，附同步排错记录。"
 date: 2026-02-28T19:00:00+08:00
 lastmod: 2026-03-05T20:00:00+08:00
 draft: false

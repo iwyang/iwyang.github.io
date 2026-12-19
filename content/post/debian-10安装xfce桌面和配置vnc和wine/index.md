@@ -10,7 +10,7 @@ slug: 26d4b8da
 date: 2024-07-18 19:36:29
 sticky:
 keywords:
-description: "在Debian上安装Xfce桌面与TightVNC远程桌面，配置防火墙、安全连接和开机服务，并处理认证失败问题。"
+description: "记录 Debian 10 上的 Xfce 和 TightVNC 配置，包括开机运行和认证排错；另附 Debian 10、11 的 Wine 安装笔记。"
 top_img:
 ---
 

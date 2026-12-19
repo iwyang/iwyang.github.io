@@ -9,7 +9,7 @@ slug: 692a32c1
 date: 2023-03-05 20:21:02
 sticky:
 keywords:
-description: "整理ChatGPT使用中的几个要点，包括中转API代理地址填法、bwg无法使用的问题、设置定时任务和sed替换文本。"
+description: "整理早期 ChatGPT 的 API 接入、定时任务和文本替换笔记。内容为个人使用记录，不是当前界面或功能的完整指南。"
 top_img:
 ---
 

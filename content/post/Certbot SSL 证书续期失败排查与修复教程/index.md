@@ -1,7 +1,7 @@
 ---
 title: "Certbot SSL 证书续期失败排查与修复终极指南 (Hugo + Nginx 进阶版)"
 slug: "certbot-ssl-renewal-troubleshooting"
-description: "深入解析从目录迁移、Nginx 跳转拦截到无效域名清理的 SSL 证书续期全套方案，助力博客稳定运行。"
+description: "排查 Hugo + Nginx 站点的 Certbot 续期失败：检查 Webroot 和验证请求是否被跳转，清理废弃域名，并验证续期是否恢复。"
 date: 2026-04-13T17:00:00+08:00
 lastmod: 2026-04-13T17:00:00+08:00
 draft: false

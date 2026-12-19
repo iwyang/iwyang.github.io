@@ -10,7 +10,7 @@ slug: 9755dbc8
 date: 2022-08-22 17:56:32
 weight: 
 keywords:
-description: "在 Debian 上安装 Docker 与 Docker Compose，含镜像容器操作、开机自启，并开启 IPv6、限制日志防塞满硬盘。"
+description: "以 Debian 10 为例记录 Docker 与 Docker Compose 的安装，附容器自启、IPv6、日志限额和 Compose 部署示例。"
 top_img:
 ---
 

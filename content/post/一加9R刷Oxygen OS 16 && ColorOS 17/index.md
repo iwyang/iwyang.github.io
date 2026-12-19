@@ -1,7 +1,7 @@
 ---
 title: "一加9R刷Oxygen OS 16 && ColorOS 17"
 slug: "be0baed7"
-description: "一加9R刷机双记录：Oxygen OS 16移植包的9008线刷底包与解锁救砖、ColorOS 17的FastbootD与OrangeFox刷入流程，以及ReSukiSU root与隐藏环境配置。"
+description: "一加 9R 的两套移植系统刷机记录，整理刷机前检查、恢复和相机修复等注意事项。安装前请核对机型和刷机包版本。"
 date: 2026-12-05T20:03:48+08:00
 lastmod: 2026-12-05T20:03:48+08:00
 draft: false

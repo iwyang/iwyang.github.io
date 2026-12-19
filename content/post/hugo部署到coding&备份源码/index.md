@@ -1,6 +1,6 @@
 ---
-title: hugo部署到coding备份源码
-description: "记录Hugo博客的本地搭建与部署，包括安装Git、配置SSH公钥、下载Hugo程序和创建配置站点。"
+title: "Hugo 部署到 GitHub Pages 与源码备份"
+description: "记录 Hugo 本地预览、GitHub Pages 自动部署、GitHub 源码备份和换机还原，并附现有 Dropbox 备份方式。"
 categories:
   - 技术
 tags:
@@ -8,7 +8,10 @@ tags:
 slug: aa22a796
 date: 2020-05-13 01:42:25
 cover: false
+lastmod: 2026-12-20T02:32:02+08:00
 ---
+
+这篇记录分两件事：**把 Hugo 站点部署到 GitHub Pages**，以及**在 GitHub 保存源码，方便换电脑后恢复写作**。源码和生成后的网页不是一回事：文章、配置和主题依赖是源码，Hugo 生成的 `public/` 是可以重建的产物。
 
 ## 本地操作
 
@@ -203,129 +206,34 @@ hugo server -D
 
 使用浏览器打开 http://localhost:1313 预览。
 
-## 部署到coding
+## 把 Hugo 部署到 GitHub Pages
 
-略
+### 新站点怎么做
 
-### 提交本地仓库
+1. 在 GitHub 创建源码仓库。想让站点位于 `https://你的用户名.github.io/`，仓库用 `你的用户名.github.io` 命名。用普通仓库名发布项目站点时，默认地址带仓库名，例如 `https://你的用户名.github.io/仓库名/`。
+2. 把 Hugo 源码推送到 GitHub。GitHub 仓库页面有对应的远程地址和首次推送命令。已有本地 Git 仓库先用 `git remote -v` 看清当前远程地址，不用重新初始化、删除分支或强制推送。若用 SSH，上传到 GitHub 的是公钥（`.pub`），私钥留在电脑上。
+3. 打开仓库的 **Settings → Pages**，把 **Source** 设为 **GitHub Actions**。按 [Hugo 官方部署示例](https://gohugo.io/host-and-deploy/deploy-to-github-pages/) 在 `.github/workflows/` 添加工作流。它会检出源码、运行 Hugo、上传 `public/` 并部署。根据实际源码分支设置触发条件；如果主题用 Git 子模块，检出时也要拉取子模块。
+4. 让构建时的 `baseURL` 与 Pages 发布地址一致，尤其注意项目站点里的仓库名前缀；用自定义域名时则以实际域名为准。推送后到 **Actions** 查看构建是否成功，再打开 **Settings → Pages** 显示的网站地址，点一篇文章并检查图片、样式和链接。
 
-```bash
-rm -rf public/*
-hugo
-cd public
-git remote rm origin
-git init
-git remote add origin git@e.coding.net:iwyang/hugo/hugo.git
-git add .
-git commit -m "Add a new post"
-git push --force-with-lease origin master
+### 我的博客用的是哪一种
+
+[Bore’s Notes 的仓库](https://github.com/iwyang/iwyang.github.io) 已经有工作流，不需要照上面再新建一套。我的日常写作在 `develop`；仓库现有的 [部署工作流](https://github.com/iwyang/iwyang.github.io/blob/develop/.github/workflows/deploy.yml) 构建 Hugo，把 `public/` 发布到 `master`，同时部署到自有服务器。这个仓库用的是 **从分支发布**：GitHub Pages 读取 `master` 的根目录。和上一节的 **GitHub Actions** 直接部署是两种配置，不要在同一个站点里混着用。
+
+平时只需要在源码分支提交文章，再推送。不要到 `public/` 目录里另建仓库，也不要手动覆盖发布分支。例如我只改正文时，在源码目录这样做：
+
+```powershell
+git status
+git add -- content
+git diff --cached
+git commit -m "更新博客文章"
+git push origin develop
 ```
 
-### 备份脚本
+`git add -- content` 会暂存该目录下的新增、修改和删除，提交前看一眼差异；只想发一篇时，可以把 `content` 换成那篇文章的实际路径。发布后我会检查 [博客](https://bore.vip/) 的文章页；如果首页正常、文章图片却打不开，优先对照 `baseURL`、Pages 路径和资源链接。
 
-为了后续更新方便起见，可以在根目录新建一个一键部署脚本，命名为`deploy.sh`（如果对配置不做大的改动（例如：更换主题等），后续的更新可以使用以下脚本）
+## 在 GitHub 上备份源码
 
-```bash
-#!/bin/bash
-
-echo -e "\033[0;32mDeploying updates to gitee...\033[0m"
-
-# Removing existing files
-rm -rf public/*
-# Build the project
-hugo
-# Go To Public folder
-cd public
-git add .
-
-# Commit changes.
-msg="rebuilding site `date`"
-if [ $# -eq 1 ]
-  then msg="$1"
-fi
-git commit -m "$msg"
-
-# Push source and build repos.
-git push origin master --force-with-lease
-
-# Come Back up to the Project Root
-cd ..
-```
-
-创建完脚本以后，不要忘了加权限
-
-```bash
-chmod 777 xxx
-```
-
-
-
-### 提交本地仓库
-
-```bash
-rm -rf public/*
-hugo
-cd public
-git remote rm origin
-git init
-git remote add origin git@gitee.com:iwyang/iwyang.git
-git add .
-git commit -m "Add a new post"
-git push origin master --force-with-lease
-```
-
-### 备份hugo源码
-
-```bash
-git remote rm origin
-git init
-git checkout -b backup
-git add .
-git commit -m "备份源码"
-git remote add origin git@gitee.com:iwyang/iwyang.git
-git push origin backup --force-with-lease
-```
-
-## 备份hugo源码
-
-PS: **如果执行第三步`git checkout -b backup`后，提示`fatal: A branch named 'backup' already exists.`，则执行以下操作：**
-
-```bash
-git branch -D backup    #删除分支:必须切换到其他的分之下才可操作
-git checkout -b backup  #切换分支
-```
-
-### 备份到github master分支
-
-```bash
-git remote rm origin
-git init
-git add .
-git commit -m "备份源码"
-git remote add origin git@github.com:iwyang/hugo.git
-git push --force-with-lease origin master
-```
-
----
-
-> PS:这里`Git Bash`开头会报错：`warning: LF will be replaced by CRLF`，解决方法：在`git add .`前面添加：
-
-```bash
-git config --global core.autocrlf false
-```
-
- 最终效果：
-
-```bash
-# backup
-git config --global core.autocrlf false
-git add .
-git commit -m "备份源码"
-git remote add origin git@github.com:iwyang/hugo-backup.git
-git push origin master --force-with-lease
-```
-
-在部署脚本里也要作相应修改。
+保留 `content/`、站点配置、自己修改的 `layouts/` 和 `assets/`、静态文件及工作流。主题是 Git 子模块时，也保留 `.gitmodules` 和子模块所固定的提交。把源码提交到 GitHub 后，可以靠提交历史恢复旧版本；`master` 上的网页产物不能代替源码。不要提交私钥、Token、带密码的配置或未打算公开的资料。
 
 ## 备份到Dropbox
 
@@ -335,7 +243,7 @@ git push origin master --force-with-lease
 
 ### 第一阶段：准备 Dropbox 权限工具箱
 
-由于 Dropbox 的普通 Token 会过期，我们需要获取一个**永不过期**的 `Refresh Token`。
+由于 Dropbox 的普通 Token 会过期，我们需要获取一个可用于后续刷新短期访问令牌的 `Refresh Token`。
 
 1. **创建 App**：
 * 访问 [Dropbox App Console](https://www.dropbox.com/developers/apps)。
@@ -456,40 +364,16 @@ jobs:
 
 **既然你对自动化部署很有研究，需要我帮你再加一段脚本，在备份成功后向你的 Telegram 或企业微信发送一条通知吗？**
 
-## 还原源码
+## 换电脑后还原源码
 
-~~重装系统后，Algolia的自动提交索引功能要重新部署一遍，具体可查看：[Hugo添加Algolia](https://bore.vip/hugo-theme-loveit-algolia/)。最后还要在博客目录里重新关联远程仓库，还是一样先备份源码到github，再部署网页到相应服务器。~~
-
-~~**先备份源码，再部署网页，是为了`GitInfo`以及`lastmod`能够生效和更新**，其实源码可以备份到github、gitee、coding中任意一个公开仓库都可以，当然备份到github最好。网页也无需和源码放在同一个代码托管平台上。~~
-
-2022.3.4 如果使用`Git Submodule`子模块管理Hugo主题，将源码克隆到本地，使用下面这条命令才能将主题一同克隆到本地。
+换机时我从 GitHub 克隆 `develop`，并同时还原主题子模块：
 
 ```powershell
-git clone -b develop git@github.com:iwyang/hugo.git hugo --recursive
-```
-## 总结
-
-最好不要反复切换部署仓库，否则git会出现以下错误提示：
-
-```bash
-remote: error: The last gc run reported the following. Please correct the root cause
-remote: and remove gc.log.
-remote: Automatic cleanup will not be performed until the file is removed.
-remote:
-remote: warning: There are too many unreachable loose objects; run 'git prune' to remove them.
+git clone --branch develop --recurse-submodules https://github.com/iwyang/iwyang.github.io.git
+cd iwyang.github.io
+hugo server -D
 ```
 
-查资料，原来是自己本地一些 “悬空对象”太多(git删除分支或者清空stash的时候，这些其实还没有真正删除，成为悬空对象，我们可以使用merge命令可以从中恢复一些文件)
+如果之前普通克隆时漏了主题，在源码目录运行 `git submodule update --init --recursive` 即可。文件齐全、本地预览正常后，就可以继续在原源码分支写文章。自建站点照着做时，换成自己的仓库地址和源码分支。
 
-解决方法：
-
-1.输入命令：`git fsck --lost-found`，可以看到好多“dangling commit”
-
-2.清空他们：`git gc --prune=now`，完成
-## 参考链接
-
-+ [1.Hugo+github搭建个人博客 (windows10)](https://saquarius.com/2019/07/hugo-github%E6%90%AD%E5%BB%BA%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2windows10/#%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C)
-+ [2.如何利用 GitHub Pages 和 Hugo 轻松搭建个人博客？](https://zhuanlan.zhihu.com/p/57361697)
-+ [3.Hugo 从入门到会用](https://blog.olowolo.com/post/hugo-quick-start/)
-+ [4.码云Pages](https://gitee.com/help/articles/4136#article-header0)
-+ [5.git运行突然提示 remote: error: The last gc run reported the following](https://blog.csdn.net/persist_xyz/article/details/88619036)
+参考：[GitHub Pages 发布来源配置](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) · [Hugo 官方 GitHub Pages 部署文档](https://gohugo.io/host-and-deploy/deploy-to-github-pages/)
