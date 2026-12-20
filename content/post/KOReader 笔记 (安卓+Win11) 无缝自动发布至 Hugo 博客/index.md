@@ -647,6 +647,74 @@ if %ERRORLEVEL% EQU 0 (
 
 至此，这套坚如磐石、绝对幂等、涵盖手机与 PC 双平台的**真·极客闭环系统**已经完全确立。拿起设备安心阅读吧，剩下的繁杂代码，就交给服务器的齿轮去默默运转！
 
+## 阶段八：KOReader 语音朗读插件（Audiobook Read-Along）
+
+如果希望阅读 EPUB 小说时直接进行连续语音朗读，可以安装 [Audiobook Read-Along（audiobook.koplugin）](https://github.com/stradichenko/audiobook.koplugin)。插件支持从当前页或选中的段落开始朗读，并提供播放控制与文本高亮。Android 与 Linux/WSL2 的语音引擎配置有所不同，按设备选择下面的步骤。
+
+### 方案 A：Android 手机安装与中文神经语音
+
+#### 1. 下载并安装插件
+
+1. 打开 [Audiobook Read-Along Releases](https://github.com/stradichenko/audiobook.koplugin/releases)，下载最新 Release 的 ZIP 压缩包（不要下载 Source code 源码包）。
+2. 解压，确认得到完整的 `audiobook.koplugin/` 文件夹，Release 包中应包含 Android 需要的 `android/tts_helper.dex`。
+3. 将整个文件夹复制到 KOReader 插件目录：
+
+   ```text
+   /sdcard/koreader/plugins/audiobook.koplugin/
+   ```
+
+4. 完全退出并重新启动 KOReader。
+
+> 如果使用源码克隆而非 Release 包，Android 辅助文件需要自行构建（Android SDK/Java）；初次安装建议使用 Release 包。
+
+#### 2. 配置中文神经语音（SherpaTTS）
+
+插件在 Android 上调用系统的 Text-to-Speech（TTS）引擎；插件内的 Linux Piper/espeak-ng 可执行文件及其 ONNX 语音模型不能直接在 Android 上运行。若想使用离线神经语音，可安装 [SherpaTTS（F-Droid）](https://f-droid.org/packages/org.woheller69.ttsengine/)：
+
+1. 安装 SherpaTTS，并打开一次，让 Android 注册该语音引擎。
+2. 在 SherpaTTS 的 **Manage Languages（管理语言）** 中选择中文/普通话可用的模型，下载并设为该语言的启用模型。具体模型名称与可用性以应用内列表为准。
+3. 打开 Android 系统设置，找到 **语言与输入法 → 文字转语音输出（Text-to-speech output）**；不同手机系统菜单名称可能不同。
+4. 将 **首选引擎（Preferred engine）** 设置为 SherpaTTS，并在系统示例试听中确认中文语音正常。
+5. 完全退出 KOReader（从最近任务中划掉）后重新打开，使插件重新连接系统 TTS 引擎。
+
+注意：更改系统首选 TTS 引擎可能影响其他使用系统朗读功能的应用。只安装 SherpaTTS 而不把它设为系统首选引擎，KOReader 仍可能使用原来的 Google/Samsung TTS。
+
+#### 3. 开始朗读
+
+打开 EPUB 小说后，可以通过以下任一方式开始：
+
+- 长按正文中的一个词，在弹出的菜单中选择 **Read aloud from here（从这里朗读）**；
+- 选中一段文字，在选区菜单中选择 **Read aloud from here**；
+- 进入 **Tools（工具）→ Audiobook Read-Along → Start reading from current page（从当前页开始朗读）**。
+
+语音设置入口为 **Tools → Audiobook Read-Along → Voice settings（语音设置）**。选择中文/普通话对应的声音，并根据听感调整语速。Android 的文本高亮按句子显示，无法像部分桌面语音引擎那样精确同步到每个词。
+
+### 方案 B：Windows 11 / WSL2 Ubuntu（Linux 桌面版 KOReader）
+
+WSL2 中运行的是 Linux 版 KOReader，使用 Linux 版插件及语音后端，不要把 Android 的 `tts_helper.dex` 当作 WSL2 的语音引擎。
+
+1. 从 [GitHub Releases](https://github.com/stradichenko/audiobook.koplugin/releases) 下载并解压插件 ZIP。
+2. 将 `audiobook.koplugin/` 整个目录复制到 Linux KOReader 插件目录：
+
+   ```bash
+   mkdir -p ~/.config/koreader/plugins
+   cp -r audiobook.koplugin ~/.config/koreader/plugins/
+   ```
+
+   如果解压目录不在当前目录，请把上面的源路径改为实际路径。检查最终结构为 `~/.config/koreader/plugins/audiobook.koplugin/main.lua`。
+
+3. 重启 KOReader，在 **Tools → Audiobook Read-Along → Voice settings** 中选择可用的语音后端和声音。
+4. Linux 版可使用插件支持的 Piper 或 espeak-ng。Piper 语音模型需与后端匹配；选择中文模型时，以插件语音设置/模型文档所列支持项为准。WSL2 还需要 Linux KOReader 已经具备可用的音频输出（例如 WSLg 音频）；如果系统本身没有声音，插件朗读也不会有声音。
+5. 按方案 A 的“开始朗读”方法，从当前页或选中文字开始播放。
+
+官方文档与下载：
+
+- [插件主页与完整 README](https://github.com/stradichenko/audiobook.koplugin)
+- [Releases 下载页](https://github.com/stradichenko/audiobook.koplugin/releases)
+- [Android TTS 说明](https://github.com/stradichenko/audiobook.koplugin/blob/master/docs/ANDROID_TTS.md)
+
+---
+
 ## 附录：两套护眼样式 CSS 代码
 
 建议在 `styletweaks` 目录下新建两个独立的文件，方便日夜自由切换。
