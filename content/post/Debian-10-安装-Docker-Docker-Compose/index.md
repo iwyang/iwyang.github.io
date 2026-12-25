@@ -2404,6 +2404,49 @@ AI提问：“我想优化换源体验。请帮我修改 `route.ts` 和 `page.ts
 
 ---
 
+## 修复 `suffixRegex` 替换清空标题导致无关源通过匹配
+
+问题原因：`suffixRegex` 的第一个捕获组是 `(.+?)`，但 `.replace(suffixRegex, '')` 把整个标题清空成了 `""`，导致 `cleanMain.startsWith("")` / `cleanSource.startsWith("")` 始终返回 `true`，无关播放源也会通过标题匹配。
+
+提交记录：[96855c2](https://github.com/iwyang/yangtv/commit/96855c2f30f1bd2a9c25f0a2d655f6ee7673a22b)
+
+`src/app/play/page.tsx`（806-814 行）：
+
+```diff
+-          const cleanSource = sourceTitle.replace(/[:：\s+]/g, '').replace(suffixRegex, '');
+-          const cleanMain = mainTitle.replace(/[:：\s+]/g, '').replace(suffixRegex, '');
++          const cleanSource = sourceTitle.replace(/[:：\s+]/g, '').replace(suffixRegex, '$1');
++          const cleanMain = mainTitle.replace(/[:：\s+]/g, '').replace(suffixRegex, '$1');
+
+-          const isTitleMatch = cleanSource.startsWith(cleanMain) || cleanMain.startsWith(cleanSource);
++          const isTitleMatch =
++            Boolean(cleanSource && cleanMain) &&
++            (cleanSource.startsWith(cleanMain) || cleanMain.startsWith(cleanSource));
+```
+
+---
+
+## 修复 `perfectMatches` 未按年份过滤导致众数集数污染
+
+问题原因：`perfectMatches`（770-773 行）计算 `baseEpisodeCountRef` 时没有按年份过滤。搜索“雪中悍刀行”并点击 2026 年 5 集条目时，2021 年真人剧（源更多、约 38 集）污染了众数（`baseCount > 6`），导致集数过滤先删光 2026 年的 5 集源，接着年份过滤又删光 2021 年的源，最终结果为 0（“未找到匹配结果”）。点击“雪中悍刀行动漫”之所以正常，只是因为标题没有和 2021 年真人剧撞名。
+
+提交记录：[7913fc7](https://github.com/iwyang/yangtv/commit/7913fc762c28c0520d3a2ad771f84f5b7fd8e59c)
+
+`src/app/play/page.tsx`（770-773 行）：
+
+```diff
+           const perfectMatches = rawResults.filter((r: SearchResult) => {
+             const rTitleClean = r.title.trim().toLowerCase().replace(/[:：\s+]/g, '');
+-            return rTitleClean === mainTitleClean;
++            const yearMatch = videoYearRef.current
++              ? r.year?.toString().toLowerCase() === videoYearRef.current.toString().toLowerCase()
++              : true;
++            return rTitleClean === mainTitleClean && yearMatch;
+           });
+```
+
+---
+
 ## 删除首页首尾空白
 
 上传`\src\app\page.tsx`和需要删除内容的两张图片，问[gemini](https://gemini.google.com/app)：帮我删除图片内容，请给我完整代码
