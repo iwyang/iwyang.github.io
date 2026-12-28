@@ -691,27 +691,99 @@ if %ERRORLEVEL% EQU 0 (
 
 ### 方案 B：Windows 11 / WSL2 Ubuntu（Linux 桌面版 KOReader）
 
-WSL2 中运行的是 Linux 版 KOReader，使用 Linux 版插件及语音后端，不要把 Android 的 `tts_helper.dex` 当作 WSL2 的语音引擎。
+在 Windows 11 上用 WSL2 运行 Linux 桌面版 KOReader，可以安装 **WSL 语音朗读（wsltts.koplugin）**。它与方案 A 的 Audiobook Read-Along 是两个独立插件。这里只装 WSL 版即可，不需要 Android 的 `tts_helper.dex`，也不需要配置 VPS 或笔记同步。
 
-1. 从 [GitHub Releases](https://github.com/stradichenko/audiobook.koplugin/releases) 下载并解压插件 ZIP。
-2. 将 `audiobook.koplugin/` 整个目录复制到 Linux KOReader 插件目录：
+| 朗读引擎 | 适用场景 | 准备工作 |
+| --- | --- | --- |
+| Windows 离线（默认） | 断网阅读、私密文档 | Windows 安装可供 System.Speech 调用的中文语音 |
+| Edge TTS 在线 | 小说听书、切换中文音色 | 在 Ubuntu 安装依赖，朗读时保持联网 |
 
-   ```bash
-   mkdir -p ~/.config/koreader/plugins
-   cp -r audiobook.koplugin ~/.config/koreader/plugins/
-   ```
+> Edge TTS 会将选中文字或当前句及预加载的后续最多四句发送给微软合成语音，连续朗读时可能包含下一屏开头。私密内容建议用 Windows 离线模式。
 
-   如果解压目录不在当前目录，请把上面的源路径改为实际路径。检查最终结构为 `~/.config/koreader/plugins/audiobook.koplugin/main.lua`。
+#### 1. 把插件装到正确的目录
 
-3. 重启 KOReader，在 **Tools → Audiobook Read-Along → Voice settings** 中选择可用的语音后端和声音。
-4. Linux 版可使用插件支持的 Piper 或 espeak-ng。Piper 语音模型需与后端匹配；选择中文模型时，以插件语音设置/模型文档所列支持项为准。WSL2 还需要 Linux KOReader 已经具备可用的音频输出（例如 WSLg 音频）；如果系统本身没有声音，插件朗读也不会有声音。
-5. 按方案 A 的“开始朗读”方法，从当前页或选中文字开始播放。
+[下载 WSL 语音朗读插件（wsltts.zip）](/downloads/wsltts.zip) · [GitHub 备用下载](https://github.com/iwyang/iwyang.github.io/raw/refs/heads/develop/static/downloads/wsltts.zip)
 
-官方文档与下载：
+先退出 KOReader。以下命令都在 **Windows PowerShell** 里执行，假设发行版名为 `Ubuntu`，默认用户就是平时启动 KOReader 的用户。先确认发行版、用户名和主目录。
 
-- [插件主页与完整 README](https://github.com/stradichenko/audiobook.koplugin)
-- [Releases 下载页](https://github.com/stradichenko/audiobook.koplugin/releases)
-- [Android TTS 说明](https://github.com/stradichenko/audiobook.koplugin/blob/master/docs/ANDROID_TTS.md)
+```powershell
+wsl -l -v
+wsl -d Ubuntu -- bash -lc 'whoami && echo "$HOME"'
+```
+
+如果显示的是 `root`，而你平时用 `yang` 运行 KOReader，请把后续命令中的 `-d Ubuntu --` 换成 `-d Ubuntu -u yang --`。按实际用户名替换 `yang`，发行版名称也以列表为准。
+
+创建插件目录并用 Windows 资源管理器打开它。
+
+```powershell
+wsl -d Ubuntu -- bash -lc 'mkdir -p ~/.config/koreader/plugins && cd ~/.config/koreader/plugins && explorer.exe .'
+```
+
+解压下载的 ZIP，把里面的 **`wsltts.koplugin` 整个文件夹**复制到刚打开的目录。升级时覆盖同名文件。若资源管理器没有弹出，也可以在地址栏输入 `\\wsl.localhost\Ubuntu\home\yang\.config\koreader\plugins`，按实际主目录修改路径。
+
+检查文件是否齐全，避免多套一层文件夹。
+
+```powershell
+wsl -d Ubuntu -- bash -lc 'cd ~/.config/koreader/plugins/wsltts.koplugin && ls main.lua _meta.lua edge.py winplayer.py install-edge.sh long-test.sh river.txt'
+```
+
+#### 2. 先试离线朗读
+
+重启 KOReader，打开一本有文字的 EPUB，进入 **工具 → WSL 语音朗读 → 测试中文语音**。默认使用 Windows 离线语音。只需要离线朗读的读者可以直接跳到第 4 步。
+
+如果菜单里找不到插件，先检查上一步的文件路径，再到插件管理中确认已启用。若提示没有中文语音，在 PowerShell 中查看 Windows 实际能提供给插件的声音。
+
+```powershell
+Add-Type -AssemblyName System.Speech
+$tts = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$tts.GetInstalledVoices() | ForEach-Object { $_.VoiceInfo.Name, $_.VoiceInfo.Culture.Name }
+$tts.Dispose()
+```
+
+如果列表里没有中文语音，请在 Windows 设置中安装中文语音组件。部分讲述人自然语音无法通过 System.Speech 调用。
+
+#### 3. 安装 Edge TTS 并试听
+
+在 **PowerShell** 整行执行下列命令。提示输入密码时，填 Ubuntu 用户的密码，输入过程中屏幕不会显示字符。
+
+```powershell
+wsl -d Ubuntu -- bash -lc 'sudo apt update && sudo apt install -y python3-venv libpulse0 && cd ~/.config/koreader/plugins/wsltts.koplugin && bash install-edge.sh'
+```
+
+脚本在 `~/.local/share/wsltts/venv` 创建独立 Python 环境，安装依赖后用晓晓朗读一句测试语音。听到声音后，在书中打开 **工具 → WSL 语音朗读 → 朗读引擎 → Edge TTS**，再从 **Edge 音色** 选择晓晓、晓伊、云希或云扬。建议先用默认语速、句间停顿选“无”，觉得快再把语速调到 `-1`。
+
+#### 4. 开始听书，逐句高亮并自动翻页
+
+用可重排的 EPUB，阅读模式设为**分页**。选择 **连续朗读（自动翻页）**，先听到下一页确认衔接正常。双页模式会按阅读顺序读完本屏再翻页。选择 **仅读本屏** 则会在这一屏结束时停止。
+
+- 底部播放栏可切换上一句、暂停或继续、下一句。暂停后要点 **▶** 才能继续，点中间的引擎名称和句数不会恢复播放。
+- 齿轮菜单可以调整音色、语速、音量、逐句高亮、单句循环和睡眠定时。切换引擎后需重新开始朗读。
+- 下次打开同一本书，可选 **从上次朗读位置继续**。扫描版 PDF 没有可直接提取的正文，不能按上述方式逐句朗读。
+
+#### 5. 长文卡顿、重复朗读或没有声音怎么办？
+
+先退出 KOReader，单独运行随包附带的长文测试。它会用晓晓朗读一篇约 500 字的示例文章，不读取你的书库。
+
+```powershell
+wsl -d Ubuntu -- bash -lc 'cd ~/.config/koreader/plugins/wsltts.koplugin && bash long-test.sh'
+```
+
+开头显示 **Windows 原生**，表示由 Windows 默认音频设备播放，当前句使用临时音频文件，正常结束后清除。显示 **SDL / WSLg**，表示音频走 Linux 通道。每句的“播放前等待”是上一句播放完成到下一句启动的间隔，不含音频内部的停顿。
+
+| 现象 | 处理方法 |
+| --- | --- |
+| PowerShell 提示找不到 `sudo` | 复制第 3 步的完整命令，保留开头的 `wsl -d Ubuntu --`。 |
+| 提示缺少 `libpulse.so.0` 或 Python 依赖 | 重新执行第 3 步，确认 `libpulse0` 和 `python3-venv` 已装到同一个 Ubuntu 发行版。 |
+| 提示 `long-test.sh: No such file or directory` | 回到第 1 步核对插件目录、用户和文件列表。旧版可能没有测试脚本，重新下载完整包覆盖。 |
+| 等待时间长，提示在线合成失败 | 检查 WSL 网络，点播放重试当前句。也可切换 Windows 离线模式对比。 |
+| 等待接近 0 秒，句内仍断断续续 | 检查 Windows 音量混合器与默认输出设备，再用下方命令对比 WSLg。 |
+| 总在重复同一句 | 先关闭单句循环。新版播放超时会暂停，点播放才会重试该句。 |
+
+如果默认测试显示“Windows 原生”，可再执行一次以下命令，临时改走 WSLg，比较同一段音频的表现。这个设置只影响本次测试。
+
+```powershell
+wsl -d Ubuntu -- bash -lc 'cd ~/.config/koreader/plugins/wsltts.koplugin && WSLTTS_OUTPUT=pulse bash long-test.sh'
+```
 
 ---
 
