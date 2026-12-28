@@ -649,7 +649,7 @@ if %ERRORLEVEL% EQU 0 (
 
 ## 阶段八：KOReader 语音朗读插件（Audiobook Read-Along）
 
-安卓手机可选方案 A 的本地语音，或[方案 C 的轻读插件与微软在线语音](#方案-c安卓轻读--edge-tts)。Windows 11 用户可直接看[方案 B](#方案-bwindows-11--wsl2-ubuntulinux-桌面版-koreader)。
+安卓手机可选方案 A 的本地语音，或[方案 B 的轻读插件与微软在线语音](#方案-b安卓轻读--edge-tts)。Windows 11 用户可直接看[方案 C](#方案-cwindows-11--wsl2-ubuntulinux-桌面版-koreader)。
 
 ### 方案 A：Android 手机安装与中文神经语音
 
@@ -689,9 +689,11 @@ if %ERRORLEVEL% EQU 0 (
 
 语音设置入口为 **Tools → Audiobook Read-Along → Voice settings（语音设置）**。选择中文/普通话对应的声音，并根据听感调整语速。Android 的文本高亮按句子显示，无法像部分桌面语音引擎那样精确同步到每个词。
 
-### 方案 C：安卓轻读 + Edge TTS
+<a id="方案-c安卓轻读--edge-tts"></a>
 
-想在安卓手机上听到方案 B 的晓晓、云希等微软音色，可以直接从这里开始。**方案 A 和 C 二选一**。轻读是独立的 KOReader 插件，无需先安装 Audiobook Read-Along 或 SherpaTTS，也不需要电脑、VPS 或 Root。
+### 方案 B：安卓轻读 + Edge TTS
+
+想在安卓手机上听到方案 C 的晓晓、云希等微软音色，可以直接从这里开始。**方案 A 和 B 二选一**。轻读是独立的 KOReader 插件，无需先安装 Audiobook Read-Along 或 SherpaTTS，也不需要电脑、VPS 或 Root。
 
 轻读默认使用安卓系统语音。选择 Edge TTS 时，Termux 在手机上运行 Python 服务，负责向微软请求音频。轻读负责播放、逐句高亮和翻页。
 
@@ -769,7 +771,9 @@ qd
 | 显示“轻读已启动”，声音还是原来的系统音色 | 在轻读菜单中切换到 Edge TTS，再点“测试中文语音”。启动服务不会自动更换引擎。 |
 | 读到一半停止 | 切回 Termux 检查服务是否还在运行。若已退出，输入 `qd`，回到书中点播放重试。必要时允许 Termux 后台运行，并检查网络连接。 |
 
-### 方案 B：Windows 11 / WSL2 Ubuntu（Linux 桌面版 KOReader）
+<a id="方案-bwindows-11--wsl2-ubuntulinux-桌面版-koreader"></a>
+
+### 方案 C：Windows 11 / WSL2 Ubuntu（Linux 桌面版 KOReader）
 
 在 Windows 11 上用 WSL2 运行 Linux 桌面版 KOReader，可以安装 **WSL 语音朗读（wsltts.koplugin）**。它与方案 A 的 Audiobook Read-Along 是两个独立插件。这里只装 WSL 版即可，不需要 Android 的 `tts_helper.dex`，也不需要配置 VPS 或笔记同步。
 
