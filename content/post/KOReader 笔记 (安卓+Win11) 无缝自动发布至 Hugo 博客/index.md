@@ -647,61 +647,33 @@ if %ERRORLEVEL% EQU 0 (
 
 至此，这套坚如磐石、绝对幂等、涵盖手机与 PC 双平台的**真·极客闭环系统**已经完全确立。拿起设备安心阅读吧，剩下的繁杂代码，就交给服务器的齿轮去默默运转！
 
-## 阶段八：KOReader 语音朗读插件（Audiobook Read-Along）
+<a id="阶段八koreader-语音朗读插件audiobook-read-along"></a>
 
-安卓手机可选方案 A 的本地语音，或[方案 B 的轻读插件与微软在线语音](#方案-b安卓轻读--edge-tts)。Windows 11 用户可直接看[方案 C](#方案-cwindows-11--wsl2-ubuntulinux-桌面版-koreader)。
+## 阶段八：KOReader 语音朗读（安卓与 Windows）
 
-### 方案 A：Android 手机安装与中文神经语音
+想在安卓手机上直接听书、不想运行后台服务，可以先试 **方案 B**。已经用惯 Termux 的读者可以继续用 **方案 A**。在 Windows 11 上通过 WSL2 运行 KOReader，请看 **方案 C**。
 
-#### 1. 下载并安装插件
+| 方案 | Edge TTS 如何启动 | 下载 |
+| --- | --- | --- |
+| [A · 安卓 Termux 版](#方案-a安卓轻读termux-版) | 在 Termux 输入 `qd`，保持会话运行 | [轻读 v0.1](/downloads/qingdu-android.zip) |
+| [B · 安卓免 Termux 版](#方案-b安卓轻读免-termux-版) | 在 KOReader 内直接选择原生引擎 | [轻读 v0.2 测试版](/downloads/qingdu-native-v0.2.zip) |
+| [C · Windows 11 / WSL2](#方案-cwindows-11--wsl2-ubuntulinux-桌面版-koreader) | 在 Ubuntu 安装依赖后，从 KOReader 启动 | [WSL 语音朗读](/downloads/wsltts.zip) |
 
-1. 打开 [Audiobook Read-Along Releases](https://github.com/stradichenko/audiobook.koplugin/releases)，下载最新 Release 的 ZIP 压缩包（不要下载 Source code 源码包）。
-2. 解压，确认得到完整的 `audiobook.koplugin/` 文件夹，Release 包中应包含 Android 需要的 `android/tts_helper.dex`。
-3. 将整个文件夹复制到 KOReader 插件目录：
+**安卓 A、B 二选一。** 两版均适用于 Android 8.0 及以上，插件目录都叫 `qingdu.koplugin`。切换版本时先把旧目录移出 `plugins` 备份，避免混用文件。两个版本均可选择安卓系统语音。
 
-   ```text
-   /sdcard/koreader/plugins/audiobook.koplugin/
-   ```
+> 三种方案使用 Edge TTS 时都要联网。插件会将选区或当前句及最多四句预读内容发送给微软合成，预读可能跨页。朗读私密文档时，请选择已确认离线的语音引擎。
 
-4. 完全退出并重新启动 KOReader。
-
-> 如果使用源码克隆而非 Release 包，Android 辅助文件需要自行构建（Android SDK/Java）；初次安装建议使用 Release 包。
-
-#### 2. 配置中文神经语音（SherpaTTS）
-
-插件在 Android 上调用系统的 Text-to-Speech（TTS）引擎；插件内的 Linux Piper/espeak-ng 可执行文件及其 ONNX 语音模型不能直接在 Android 上运行。若想使用离线神经语音，可安装 [SherpaTTS（F-Droid）](https://f-droid.org/packages/org.woheller69.ttsengine/)：
-
-1. 安装 SherpaTTS，并打开一次，让 Android 注册该语音引擎。
-2. 在 SherpaTTS 的 **Manage Languages（管理语言）** 中选择中文/普通话可用的模型，下载并设为该语言的启用模型。具体模型名称与可用性以应用内列表为准。
-3. 打开 Android 系统设置，找到 **语言与输入法 → 文字转语音输出（Text-to-speech output）**；不同手机系统菜单名称可能不同。
-4. 将 **首选引擎（Preferred engine）** 设置为 SherpaTTS，并在系统示例试听中确认中文语音正常。
-5. 完全退出 KOReader（从最近任务中划掉）后重新打开，使插件重新连接系统 TTS 引擎。
-
-注意：更改系统首选 TTS 引擎可能影响其他使用系统朗读功能的应用。只安装 SherpaTTS 而不把它设为系统首选引擎，KOReader 仍可能使用原来的 Google/Samsung TTS。
-
-#### 3. 开始朗读
-
-打开 EPUB 小说后，可以通过以下任一方式开始：
-
-- 长按正文中的一个词，在弹出的菜单中选择 **Read aloud from here（从这里朗读）**；
-- 选中一段文字，在选区菜单中选择 **Read aloud from here**；
-- 进入 **Tools（工具）→ Audiobook Read-Along → Start reading from current page（从当前页开始朗读）**。
-
-语音设置入口为 **Tools → Audiobook Read-Along → Voice settings（语音设置）**。选择中文/普通话对应的声音，并根据听感调整语速。Android 的文本高亮按句子显示，无法像部分桌面语音引擎那样精确同步到每个词。
-
+<a id="方案-aandroid-手机安装与中文神经语音"></a>
 <a id="方案-c安卓轻读--edge-tts"></a>
+<a id="方案-b安卓轻读--edge-tts"></a>
 
-### 方案 B：安卓轻读 + Edge TTS
+### 方案 A：安卓轻读（Termux 版）
 
-想在安卓手机上听到方案 C 的晓晓、云希等微软音色，可以直接从这里开始。**方案 A 和 B 二选一**。轻读是独立的 KOReader 插件，无需先安装 Audiobook Read-Along 或 SherpaTTS，也不需要电脑、VPS 或 Root。
+Termux 在手机上运行 Python 语音服务，KOReader 负责播放、逐句高亮和翻页。服务只监听本机的 `127.0.0.1:18759`，其他本机应用也可访问。不再听书时，可以在 Termux 中按 `Ctrl+C` 停止服务。
 
-轻读默认使用安卓系统语音。选择 Edge TTS 时，Termux 在手机上运行 Python 服务，负责向微软请求音频。轻读负责播放、逐句高亮和翻页。
+#### 1. 安装轻读 Termux 版
 
-> 在线模式会把选区、当前句及最多四句预读内容发送给微软，预读可能跨页。服务仅监听手机本机的 `127.0.0.1:18759`，其他本机应用也可访问。私密内容建议使用已确认离线的系统引擎。
-
-#### 1. 安装轻读插件
-
-[下载轻读安卓版测试包](/downloads/qingdu-android.zip) · [GitHub 备用下载](https://github.com/iwyang/iwyang.github.io/raw/refs/heads/develop/static/downloads/qingdu-android.zip)
+[下载轻读 Termux 版 v0.1](/downloads/qingdu-android.zip) · [GitHub 备用下载](https://github.com/iwyang/iwyang.github.io/raw/refs/heads/develop/static/downloads/qingdu-android.zip)
 
 适用于 Android 8.0 及以上。完全退出 KOReader，解压 ZIP，把整个 `qingdu.koplugin` 文件夹复制到 KOReader 数据目录的 `plugins` 下。按默认目录安装后，应能直接找到以下文件。
 
@@ -711,7 +683,7 @@ if %ERRORLEVEL% EQU 0 (
 /sdcard/koreader/plugins/qingdu.koplugin/start.sh
 ```
 
-重启 KOReader，打开 EPUB，进入 **工具 → 轻读 · 语音朗读 → 测试中文语音**。这一步试听的是安卓系统语音。只用系统语音可以跳过 Termux。若使用自定义数据目录，请同步修改下文命令中的路径。
+重启 KOReader，打开 EPUB，进入 **工具 → 轻读 · 语音朗读 → 测试中文语音**。首次安装默认试听安卓系统语音。只用系统语音可以跳过 Termux。若使用自定义数据目录，请同步修改下文命令中的路径。
 
 #### 2. 安装 Termux 并授权
 
@@ -771,11 +743,53 @@ qd
 | 显示“轻读已启动”，声音还是原来的系统音色 | 在轻读菜单中切换到 Edge TTS，再点“测试中文语音”。启动服务不会自动更换引擎。 |
 | 读到一半停止 | 切回 Termux 检查服务是否还在运行。若已退出，输入 `qd`，回到书中点播放重试。必要时允许 Termux 后台运行，并检查网络连接。 |
 
+### 方案 B：安卓轻读（免 Termux 版）
+
+[下载轻读原生版 v0.2 测试包](/downloads/qingdu-native-v0.2.zip) · [GitHub 备用下载](https://github.com/iwyang/iwyang.github.io/raw/refs/heads/develop/static/downloads/qingdu-native-v0.2.zip)
+
+这个版本由 KOReader 插件直接连接微软语音服务。无需安装 Termux、Python 或额外的 APK。手机重启后，打开 KOReader 就能使用，不用输入 `qd`。
+
+#### 1. 首次安装或从方案 A 切换
+
+1. 完全退出 KOReader。如果此前使用方案 A，先在 Termux 中按 `Ctrl+C` 停止轻读服务，把原来的 `qingdu.koplugin` 文件夹移到下载目录备份。可以保留 Termux，方便回退。
+2. 解压 **`qingdu-native-v0.2.zip`**，将里面的 `qingdu.koplugin` 整个复制到 KOReader 数据目录的 `plugins` 下。按默认路径安装后，检查这三个文件是否在同一层。
+
+```text
+/sdcard/koreader/plugins/qingdu.koplugin/main.lua
+/sdcard/koreader/plugins/qingdu.koplugin/bridge.lua
+/sdcard/koreader/plugins/qingdu.koplugin/reader.dex
+```
+
+原生版没有 `start.sh` 或 `server.py`。切换版本可沿用原先的朗读设置和书内位置。
+
+#### 2. 选择微软音色并试听
+
+1. 重新打开 KOReader，进入一本有可选文字的 EPUB。打开 **工具 → 轻读 · 语音朗读 → 朗读引擎**，选择 **Edge TTS 原生（文本发送至微软）**。首次安装默认是安卓系统语音。
+2. 在 **Edge 音色** 中选择晓晓、晓伊、云扬或云希，点 **测试中文语音**。建议先试晓晓，语速设为 `-1`，句间停顿选“无”。
+3. 在 **Edge 预读** 中选择关闭、1 句、2 句或 4 句。默认预读 4 句，可以提前合成下一屏开头的内容。遇到请求过于频繁的提示时，稍后再试，并把预读调到 1 句。
+
+#### 3. 连续朗读、暂停和续读
+
+使用**分页模式**，开启 **逐句高亮**，关闭 **单句循环**。点 **连续朗读（自动翻页）** 从当前屏开始，也可以长按正文选 **从这句连续读**。单双页模式都会读完本屏再翻页。想在当前屏结束时停止，选择 **仅读本屏**。
+
+底部播放栏可以切换上一句和下一句。暂停后点 **▶** 继续，点中间的进度文字不会恢复播放。齿轮菜单可调语速、音量和睡眠定时。下次打开同一本书，可选 **从上次朗读位置继续**。
+
+#### 4. 原生版排错与回退
+
+| 现象 | 处理方法 |
+| --- | --- |
+| 菜单仍提示需要 Termux | 确认下载的是原生版，检查插件是否套了两层目录。完全退出 KOReader 后再打开。 |
+| 提示安卓接口不可用 | 检查 `reader.dex`、`bridge.lua` 和 `main.lua` 是否来自同一个原生版压缩包，使用支持 JNI 的安卓 KOReader。 |
+| 在线合成失败或服务拒绝请求 | 确认 KOReader 可以联网，开启手机自动日期与时间。点播放重试，或切到安卓系统语音对比。 |
+| 有高亮但没有声音 | 检查媒体音量和蓝牙输出，分别用两个引擎执行“测试中文语音”。 |
+
+v0.2 是测试版。四种音色已通过 Java 客户端在线合成和音频解码测试，安卓真机兼容性仍待验证。若需要回退，完全退出 KOReader，移出原生版目录，放回方案 A 的备份，再在 Termux 中运行 `qd`。
+
 <a id="方案-bwindows-11--wsl2-ubuntulinux-桌面版-koreader"></a>
 
 ### 方案 C：Windows 11 / WSL2 Ubuntu（Linux 桌面版 KOReader）
 
-在 Windows 11 上用 WSL2 运行 Linux 桌面版 KOReader，可以安装 **WSL 语音朗读（wsltts.koplugin）**。它与方案 A 的 Audiobook Read-Along 是两个独立插件。这里只装 WSL 版即可，不需要 Android 的 `tts_helper.dex`，也不需要配置 VPS 或笔记同步。
+在 Windows 11 上用 WSL2 运行 Linux 桌面版 KOReader，可以安装 **WSL 语音朗读（wsltts.koplugin）**。这里使用独立的 `wsltts.koplugin`，无需安装安卓轻读，也不依赖 VPS 或笔记同步。
 
 | 朗读引擎 | 适用场景 | 准备工作 |
 | --- | --- | --- |
