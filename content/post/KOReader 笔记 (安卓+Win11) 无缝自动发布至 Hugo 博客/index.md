@@ -649,7 +649,7 @@ if %ERRORLEVEL% EQU 0 (
 
 ## 阶段八：KOReader 语音朗读插件（Audiobook Read-Along）
 
-如果希望阅读 EPUB 小说时直接进行连续语音朗读，可以安装 [Audiobook Read-Along（audiobook.koplugin）](https://github.com/stradichenko/audiobook.koplugin)。插件支持从当前页或选中的段落开始朗读，并提供播放控制与文本高亮。Android 与 Linux/WSL2 的语音引擎配置有所不同，按设备选择下面的步骤。
+安卓手机可选方案 A 的本地语音，或[方案 C 的轻读插件与微软在线语音](#方案-c安卓轻读--edge-tts)。Windows 11 用户可直接看[方案 B](#方案-bwindows-11--wsl2-ubuntulinux-桌面版-koreader)。
 
 ### 方案 A：Android 手机安装与中文神经语音
 
@@ -688,6 +688,86 @@ if %ERRORLEVEL% EQU 0 (
 - 进入 **Tools（工具）→ Audiobook Read-Along → Start reading from current page（从当前页开始朗读）**。
 
 语音设置入口为 **Tools → Audiobook Read-Along → Voice settings（语音设置）**。选择中文/普通话对应的声音，并根据听感调整语速。Android 的文本高亮按句子显示，无法像部分桌面语音引擎那样精确同步到每个词。
+
+### 方案 C：安卓轻读 + Edge TTS
+
+想在安卓手机上听到方案 B 的晓晓、云希等微软音色，可以直接从这里开始。**方案 A 和 C 二选一**。轻读是独立的 KOReader 插件，无需先安装 Audiobook Read-Along 或 SherpaTTS，也不需要电脑、VPS 或 Root。
+
+轻读默认使用安卓系统语音。选择 Edge TTS 时，Termux 在手机上运行 Python 服务，负责向微软请求音频。轻读负责播放、逐句高亮和翻页。
+
+> 在线模式会把选区、当前句及最多四句预读内容发送给微软，预读可能跨页。服务仅监听手机本机的 `127.0.0.1:18759`，其他本机应用也可访问。私密内容建议使用已确认离线的系统引擎。
+
+#### 1. 安装轻读插件
+
+[下载轻读安卓版测试包](/downloads/qingdu-android.zip) · [GitHub 备用下载](https://github.com/iwyang/iwyang.github.io/raw/refs/heads/develop/static/downloads/qingdu-android.zip)
+
+适用于 Android 8.0 及以上。完全退出 KOReader，解压 ZIP，把整个 `qingdu.koplugin` 文件夹复制到 KOReader 数据目录的 `plugins` 下。按默认目录安装后，应能直接找到以下文件。
+
+```text
+/sdcard/koreader/plugins/qingdu.koplugin/main.lua
+/sdcard/koreader/plugins/qingdu.koplugin/reader.dex
+/sdcard/koreader/plugins/qingdu.koplugin/start.sh
+```
+
+重启 KOReader，打开 EPUB，进入 **工具 → 轻读 · 语音朗读 → 测试中文语音**。这一步试听的是安卓系统语音。只用系统语音可以跳过 Termux。若使用自定义数据目录，请同步修改下文命令中的路径。
+
+#### 2. 安装 Termux 并授权
+
+在手机上安装 [Termux（F-Droid）](https://f-droid.org/packages/com.termux/)。如遇 502，可从 [Termux 官方 GitHub 发布页](https://github.com/termux/termux-app/releases/latest) 下载 APK，多数安卓手机选 `arm64-v8a`，不确定时选 `universal`。已安装 Termux 的用户请沿用原安装渠道。
+
+打开手机上的 Termux，执行以下命令，按提示允许访问文件。
+
+```bash
+termux-setup-storage
+```
+
+授权完成后更新软件包列表。
+
+```bash
+pkg update
+```
+
+如果更新时询问是否替换 `openssl.cnf`，希望保留原配置时，在显示 `[default=N]` 的提示处直接回车即可。
+
+#### 3. 设置快捷命令，以后只输入 qd
+
+**已经能启动轻读的用户可以直接从这一步开始。** 如果当前窗口正在运行轻读，先按 `Ctrl+C` 回到命令行。以下两行在 Termux 默认的 Bash 中只需执行一次。
+
+```bash
+echo "alias qd='bash /sdcard/koreader/plugins/qingdu.koplugin/start.sh'" >> ~/.bashrc
+source ~/.bashrc
+```
+
+现在输入两个字母并回车。
+
+```bash
+qd
+```
+
+首次启动会安装 Python 和相关依赖。看到下面这行提示，说明手机上的合成服务已经启动。
+
+```text
+轻读已启动，切回 KOReader 即可。按 Ctrl+C 退出。
+```
+
+**保持 Termux 会话运行，直接切回 KOReader。** 需要停止服务时再按 `Ctrl+C`。快捷命令在手机重启后仍然有效，但服务不会自动启动。重启手机或 Termux 被系统关闭后，打开 Termux 输入 `qd` 即可，无需重新安装。
+
+#### 4. 选择音色并连续朗读
+
+1. 打开一本有可选文字的 EPUB，使用分页模式。进入 **工具 → 轻读 · 语音朗读 → 朗读引擎**，选择 **Edge TTS**。
+2. 在 **Edge 音色** 中选择晓晓、云希、云扬或晓伊，点 **测试中文语音**。可以先试晓晓，语速设为 `-1`，句间停顿选“无”。
+3. 开启 **逐句高亮**，关闭 **单句循环**，点 **连续朗读（自动翻页）**。也可以长按正文，选择 **从这句连续读**。
+4. 底部播放栏可切换上一句、暂停、继续和下一句。暂停后点 **▶** 恢复，点中间的句数不会恢复。再次打开同一本书时，可选 **从上次朗读位置继续**。
+
+#### 5. 常见问题
+
+| 遇到的情况 | 处理方法 |
+| --- | --- |
+| 输入 `qd` 提示 `command not found` | 在 Bash 中执行 `source ~/.bashrc`，再用 `alias qd` 检查路径。如果用的是 Zsh，将同一条别名写入 `~/.zshrc` 并重新加载。 |
+| 提示找不到 `start.sh` | 检查存储权限、插件目录和解压层级，确认没有多套一层文件夹。 |
+| 下载依赖时显示 `Retrying` | 先等自动重试。若最终失败，切换网络后重新输入 `qd`。 |
+| 显示“轻读已启动”，声音还是原来的系统音色 | 在轻读菜单中切换到 Edge TTS，再点“测试中文语音”。启动服务不会自动更换引擎。 |
+| 读到一半停止 | 切回 Termux 检查服务是否还在运行。若已退出，输入 `qd`，回到书中点播放重试。必要时允许 Termux 后台运行，并检查网络连接。 |
 
 ### 方案 B：Windows 11 / WSL2 Ubuntu（Linux 桌面版 KOReader）
 
