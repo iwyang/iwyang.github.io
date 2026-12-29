@@ -649,21 +649,24 @@ if %ERRORLEVEL% EQU 0 (
 
 <a id="阶段八koreader-语音朗读插件audiobook-read-along"></a>
 
-## 阶段八：KOReader 语音朗读（安卓与 Windows）
+<a id="阶段八koreader-语音朗读安卓与-windows"></a>
 
-想在安卓手机上直接听书、不想运行后台服务，可以先试 **方案 B**。已经用惯 Termux 的读者可以继续用 **方案 A**。在 Windows 11 上通过 WSL2 运行 KOReader，请看 **方案 C**。
+## 阶段八：KOReader 语音朗读（安卓、Kindle 与 Windows）
+
+想在安卓手机上直接听书、不想运行后台服务，可以先试 **方案 B**。已经用惯 Termux 的读者可以继续用 **方案 A**。想在 Kindle 上看书、用安卓手机听书，选 **方案 C**。Windows 11 上使用 WSL2 的读者请看 **方案 D**。
 
 | 方案 | Edge TTS 如何启动 | 下载 |
 | --- | --- | --- |
 | [A · 安卓 Termux 版](#方案-a安卓轻读termux-版) | 在 Termux 输入 `qd`，保持会话运行 | [轻读 v0.1.1](/downloads/qingdu-termux-v0.1.1.zip) |
 | [B · 安卓免 Termux 版](#方案-b安卓轻读免-termux-版) | 在 KOReader 内直接选择原生引擎 | [轻读 v0.3 测试版](/downloads/qingdu-native-v0.3.zip) |
-| [C · Windows 11 / WSL2](#方案-cwindows-11--wsl2-ubuntulinux-桌面版-koreader) | 在 Ubuntu 安装依赖后，从 KOReader 启动 | [WSL 语音朗读](/downloads/wsltts.zip) |
+| [C · Kindle 与安卓手机联动](#kindle-tts) | 手机启动轻读助手，Kindle 配对后自动朗读 | [手机 APK](/downloads/Qingdu-Link-0.1.5.apk) · [Kindle 插件](/downloads/qdkindle-apk-v0.1.7.zip) |
+| [D · Windows 11 / WSL2](#方案-dwindows-11--wsl2-ubuntulinux-桌面版-koreader) | 在 Ubuntu 安装依赖后，从 KOReader 启动 | [WSL 语音朗读](/downloads/wsltts.zip) |
 
 **安卓 A、B 二选一。** 两版均适用于 Android 8.0 及以上，插件目录都叫 `qingdu.koplugin`。两版都能选择安卓系统语音，也都默认开启了[锁屏和后台继续朗读](#安卓锁屏朗读)。
 
 **已有旧版的读者**，先完全退出 KOReader。如果 Termux 正在运行轻读，按 `Ctrl+C` 停止服务。把旧的 `qingdu.koplugin` 移到 `plugins` 目录外备份，再把新版文件夹放回原处。不要把两个版本的文件混在一起。
 
-> 三种方案使用 Edge TTS 时都要联网。插件会将选区或当前句及最多四句预读内容发送给微软合成，预读可能跨页。朗读私密文档时，请选择已确认离线的语音引擎。
+> 四种方案使用 Edge TTS 时都要联网。插件会将选区或当前句及最多四句预读内容发送给微软合成，预读可能跨页。朗读私密文档时，请选择已确认离线的语音引擎。
 
 <a id="方案-aandroid-手机安装与中文神经语音"></a>
 <a id="方案-c安卓轻读--edge-tts"></a>
@@ -812,9 +815,54 @@ qd
 
 > 两版均在桌面 KOReader 中模拟了锁屏、解锁和播放完成事件，单页、双页各验证了 37 句的顺序和跨页。尚未做安卓真机长时间锁屏测试。轻读没有独立的安卓前台播放服务，系统深度休眠、断网或清理后台仍可能中断朗读。听书时请保留 KOReader 后台任务。如果应用已被关闭，重新打开书，选 **从上次朗读位置继续**。
 
+<a id="kindle-tts"></a>
+
+### 方案 C：Kindle 看书，安卓手机朗读（免 Termux）
+
+Kindle 没有扬声器，也可以边看边听。Kindle 上的 KOReader 负责逐句高亮和自动翻页，安卓手机用 Edge TTS 合成语音，通过手机扬声器或蓝牙耳机播放。**只需在 Kindle 上打开书，手机不用再导入一份。**
+
+本文以刷入 CrackDroid 的 Kindle 为例。Kindle 需能运行 KOReader 并连接 Wi-Fi。手机需要 Android 8.0 或更高版本。
+
+#### 1. 两台设备分别安装
+
+| 设备 | 下载 | 安装方法 |
+| --- | --- | --- |
+| 安卓手机 | [轻读助手 v0.1.5（APK）](/downloads/Qingdu-Link-0.1.5.apk) | 安装后打开「轻读助手」，无需安装 Termux |
+| Kindle | [轻读 · Kindle 联动 v0.1.7（ZIP）](/downloads/qdkindle-apk-v0.1.7.zip) | 完全退出 KOReader，解压后把整个 `qdkindle.koplugin` 文件夹放进 KOReader 数据目录的 `plugins` 下 |
+
+CrackDroid 上的常见路径为 `/sdcard/koreader/plugins/qdkindle.koplugin/main.lua`。升级前先把旧插件移到 `plugins` 目录外备份。重新打开 KOReader 和一本有文字的 EPUB，切换到**分页模式**。
+
+#### 2. 连接同一 Wi-Fi 或使用手机热点
+
+- **家里有路由器**，让手机和 Kindle 接入同一个可信 Wi-Fi，避开开启了设备隔离的访客网络。
+- **外出用手机热点**，打开手机移动数据和个人热点，再让 Kindle 连上这个热点。老款 Kindle 搜不到热点时，试试 2.4 GHz 频段和 WPA2 加密。Edge TTS 在线合成会消耗手机流量。
+
+连好网络后，在手机轻读助手点 **启动朗读服务**。两种连接方式都直接看助手显示的**手机局域网地址**和 **8 位配对码**，无需查询网关。若显示多个地址，选与 Kindle 同一网络的 Wi-Fi 或热点地址，避开 VPN 虚拟网卡地址。
+
+#### 3. 配对后自动开始朗读
+
+在 Kindle 的书籍页面打开 **工具 → 轻读 · Kindle 联动 → 连接手机**。将助手显示的地址和配对码填在同一行，中间留一个半角空格。例如地址为 `192.168.1.4`，配对码为 `01234567`，就输入以下内容。
+
+```text
+192.168.1.4 01234567
+```
+
+请换成手机上实际显示的两项，保留配对码开头的零。点 **连接并朗读**，听到“你好，手机已连接”后，插件会自动从当前屏第一句开始读，无需再点播放。
+
+#### 4. 控制朗读与排查中断
+
+- **暂停和继续**。朗读时点 Kindle 底栏的 Ⅱ 暂停，暂停后点 ▶ 继续。手机上暂停或继续，Kindle 会同步更新。若在 Kindle 上暂停，请在 Kindle 上继续。
+- **选句与翻页**。用底栏左右按钮切换上一句和下一句。读完当前屏会自动翻页。Edge 模式预读后续四句，预读失败会在读到该句时重新合成。当前句合成失败最多重试四次，仍失败会显示错误码。
+- **连接不上**。切换热点或 Wi-Fi 后，重新查看助手显示的地址。重启朗读服务会更换配对码。使用 VPN 时，确保局域网地址直连。
+- **能连接但朗读卡顿**。先检查手机联网情况。已使用 v2rayNG 的读者可在轻读助手选择「Edge 代理 → 跟随系统 / VPN」，确保轻读助手在代理范围内。Kindle 仍填助手显示的局域网地址。
+- **手机锁屏后中断**。允许轻读助手后台运行和联网，保持 Kindle 的 Wi-Fi 连接。Kindle 深度休眠可能断网。听完在 Kindle 点 ×，再在手机点「停止朗读服务」。
+
+> 配对码和正文在局域网内以明文传输，请只在可信网络使用。Edge TTS 会将朗读和预读的文字发送给微软合成。
+
+<a id="方案-cwindows-11--wsl2-ubuntulinux-桌面版-koreader"></a>
 <a id="方案-bwindows-11--wsl2-ubuntulinux-桌面版-koreader"></a>
 
-### 方案 C：Windows 11 / WSL2 Ubuntu（Linux 桌面版 KOReader）
+### 方案 D：Windows 11 / WSL2 Ubuntu（Linux 桌面版 KOReader）
 
 在 Windows 11 上用 WSL2 运行 Linux 桌面版 KOReader，可以安装 **WSL 语音朗读（wsltts.koplugin）**。这里使用独立的 `wsltts.koplugin`，无需安装安卓轻读，也不依赖 VPS 或笔记同步。
 
