@@ -653,112 +653,25 @@ if %ERRORLEVEL% EQU 0 (
 
 ## 阶段八：KOReader 语音朗读（安卓、Kindle 与 Windows）
 
-想在安卓手机上直接听书、不想运行后台服务，可以先试 **方案 B**。已经用惯 Termux 的读者可以继续用 **方案 A**。想在 Kindle 上看书、用安卓手机听书，选 **方案 C**。Windows 11 上使用 WSL2 的读者请看 **方案 D**。
+在安卓手机上直接听书选 **方案 A**。用 Kindle 看书、手机播放声音选 **方案 B**。在 Windows 11 上使用 WSL2 选 **方案 C**。
 
-| 方案 | Edge TTS 如何启动 | 下载 |
+还没安装 KOReader？[KOReader 官网](https://koreader.rocks/) · [GitHub 备用下载](https://github.com/koreader/koreader/releases/latest)。安卓设备选择匹配处理器架构的 APK，WSL Ubuntu 用户按方案 C 安装 Linux 桌面版。
+
+| 方案 | 安装包 | GitHub 备用下载 |
 | --- | --- | --- |
-| [A · 安卓 Termux 版](#方案-a安卓轻读termux-版) | 在 Termux 输入 `qd`，保持会话运行 | [轻读 v0.1.1](/downloads/qingdu-termux-v0.1.1.zip) |
-| [B · 安卓免 Termux 版](#方案-b安卓轻读免-termux-版) | 在 KOReader 内直接选择原生引擎 | [轻读 v0.3 测试版](/downloads/qingdu-native-v0.3.zip) |
-| [C · Kindle 与安卓手机联动](#kindle-tts) | 手机启动轻读助手，Kindle 配对后自动朗读 | [手机 APK](/downloads/Qingdu-Link-0.1.5.apk) · [Kindle 插件](/downloads/qdkindle-apk-v0.1.7.zip) |
-| [D · Windows 11 / WSL2](#方案-dwindows-11--wsl2-ubuntulinux-桌面版-koreader) | 在 Ubuntu 安装依赖后，从 KOReader 启动 | [WSL 语音朗读](/downloads/wsltts.zip) |
+| [A · 安卓轻读](#方案-a安卓轻读) | [轻读 v0.3 测试版](/downloads/qingdu-native-v0.3.zip) | [安卓插件](https://github.com/iwyang/iwyang.github.io/raw/refs/heads/develop/static/downloads/qingdu-native-v0.3.zip) |
+| [B · Kindle 联动](#kindle-tts) | [手机 APK](/downloads/Qingdu-Link-0.1.5.apk) · [Kindle 插件](/downloads/qdkindle-apk-v0.1.7.zip) | [手机 APK](https://github.com/iwyang/iwyang.github.io/raw/refs/heads/develop/static/downloads/Qingdu-Link-0.1.5.apk) · [Kindle 插件](https://github.com/iwyang/iwyang.github.io/raw/refs/heads/develop/static/downloads/qdkindle-apk-v0.1.7.zip) |
+| [C · Windows 11 / WSL2](#方案-cwindows-11--wsl2-ubuntulinux-桌面版-koreader) | [WSL 语音朗读](/downloads/wsltts.zip) | [WSL 插件](https://github.com/iwyang/iwyang.github.io/raw/refs/heads/develop/static/downloads/wsltts.zip) |
 
-**安卓 A、B 二选一。** 两版均适用于 Android 8.0 及以上，插件目录都叫 `qingdu.koplugin`。两版都能选择安卓系统语音，也都默认开启了[锁屏和后台继续朗读](#安卓锁屏朗读)。
+> 使用 Edge TTS 需要联网。选区、当前句和最多四句预读内容会发送给微软合成。阅读私密文档时，请选择已确认离线的语音引擎。
 
-**已有旧版的读者**，先完全退出 KOReader。如果 Termux 正在运行轻读，按 `Ctrl+C` 停止服务。把旧的 `qingdu.koplugin` 移到 `plugins` 目录外备份，再把新版文件夹放回原处。不要把两个版本的文件混在一起。
+### 方案 A：安卓轻读
 
-> 四种方案使用 Edge TTS 时都要联网。插件会将选区或当前句及最多四句预读内容发送给微软合成，预读可能跨页。朗读私密文档时，请选择已确认离线的语音引擎。
+适用于 Android 8.0 及以上的手机。插件可以直接连接微软语音服务，也可以调用安卓系统语音。
 
-<a id="方案-aandroid-手机安装与中文神经语音"></a>
-<a id="方案-c安卓轻读--edge-tts"></a>
-<a id="方案-b安卓轻读--edge-tts"></a>
+#### 1. 安装或升级
 
-### 方案 A：安卓轻读（Termux 版）
-
-Termux 在手机上运行 Python 语音服务，KOReader 负责播放、逐句高亮和翻页。服务只监听本机的 `127.0.0.1:18759`，其他本机应用也可访问。不再听书时，可以在 Termux 中按 `Ctrl+C` 停止服务。
-
-#### 1. 安装轻读 Termux 版
-
-[下载轻读 Termux 版 v0.1.1](/downloads/qingdu-termux-v0.1.1.zip) · [GitHub 备用下载](https://github.com/iwyang/iwyang.github.io/raw/refs/heads/develop/static/downloads/qingdu-termux-v0.1.1.zip)
-
-适用于 Android 8.0 及以上。完全退出 KOReader，解压 ZIP，把整个 `qingdu.koplugin` 文件夹复制到 KOReader 数据目录的 `plugins` 下。按默认目录安装后，应能直接找到以下文件。
-
-```text
-/sdcard/koreader/plugins/qingdu.koplugin/main.lua
-/sdcard/koreader/plugins/qingdu.koplugin/reader.dex
-/sdcard/koreader/plugins/qingdu.koplugin/start.sh
-```
-
-重启 KOReader，打开 EPUB，进入 **工具 → 轻读 · 语音朗读 → 测试中文语音**。首次安装默认试听安卓系统语音。只用系统语音可以跳过 Termux。若使用自定义数据目录，请同步修改下文命令中的路径。
-
-#### 2. 安装 Termux 并授权
-
-在手机上安装 [Termux（F-Droid）](https://f-droid.org/packages/com.termux/)。如遇 502，可从 [Termux 官方 GitHub 发布页](https://github.com/termux/termux-app/releases/latest) 下载 APK，多数安卓手机选 `arm64-v8a`，不确定时选 `universal`。已安装 Termux 的用户请沿用原安装渠道。
-
-打开手机上的 Termux，执行以下命令，按提示允许访问文件。
-
-```bash
-termux-setup-storage
-```
-
-授权完成后更新软件包列表。
-
-```bash
-pkg update
-```
-
-如果更新时询问是否替换 `openssl.cnf`，希望保留原配置时，在显示 `[default=N]` 的提示处直接回车即可。
-
-#### 3. 设置快捷命令，以后只输入 qd
-
-**已经能启动轻读的用户可以直接从这一步开始。** 如果当前窗口正在运行轻读，先按 `Ctrl+C` 回到命令行。以下两行在 Termux 默认的 Bash 中只需执行一次。
-
-```bash
-echo "alias qd='bash /sdcard/koreader/plugins/qingdu.koplugin/start.sh'" >> ~/.bashrc
-source ~/.bashrc
-```
-
-现在输入两个字母并回车。
-
-```bash
-qd
-```
-
-首次启动会安装 Python 和相关依赖。看到下面这行提示，说明手机上的合成服务已经启动。
-
-```text
-轻读已启动，切回 KOReader 即可。按 Ctrl+C 退出。
-```
-
-**保持 Termux 会话运行，直接切回 KOReader。** 需要停止服务时再按 `Ctrl+C`。快捷命令在手机重启后仍然有效，但服务不会自动启动。重启手机或 Termux 被系统关闭后，打开 Termux 输入 `qd` 即可，无需重新安装。
-
-#### 4. 选择音色并连续朗读
-
-1. 打开一本有可选文字的 EPUB，使用分页模式。进入 **工具 → 轻读 · 语音朗读 → 朗读引擎**，选择 **Edge TTS**。
-2. 在 **Edge 音色** 中选择晓晓、云希、云扬或晓伊，点 **测试中文语音**。可以先试晓晓，语速设为 `-1`，句间停顿选“无”。
-3. 开启 **逐句高亮**，关闭 **单句循环**，点 **连续朗读（自动翻页）**。也可以长按正文，选择 **从这句连续读**。
-4. 底部播放栏可切换上一句、暂停、继续和下一句。暂停后点 **▶** 恢复，点中间的句数不会恢复。再次打开同一本书时，可选 **从上次朗读位置继续**。
-
-**想锁屏听书**，先保持 `qd` 所在的会话运行，按[安卓锁屏朗读](#安卓锁屏朗读)设置 KOReader 和 Termux 的后台权限。升级后只要插件路径没变，原来的 `qd` 仍然有效。
-
-#### 5. 常见问题
-
-| 遇到的情况 | 处理方法 |
-| --- | --- |
-| 输入 `qd` 提示 `command not found` | 在 Bash 中执行 `source ~/.bashrc`，再用 `alias qd` 检查路径。如果用的是 Zsh，将同一条别名写入 `~/.zshrc` 并重新加载。 |
-| 提示找不到 `start.sh` | 检查存储权限、插件目录和解压层级，确认没有多套一层文件夹。 |
-| 下载依赖时显示 `Retrying` | 先等自动重试。若最终失败，切换网络后重新输入 `qd`。 |
-| 显示“轻读已启动”，声音还是原来的系统音色 | 在轻读菜单中切换到 Edge TTS，再点“测试中文语音”。启动服务不会自动更换引擎。 |
-| 读到一半停止 | 切回 Termux 检查服务是否还在运行。若已退出，输入 `qd`，回到书中点播放重试。必要时允许 Termux 后台运行，并检查网络连接。 |
-
-### 方案 B：安卓轻读（免 Termux 版）
-
-[下载轻读原生版 v0.3 测试包](/downloads/qingdu-native-v0.3.zip) · [GitHub 备用下载](https://github.com/iwyang/iwyang.github.io/raw/refs/heads/develop/static/downloads/qingdu-native-v0.3.zip)
-
-这个版本由 KOReader 插件直接连接微软语音服务。无需安装 Termux、Python 或额外的 APK。手机重启后，打开 KOReader 就能使用，不用输入 `qd`。
-
-#### 1. 首次安装、升级或从方案 A 切换
-
-1. 完全退出 KOReader。已安装轻读的读者先按上文备份旧版。从方案 A 切换时可以保留 Termux，方便回退。
+1. 完全退出 KOReader。升级前先把旧的 `qingdu.koplugin` 文件夹移到 `plugins` 目录外备份。
 2. 解压 **`qingdu-native-v0.3.zip`**，将里面的 `qingdu.koplugin` 整个复制到 KOReader 数据目录的 `plugins` 下。按默认路径安装后，检查这三个文件是否在同一层。
 
 ```text
@@ -767,7 +680,6 @@ qd
 /sdcard/koreader/plugins/qingdu.koplugin/reader.dex
 ```
 
-原生版没有 `start.sh` 或 `server.py`。切换版本可沿用原先的朗读设置和书内位置。
 
 #### 2. 选择微软音色并试听
 
@@ -781,43 +693,20 @@ qd
 
 底部播放栏可以切换上一句和下一句。暂停后点 **▶** 继续，点中间的进度文字不会恢复播放。齿轮菜单可调语速、音量和睡眠定时。下次打开同一本书，可选 **从上次朗读位置继续**。
 
-**想锁屏听书**，听到声音后短按电源键即可。若声音中断，按[安卓锁屏朗读](#安卓锁屏朗读)检查 KOReader 的后台权限。原生版无需启动 Termux。
 
 #### 4. 原生版排错与回退
 
 | 现象 | 处理方法 |
 | --- | --- |
-| 菜单仍提示需要 Termux | 确认下载的是原生版，检查插件是否套了两层目录。完全退出 KOReader 后再打开。 |
 | 提示安卓接口不可用 | 检查 `reader.dex`、`bridge.lua` 和 `main.lua` 是否来自同一个原生版压缩包，使用支持 JNI 的安卓 KOReader。 |
 | 在线合成失败或服务拒绝请求 | 确认 KOReader 可以联网，开启手机自动日期与时间。点播放重试，或切到安卓系统语音对比。 |
 | 有高亮但没有声音 | 检查媒体音量和蓝牙输出，分别用两个引擎执行“测试中文语音”。 |
 
-原生版 v0.3 仍在测试中。四种音色已通过 Java 客户端在线合成和音频解码测试。如需回退，完全退出 KOReader，移出新版目录，放回旧版备份。回退到方案 A 并使用 Edge TTS 时，再到 Termux 输入 `qd`。
-
-### 安卓锁屏朗读
-
-方案 A 的 **v0.1.1** 和方案 B 的 **v0.3** 都改掉了旧版锁屏时主动暂停的行为。新版默认在锁屏或切换应用后继续朗读。想让声音跟着屏幕一起停，取消勾选下面的开关即可。
-
-1. 打开一本能选中文字的 EPUB，使用分页模式。在 **工具 → 轻读 · 语音朗读** 中，确认已勾选 **锁屏和后台继续朗读**。
-2. 选择 **连续朗读（自动翻页）**。想快速验证翻页，可以长按本页倒数第二句，选 **从这句连续读**。听到声音后，短按电源键锁屏。
-3. 等读到下一页再解锁。开启 **逐句高亮** 时，高亮会跟到当前句。手动暂停后，解锁不会自动播放，点底栏的 **▶** 才会继续。睡前听书可以先设好 **睡眠定时**。
-
-#### 锁屏后还是会停，怎么排查？
-
-| 什么时候停 | 先检查什么 |
-| --- | --- |
-| 一按电源键就停 | 查看轻读菜单里有没有 **锁屏和后台继续朗读**，并确认已勾选。找不到开关时，检查新版插件的解压路径，完全退出再重启 KOReader。 |
-| 读到这一屏末尾就停 | 确认选了 **连续朗读（自动翻页）**。选择 **仅读本屏** 会在本屏结束时停止。 |
-| 黑屏几分钟后才停 | 点轻读菜单中的 **检查电池优化**。按提示在“全部应用”中找到 KOReader，选择“不优化”或“不限制”。有些手机还需在系统的应用管理里允许后台运行和后台联网。方案 A 使用 Edge TTS 时，Termux 也要这样设置。 |
-| 只有 Edge TTS 会停 | 解锁后查看错误提示，检查网络。方案 A 还要确认 `qd` 仍在运行。可换用已安装离线语音包的系统引擎对比。 |
-
-**仅方案 A 可选**：如果已允许后台运行，黑屏一段时间后仍会中断，可在 Termux 另开一个会话，输入 `termux-wake-lock` 让 CPU 在息屏时保持运行。这样会增加耗电，听完请手动执行 `termux-wake-unlock`。轻读的睡眠定时不会自动释放这个锁。
-
-> 两版均在桌面 KOReader 中模拟了锁屏、解锁和播放完成事件，单页、双页各验证了 37 句的顺序和跨页。尚未做安卓真机长时间锁屏测试。轻读没有独立的安卓前台播放服务，系统深度休眠、断网或清理后台仍可能中断朗读。听书时请保留 KOReader 后台任务。如果应用已被关闭，重新打开书，选 **从上次朗读位置继续**。
+原生版 v0.3 仍在测试中。四种音色已通过 Java 客户端在线合成和音频解码测试。如需回退，完全退出 KOReader，移出新版目录，放回旧版备份。
 
 <a id="kindle-tts"></a>
 
-### 方案 C：Kindle 看书，安卓手机朗读（免 Termux）
+### 方案 B：Kindle 看书，安卓手机朗读
 
 Kindle 没有扬声器，也可以边看边听。Kindle 上的 KOReader 负责逐句高亮和自动翻页，安卓手机用 Edge TTS 合成语音，通过手机扬声器或蓝牙耳机播放。**只需在 Kindle 上打开书，手机不用再导入一份。**
 
@@ -827,7 +716,7 @@ Kindle 没有扬声器，也可以边看边听。Kindle 上的 KOReader 负责�
 
 | 设备 | 下载 | 安装方法 |
 | --- | --- | --- |
-| 安卓手机 | [轻读助手 v0.1.5（APK）](/downloads/Qingdu-Link-0.1.5.apk) | 安装后打开「轻读助手」，无需安装 Termux |
+| 安卓手机 | [轻读助手 v0.1.5（APK）](/downloads/Qingdu-Link-0.1.5.apk) | 安装后打开「轻读助手」 |
 | Kindle | [轻读 · Kindle 联动 v0.1.7（ZIP）](/downloads/qdkindle-apk-v0.1.7.zip) | 完全退出 KOReader，解压后把整个 `qdkindle.koplugin` 文件夹放进 KOReader 数据目录的 `plugins` 下 |
 
 CrackDroid 上的常见路径为 `/sdcard/koreader/plugins/qdkindle.koplugin/main.lua`。升级前先把旧插件移到 `plugins` 目录外备份。重新打开 KOReader 和一本有文字的 EPUB，切换到**分页模式**。
@@ -859,10 +748,10 @@ CrackDroid 上的常见路径为 `/sdcard/koreader/plugins/qdkindle.koplugin/mai
 
 > 配对码和正文在局域网内以明文传输，请只在可信网络使用。Edge TTS 会将朗读和预读的文字发送给微软合成。
 
-<a id="方案-cwindows-11--wsl2-ubuntulinux-桌面版-koreader"></a>
+<a id="方案-dwindows-11--wsl2-ubuntulinux-桌面版-koreader"></a>
 <a id="方案-bwindows-11--wsl2-ubuntulinux-桌面版-koreader"></a>
 
-### 方案 D：Windows 11 / WSL2 Ubuntu（Linux 桌面版 KOReader）
+### 方案 C：Windows 11 / WSL2 Ubuntu（Linux 桌面版 KOReader）
 
 在 Windows 11 上用 WSL2 运行 Linux 桌面版 KOReader，可以安装 **WSL 语音朗读（wsltts.koplugin）**。这里使用独立的 `wsltts.koplugin`，无需安装安卓轻读，也不依赖 VPS 或笔记同步。
 
