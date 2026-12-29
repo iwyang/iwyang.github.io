@@ -716,8 +716,8 @@ Kindle 没有扬声器，也可以边看边听。Kindle 上的 KOReader 负责�
 
 | 设备 | 下载 | 安装方法 |
 | --- | --- | --- |
-| 安卓手机 | [轻读助手 v0.1.5（APK）](/downloads/Qingdu-Link-0.1.5.apk) | 安装后打开「轻读助手」 |
-| Kindle | [轻读 · Kindle 联动 v0.1.7（ZIP）](/downloads/qdkindle-apk-v0.1.7.zip) | 完全退出 KOReader，解压后把整个 `qdkindle.koplugin` 文件夹放进 KOReader 数据目录的 `plugins` 下 |
+| 安卓手机 | [轻读助手 v0.1.5（APK）](/downloads/Qingdu-Link-0.1.5.apk) · [GitHub 备用下载](https://github.com/iwyang/iwyang.github.io/raw/refs/heads/develop/static/downloads/Qingdu-Link-0.1.5.apk) | 安装后打开「轻读助手」 |
+| Kindle | [轻读 · Kindle 联动 v0.1.7（ZIP）](/downloads/qdkindle-apk-v0.1.7.zip) · [GitHub 备用下载](https://github.com/iwyang/iwyang.github.io/raw/refs/heads/develop/static/downloads/qdkindle-apk-v0.1.7.zip) | 完全退出 KOReader，解压后把整个 `qdkindle.koplugin` 文件夹放进 KOReader 数据目录的 `plugins` 下 |
 
 CrackDroid 上的常见路径为 `/sdcard/koreader/plugins/qdkindle.koplugin/main.lua`。升级前先把旧插件移到 `plugins` 目录外备份。重新打开 KOReader 和一本有文字的 EPUB，切换到**分页模式**。
 
