@@ -42,6 +42,10 @@ links:
     description: Welcome to HZH
     website: https://clannad.top/
     image: hzh.jpg
+  - title: polar-bear～Blog
+    description: 如果不曾开始，永远不会抵达。
+    website: https://polar-bear.eu.org/
+    image: polar.jpg
 
 menu:
     main: 
