@@ -660,10 +660,10 @@ if %ERRORLEVEL% EQU 0 (
 | 方案 | 安装包 | GitHub 备用下载 |
 | --- | --- | --- |
 | [A · 安卓轻读](#方案-a安卓轻读) | [轻读 v0.8](/downloads/qingdu-native-v0.8.zip) | [安卓插件](https://raw.githubusercontent.com/iwyang/iwyang.github.io/refs/heads/develop/static/downloads/qingdu-native-v0.8.zip) |
-| [B · Kindle 联动](#kindle-tts) | [助手 v0.1.9](/downloads/Qingdu-Link-0.1.9.apk) · [插件 v0.4.0](/downloads/qdkindle-apk-v0.4.0.zip) | [手机 APK](https://raw.githubusercontent.com/iwyang/iwyang.github.io/refs/heads/develop/static/downloads/Qingdu-Link-0.1.9.apk) · [Kindle 插件](https://raw.githubusercontent.com/iwyang/iwyang.github.io/refs/heads/develop/static/downloads/qdkindle-apk-v0.4.0.zip) |
+| [B · Kindle 联动](#kindle-tts) | [助手 v0.1.10](/downloads/Qingdu-Link-0.1.10.apk) · [插件 v0.4.1](/downloads/qdkindle-apk-v0.4.1.zip) | [手机 APK](https://raw.githubusercontent.com/iwyang/iwyang.github.io/refs/heads/develop/static/downloads/Qingdu-Link-0.1.10.apk) · [Kindle 插件](https://raw.githubusercontent.com/iwyang/iwyang.github.io/refs/heads/develop/static/downloads/qdkindle-apk-v0.4.1.zip) |
 | [C · Windows 11 / WSL2](#方案-cwindows-11--wsl2-ubuntulinux-桌面版-koreader) | [WSL 语音朗读 v1.4](/downloads/wsltts-v1.4.zip) | [WSL 插件](https://raw.githubusercontent.com/iwyang/iwyang.github.io/refs/heads/develop/static/downloads/wsltts-v1.4.zip) |
 
-[下载三端合集](/downloads/Qingdu-continuous-0.8-0.4.0-0.1.9-1.4.zip) · [GitHub 备用下载](https://raw.githubusercontent.com/iwyang/iwyang.github.io/refs/heads/develop/static/downloads/Qingdu-continuous-0.8-0.4.0-0.1.9-1.4.zip)。合集包含三个插件 ZIP 和一个手机 APK。先解压合集，再按设备选择对应文件，单独下载过的文件不用重复安装。
+[下载三端合集](/downloads/Qingdu-continuous-0.8-0.4.1-0.1.10-1.4.zip) · [GitHub 备用下载](https://raw.githubusercontent.com/iwyang/iwyang.github.io/refs/heads/develop/static/downloads/Qingdu-continuous-0.8-0.4.1-0.1.10-1.4.zip)。合集包含三个插件 ZIP 和一个手机 APK。先解压合集，再按设备选择对应文件，单独下载过的文件不用重复安装。
 
 #### 跨页整句朗读
 
@@ -742,10 +742,10 @@ Kindle 没有扬声器，也可以边看边听。Kindle 上的 KOReader 负责�
 
 | 设备 | 下载 | 安装方法 |
 | --- | --- | --- |
-| 安卓手机 | [轻读助手 v0.1.9（APK）](/downloads/Qingdu-Link-0.1.9.apk) · [GitHub 备用下载](https://raw.githubusercontent.com/iwyang/iwyang.github.io/refs/heads/develop/static/downloads/Qingdu-Link-0.1.9.apk) | 安装后打开「轻读助手」 |
-| Kindle | [轻读 · Kindle 联动 v0.4.0（ZIP）](/downloads/qdkindle-apk-v0.4.0.zip) · [GitHub 备用下载](https://raw.githubusercontent.com/iwyang/iwyang.github.io/refs/heads/develop/static/downloads/qdkindle-apk-v0.4.0.zip) | 完全退出 KOReader，解压后把整个 `qdkindle.koplugin` 文件夹放进 KOReader 数据目录的 `plugins` 下 |
+| 安卓手机 | [轻读助手 v0.1.10（APK）](/downloads/Qingdu-Link-0.1.10.apk) · [GitHub 备用下载](https://raw.githubusercontent.com/iwyang/iwyang.github.io/refs/heads/develop/static/downloads/Qingdu-Link-0.1.10.apk) | 安装后打开「轻读助手」 |
+| Kindle | [轻读 · Kindle 联动 v0.4.1（ZIP）](/downloads/qdkindle-apk-v0.4.1.zip) · [GitHub 备用下载](https://raw.githubusercontent.com/iwyang/iwyang.github.io/refs/heads/develop/static/downloads/qdkindle-apk-v0.4.1.zip) | 完全退出 KOReader，解压后把整个 `qdkindle.koplugin` 文件夹放进 KOReader 数据目录的 `plugins` 下 |
 
-先在手机上安装或覆盖升级轻读助手 v0.1.9，再更新 Kindle 插件。手机会把播放进度回传给 Kindle，供翻页和高亮使用。助手已删去开关下方的重试说明，自动重试仍然有效。
+先在手机上安装或覆盖升级轻读助手 v0.1.10，再更新 Kindle 插件。手机会把播放进度回传给 Kindle，供翻页和高亮使用。
 
 CrackDroid 上的常见路径为 `/sdcard/koreader/plugins/qdkindle.koplugin/main.lua`。升级前先把旧插件移到 `plugins` 目录外备份。重新打开 KOReader 和一本有文字的 EPUB，切换到**分页模式**。
 
@@ -754,7 +754,7 @@ CrackDroid 上的常见路径为 `/sdcard/koreader/plugins/qdkindle.koplugin/mai
 - **家里有路由器**，让手机和 Kindle 接入同一个可信 Wi-Fi，避开开启了设备隔离的访客网络。
 - **外出用手机热点**，打开手机移动数据和个人热点，再让 Kindle 连上这个热点。老款 Kindle 搜不到热点时，试试 2.4 GHz 频段和 WPA2 加密。Edge TTS 在线合成会消耗手机流量。
 
-连好网络后，在手机轻读助手点 **启动朗读服务**。两种连接方式都直接看助手显示的**手机局域网地址**和 **8 位配对码**，无需查询网关。若显示多个地址，选与 Kindle 同一网络的 Wi-Fi 或热点地址，避开 VPN 虚拟网卡地址。
+连好网络后，在手机轻读助手点 **启动朗读服务**。两种连接方式都直接看助手显示的**手机局域网地址**和 **8 位配对码**，无需查询网关。助手会过滤常见的 VPN 虚拟网卡和移动数据接口。若仍显示多个地址，选与 Kindle 同一网络的 Wi-Fi 或热点地址，避开 VPN 虚拟网卡地址。
 
 #### 3. 配对后自动开始朗读
 
@@ -769,6 +769,7 @@ CrackDroid 上的常见路径为 `/sdcard/koreader/plugins/qdkindle.koplugin/mai
 #### 4. 控制朗读与排查中断
 
 - **暂停和继续**。朗读时点 Kindle 底栏的 Ⅱ 暂停，暂停后点 ▶ 继续。手机上暂停或继续，Kindle 会同步更新。若在 Kindle 上暂停，请在 Kindle 上继续。
+- **暂停后断线**。底栏会保留当前句。若显示「重新连接」，确认手机朗读服务已启动，点 ▶ 重连。连接恢复后会从当前句开头重读。若提示连接被占用，稍后再点 ▶。手机地址或配对码有变化时，请重新进入「连接手机」配对。
 - **选句与翻页**。用底栏左右按钮切换上一句和下一句。读完当前屏会自动翻页。
 - **跨页朗读**。在 Kindle 上选「连续朗读（自动翻页）」。若整句话读完后才翻页，请检查手机助手和 Kindle 插件是否都已更新。
 - **连接不上**。切换热点或 Wi-Fi 后，重新查看助手显示的地址。重启朗读服务会更换配对码。使用 VPN 时，确保局域网地址直连。
