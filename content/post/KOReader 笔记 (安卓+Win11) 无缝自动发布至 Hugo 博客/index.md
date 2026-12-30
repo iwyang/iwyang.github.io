@@ -1,9 +1,9 @@
 ---
 title: "KOReader 笔记 (安卓+Win11) 无缝自动发布至 Hugo 博客"
 slug: "koreader-sync-ultimate-guide"
-description: "把安卓或 Win11 上的 KOReader 批注同步到 VPS，自动拆分为 Hugo 读书笔记，再通过 GitHub Actions 发布，附同步排错记录。"
+description: "在安卓与 Windows 上同步 KOReader 批注，自动发布 Hugo 读书笔记。附安卓、Kindle 与 Windows WSL 朗读插件下载、跨页整句朗读和网络设置教程。"
 date: 2026-02-28T19:00:00+08:00
-lastmod: 2026-03-05T20:00:00+08:00
+lastmod: 2026-12-31T01:31:04+08:00
 draft: false
 toc: true
 weight: false
@@ -659,24 +659,46 @@ if %ERRORLEVEL% EQU 0 (
 
 | 方案 | 安装包 | GitHub 备用下载 |
 | --- | --- | --- |
-| [A · 安卓轻读](#方案-a安卓轻读) | [轻读 v0.5 测试版](/downloads/qingdu-native-v0.5.zip) | [安卓插件](https://github.com/iwyang/iwyang.github.io/raw/refs/heads/develop/static/downloads/qingdu-native-v0.5.zip) |
-| [B · Kindle 联动](#kindle-tts) | [手机 APK](/downloads/Qingdu-Link-0.1.5.apk) · [Kindle 插件](/downloads/qdkindle-apk-v0.1.8.zip) | [手机 APK](https://github.com/iwyang/iwyang.github.io/raw/refs/heads/develop/static/downloads/Qingdu-Link-0.1.5.apk) · [Kindle 插件](https://github.com/iwyang/iwyang.github.io/raw/refs/heads/develop/static/downloads/qdkindle-apk-v0.1.8.zip) |
-| [C · Windows 11 / WSL2](#方案-cwindows-11--wsl2-ubuntulinux-桌面版-koreader) | [WSL 语音朗读 v1.1](/downloads/wsltts-v1.1.zip) | [WSL 插件](https://github.com/iwyang/iwyang.github.io/raw/refs/heads/develop/static/downloads/wsltts-v1.1.zip) |
+| [A · 安卓轻读](#方案-a安卓轻读) | [轻读 v0.8](/downloads/qingdu-native-v0.8.zip) | [安卓插件](https://raw.githubusercontent.com/iwyang/iwyang.github.io/refs/heads/develop/static/downloads/qingdu-native-v0.8.zip) |
+| [B · Kindle 联动](#kindle-tts) | [助手 v0.1.9](/downloads/Qingdu-Link-0.1.9.apk) · [插件 v0.4.0](/downloads/qdkindle-apk-v0.4.0.zip) | [手机 APK](https://raw.githubusercontent.com/iwyang/iwyang.github.io/refs/heads/develop/static/downloads/Qingdu-Link-0.1.9.apk) · [Kindle 插件](https://raw.githubusercontent.com/iwyang/iwyang.github.io/refs/heads/develop/static/downloads/qdkindle-apk-v0.4.0.zip) |
+| [C · Windows 11 / WSL2](#方案-cwindows-11--wsl2-ubuntulinux-桌面版-koreader) | [WSL 语音朗读 v1.4](/downloads/wsltts-v1.4.zip) | [WSL 插件](https://raw.githubusercontent.com/iwyang/iwyang.github.io/refs/heads/develop/static/downloads/wsltts-v1.4.zip) |
 
-三个插件都可以从朗读菜单或底栏齿轮进入 **Edge 预读**。句数指当前句之后提前合成的句子数量。设置自动保存，从下一句生效。Kindle 用户在阅读器上调整，手机端使用轻读助手 v0.1.5。
+[下载三端合集](/downloads/Qingdu-continuous-0.8-0.4.0-0.1.9-1.4.zip) · [GitHub 备用下载](https://raw.githubusercontent.com/iwyang/iwyang.github.io/refs/heads/develop/static/downloads/Qingdu-continuous-0.8-0.4.0-0.1.9-1.4.zip)。合集包含三个插件 ZIP 和一个手机 APK。先解压合集，再按设备选择对应文件，单独下载过的文件不用重复安装。
 
-> 使用 Edge TTS 需要联网。选区、当前句和最多四句预读内容会发送给微软合成。阅读私密文档时，请选择已确认离线的语音引擎。
+#### 跨页整句朗读
+
+打开可重排的 EPUB，切换到**分页模式**，选择 **连续朗读（自动翻页）**。如果一句话在页尾还没说完，插件会把下一屏的后半句一起合成，播放时翻页并切换高亮。翻页时机按播放进度和文字长度估算，可能稍早或稍晚。页末恰好是句末时，仍有自然停顿。
+
+单页和双页都支持这项功能。遇到空白页、隐藏阅读流、超长段落或无法提取的文字，仍可能分段。选择 **仅读本屏** 会在当前屏结束时停止。
+
+#### 三端通用的 Edge TTS 设置
+
+打开底栏齿轮或朗读菜单。Kindle 用户在阅读器上调整，手机助手负责合成和播放。
+
+| 设置 | 默认值 | 调整建议 |
+| --- | --- | --- |
+| 启动缓冲 | 首句就绪即播 | 首句合成好就播放。开头常卡顿时，可选含首句的 2～5 句，最多额外等 3 秒。 |
+| Edge 预读 | 4 句 | 可选 0～10 句。设为 0 可关闭后台预读。 |
+| 并发合成 | 2 路 | 可选 2、3、4 路。遇到服务限流时，先用 2 路。 |
+| 网络协议 | 自动 | 直连不稳时，可分别试优先 IPv4 和优先 IPv6。 |
+| 弱网优化 | 开启 | 对部分临时错误提前重试，遇到 HTTP 503 时延长重试间隔。 |
+
+**预读 4 句**指播放当前句时，后台尽量准备后面 4 句。下一句准备好就能接着播放，无需等满 4 句。开头很快、读到中途偶尔停顿时，先把预读调到 6 句。当前句合成失败后最多自动重试 4 次，仍失败时停在该句，点 ▶ 重试。
+
+升级后如果仍显示旧值，例如预读 2 句，可点 **恢复朗读网络默认设置**。这只重置上表五项，保留音色、语速和阅读位置。
+
+> Edge TTS 需要联网，选区或当前整句和最多 10 句预读内容会发送给微软。即使预读设为 0，跨页的当前句也可能包含下一屏的文字。阅读私密内容时，请使用已确认离线的语音引擎。
 
 ### 方案 A：安卓轻读
 
-[下载安卓轻读 v0.5](/downloads/qingdu-native-v0.5.zip) · [GitHub 备用下载](https://github.com/iwyang/iwyang.github.io/raw/refs/heads/develop/static/downloads/qingdu-native-v0.5.zip)
+[下载安卓轻读 v0.8](/downloads/qingdu-native-v0.8.zip) · [GitHub 备用下载](https://raw.githubusercontent.com/iwyang/iwyang.github.io/refs/heads/develop/static/downloads/qingdu-native-v0.8.zip)
 
 适用于 Android 8.0 及以上的手机。插件可以直接连接微软语音服务，也可以调用安卓系统语音。
 
 #### 1. 安装或升级
 
 1. 完全退出 KOReader。升级前先把旧的 `qingdu.koplugin` 文件夹移到 `plugins` 目录外备份。
-2. 解压 **`qingdu-native-v0.5.zip`**，将里面的 `qingdu.koplugin` 整个复制到 KOReader 数据目录的 `plugins` 下。按默认路径安装后，检查这三个文件是否在同一层。
+2. 解压 **`qingdu-native-v0.8.zip`**，将里面的 `qingdu.koplugin` 整个复制到 KOReader 数据目录的 `plugins` 下。按默认路径安装后，检查这三个文件是否在同一层。
 
 ```text
 /sdcard/koreader/plugins/qingdu.koplugin/main.lua
@@ -689,11 +711,11 @@ if %ERRORLEVEL% EQU 0 (
 
 1. 重新打开 KOReader，进入一本有可选文字的 EPUB。打开 **工具 → 轻读 · 语音朗读 → 朗读引擎**，选择 **Edge TTS 原生（文本发送至微软）**。首次安装默认是安卓系统语音。
 2. 在 **Edge 音色** 中选择晓晓、晓伊、云扬或云希，点 **测试中文语音**。建议先试晓晓，语速设为 `-1`，句间停顿选“无”。
-3. 在 **Edge 预读** 中选择关闭、1、2、3 或 4 句，默认 **2 句**。连续朗读时，本屏不足时跨页补齐，书末按剩余句数预读。预读失败时，轮到该句会重新合成。当前句首次合成失败后最多自动重试 4 次，仍失败则停在该句，点 ▶ 手动重试。
+3. 在底栏齿轮确认 **启动缓冲 → 首句就绪即播**、**Edge 预读 → 4 句**。首次播放仍需等待微软返回首句音频。
 
 #### 3. 连续朗读、暂停和续读
 
-使用**分页模式**，开启 **逐句高亮**，关闭 **单句循环**。点 **连续朗读（自动翻页）** 从当前屏开始，也可以长按正文选 **从这句连续读**。单双页模式都会读完本屏再翻页。想在当前屏结束时停止，选择 **仅读本屏**。
+使用**分页模式**，开启 **逐句高亮**，关闭 **单句循环**。点 **连续朗读（自动翻页）** 从当前屏开始，也可以长按正文选 **从这句连续读**。单页和双页都支持跨页整句朗读。想在当前屏结束时停止，选择 **仅读本屏**。
 
 底栏中间显示「朗读中 1/8」或「已暂停 1/8」，表示当前句序号和本屏总句数。底部播放栏可以切换上一句和下一句。暂停后点 **▶** 继续，点中间的进度文字不会恢复播放。齿轮菜单可调语速、音量和睡眠定时。下次打开同一本书，可选 **从上次朗读位置继续**。
 
@@ -706,7 +728,7 @@ if %ERRORLEVEL% EQU 0 (
 | 在线合成失败或服务拒绝请求 | 确认 KOReader 可以联网，开启手机自动日期与时间。点播放重试，或切到安卓系统语音对比。 |
 | 有高亮但没有声音 | 检查媒体音量和蓝牙输出，分别用两个引擎执行“测试中文语音”。 |
 
-原生版 v0.5 仍在测试中。四种音色已通过 Java 客户端在线合成和音频解码测试。如需回退，完全退出 KOReader，移出新版目录，放回旧版备份。
+如需回退，完全退出 KOReader，移出新版目录，放回旧版备份。
 
 <a id="kindle-tts"></a>
 
@@ -720,8 +742,10 @@ Kindle 没有扬声器，也可以边看边听。Kindle 上的 KOReader 负责�
 
 | 设备 | 下载 | 安装方法 |
 | --- | --- | --- |
-| 安卓手机 | [轻读助手 v0.1.5（APK）](/downloads/Qingdu-Link-0.1.5.apk) · [GitHub 备用下载](https://github.com/iwyang/iwyang.github.io/raw/refs/heads/develop/static/downloads/Qingdu-Link-0.1.5.apk) | 安装后打开「轻读助手」 |
-| Kindle | [轻读 · Kindle 联动 v0.1.8（ZIP）](/downloads/qdkindle-apk-v0.1.8.zip) · [GitHub 备用下载](https://github.com/iwyang/iwyang.github.io/raw/refs/heads/develop/static/downloads/qdkindle-apk-v0.1.8.zip) | 完全退出 KOReader，解压后把整个 `qdkindle.koplugin` 文件夹放进 KOReader 数据目录的 `plugins` 下 |
+| 安卓手机 | [轻读助手 v0.1.9（APK）](/downloads/Qingdu-Link-0.1.9.apk) · [GitHub 备用下载](https://raw.githubusercontent.com/iwyang/iwyang.github.io/refs/heads/develop/static/downloads/Qingdu-Link-0.1.9.apk) | 安装后打开「轻读助手」 |
+| Kindle | [轻读 · Kindle 联动 v0.4.0（ZIP）](/downloads/qdkindle-apk-v0.4.0.zip) · [GitHub 备用下载](https://raw.githubusercontent.com/iwyang/iwyang.github.io/refs/heads/develop/static/downloads/qdkindle-apk-v0.4.0.zip) | 完全退出 KOReader，解压后把整个 `qdkindle.koplugin` 文件夹放进 KOReader 数据目录的 `plugins` 下 |
+
+先在手机上安装或覆盖升级轻读助手 v0.1.9，再更新 Kindle 插件。手机会把播放进度回传给 Kindle，供翻页和高亮使用。助手已删去开关下方的重试说明，自动重试仍然有效。
 
 CrackDroid 上的常见路径为 `/sdcard/koreader/plugins/qdkindle.koplugin/main.lua`。升级前先把旧插件移到 `plugins` 目录外备份。重新打开 KOReader 和一本有文字的 EPUB，切换到**分页模式**。
 
@@ -746,7 +770,7 @@ CrackDroid 上的常见路径为 `/sdcard/koreader/plugins/qdkindle.koplugin/mai
 
 - **暂停和继续**。朗读时点 Kindle 底栏的 Ⅱ 暂停，暂停后点 ▶ 继续。手机上暂停或继续，Kindle 会同步更新。若在 Kindle 上暂停，请在 Kindle 上继续。
 - **选句与翻页**。用底栏左右按钮切换上一句和下一句。读完当前屏会自动翻页。
-- **预读句数**。在 Kindle 底栏点齿轮，打开 **Edge 预读**，默认 **2 句**，可选关闭、1、2、3 或 4 句。连续朗读支持跨页预读。预读失败会在读到该句时重新合成。当前句合成失败最多重试四次，仍失败会显示错误码。
+- **跨页朗读**。在 Kindle 上选「连续朗读（自动翻页）」。若整句话读完后才翻页，请检查手机助手和 Kindle 插件是否都已更新。
 - **连接不上**。切换热点或 Wi-Fi 后，重新查看助手显示的地址。重启朗读服务会更换配对码。使用 VPN 时，确保局域网地址直连。
 - **能连接但朗读卡顿**。先检查手机联网情况。已使用 v2rayNG 的读者可在轻读助手选择「Edge 代理 → 跟随系统 / VPN」，确保轻读助手在代理范围内。Kindle 仍填助手显示的局域网地址。
 - **手机锁屏后中断**。允许轻读助手后台运行和联网，保持 Kindle 的 Wi-Fi 连接。Kindle 深度休眠可能断网。听完在 Kindle 点 ×，再在手机点「停止朗读服务」。
@@ -765,11 +789,11 @@ CrackDroid 上的常见路径为 `/sdcard/koreader/plugins/qdkindle.koplugin/mai
 | Windows 离线（默认） | 断网阅读、私密文档 | Windows 安装可供 System.Speech 调用的中文语音 |
 | Edge TTS 在线 | 小说听书、切换中文音色 | 在 Ubuntu 安装依赖，朗读时保持联网 |
 
-> Edge TTS 会将选中文字或当前句及预加载的后续最多四句发送给微软合成语音，连续朗读时可能包含下一屏开头。私密内容建议用 Windows 离线模式。
+> Edge TTS 会将选中文字或当前句及预加载的后续最多十句发送给微软合成语音，连续朗读时可能包含下一屏开头。私密内容建议用 Windows 离线模式。
 
 #### 1. 把插件装到正确的目录
 
-[下载 WSL 语音朗读插件（wsltts-v1.1.zip）](/downloads/wsltts-v1.1.zip) · [GitHub 备用下载](https://github.com/iwyang/iwyang.github.io/raw/refs/heads/develop/static/downloads/wsltts-v1.1.zip)
+[下载 WSL 语音朗读插件（wsltts-v1.4.zip）](/downloads/wsltts-v1.4.zip) · [GitHub 备用下载](https://raw.githubusercontent.com/iwyang/iwyang.github.io/refs/heads/develop/static/downloads/wsltts-v1.4.zip)
 
 先退出 KOReader。以下命令都在 **Windows PowerShell** 里执行，假设发行版名为 `Ubuntu`，默认用户就是平时启动 KOReader 的用户。先确认发行版、用户名和主目录。
 
@@ -821,22 +845,22 @@ wsl -d Ubuntu -- bash -lc 'sudo apt update && sudo apt install -y python3-venv l
 
 #### 4. 开始听书，逐句高亮并自动翻页
 
-用可重排的 EPUB，阅读模式设为**分页**。选择 **连续朗读（自动翻页）**，先听到下一页确认衔接正常。双页模式会按阅读顺序读完本屏再翻页。选择 **仅读本屏** 则会在这一屏结束时停止。
+用可重排的 EPUB，阅读模式设为**分页**。选择 **连续朗读（自动翻页）**，先听到下一页确认衔接正常。双页模式按阅读顺序朗读。遇到跨页的长句，插件会在播放时翻页。选择 **仅读本屏** 则会在这一屏结束时停止。
 
-- 在 **Edge 预读** 中选择关闭、1、2、3 或 4 句，默认 **2 句**。连续朗读时，本屏不足时跨页补齐，书末按剩余句数预读。预读失败时，轮到该句会重新合成。当前句首次合成失败后最多自动重试 4 次，仍失败则停在该句，点 ▶ 手动重试。
+- 使用 Edge TTS 时，可从底栏齿轮调整上表五项设置。Windows 离线语音如果不提供播放进度，可能在整句读完后才翻页。
 - 底栏中间显示「朗读中 1/8」或「已暂停 1/8」，表示当前句序号和本屏总句数。底部播放栏可切换上一句、暂停或继续、下一句。暂停后要点 **▶** 才能继续，点中间的状态文字和句数不会恢复播放。
 - 齿轮菜单可以调整音色、语速、音量、逐句高亮、单句循环和睡眠定时。切换引擎后需重新开始朗读。
 - 下次打开同一本书，可选 **从上次朗读位置继续**。扫描版 PDF 没有可直接提取的正文，不能按上述方式逐句朗读。
 
 #### 5. 长文卡顿、重复朗读或没有声音怎么办？
 
-先退出 KOReader，单独运行随包附带的长文测试。脚本独立于阅读器设置，默认预读 2 句。可把下方命令中的 `bash long-test.sh` 改为 `bash long-test.sh 4` 测试预读 4 句，参数范围为 0～4。它会用晓晓朗读一篇约 500 字的示例文章，不读取你的书库。
+先退出 KOReader，运行随包附带的长文测试。脚本使用晓晓朗读 31 句示例文字，不读取书库。默认参数为预读 4 句、首句就绪即播、并发 2 路、协议自动、弱网优化开启。脚本独立于阅读器设置。要比较预读 6 句的效果，把命令里的 `bash long-test.sh` 换成 `bash long-test.sh 6`。
 
 ```powershell
 wsl -d Ubuntu -- bash -lc 'cd ~/.config/koreader/plugins/wsltts.koplugin && bash long-test.sh'
 ```
 
-开头显示 **Windows 原生**，表示由 Windows 默认音频设备播放，当前句使用临时音频文件，正常结束后清除。显示 **SDL / WSLg**，表示音频走 Linux 通道。每句的“播放前等待”是上一句播放完成到下一句启动的间隔，不含音频内部的停顿。
+开头显示 **Windows 原生**，表示由 Windows 默认音频设备播放，当前句使用临时音频文件，正常结束后清除。显示 **SDL / WSLg**，表示音频走 Linux 通道。看末尾汇总时，把首句等待和句间等待分开比较。首句等待反映起读速度，句间累计等待、最长等待和超过 1 秒的次数反映后续流畅度。
 
 | 现象 | 处理方法 |
 | --- | --- |
