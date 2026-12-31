@@ -16,8 +16,8 @@ tags: ["hugo", "KOReader"]
 
 HugoSync 把 KOReader 划线和想法同步到自己的 VPS。WSL 和安卓打开同一份 EPUB，可以互相看到笔记。VPS 收到新书摘后立即尝试推送，网站仍需等待 GitHub Actions 构建部署。书摘沿用本站的独立卡片。下方原有的 FolderSync、Rsync 和朗读教程继续保留。旧脚本和 HugoSync 建议只选一套负责发布。
 
-- [下载 KOReader 插件，WSL 和安卓通用](/downloads/hugosync/hugosync.koplugin.zip)
-- [下载 Debian VPS 安装包](/downloads/hugosync/hugosync-debian.tar.gz)
+- [下载 KOReader 插件，WSL 和安卓通用](/downloads/hugosync/hugosync.koplugin.zip) · [**GitHub 备用下载**](https://raw.githubusercontent.com/iwyang/iwyang.github.io/develop/static/downloads/hugosync/hugosync.koplugin.zip)
+- [下载 Debian VPS 安装包](/downloads/hugosync/hugosync-debian.tar.gz) · [**GitHub 备用下载**](https://raw.githubusercontent.com/iwyang/iwyang.github.io/develop/static/downloads/hugosync/hugosync-debian.tar.gz)
 - [Debian 安装 Docker Engine 和 Compose 插件](https://docs.docker.com/engine/install/debian/)
 
 ### 一、在 Debian VPS 安装
