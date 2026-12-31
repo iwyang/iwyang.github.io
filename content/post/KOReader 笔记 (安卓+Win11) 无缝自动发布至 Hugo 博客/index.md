@@ -3,7 +3,7 @@ title: "KOReader 笔记 (安卓+Win11) 无缝自动发布至 Hugo 博客"
 slug: "koreader-sync-ultimate-guide"
 description: "在安卓与 Windows 上同步 KOReader 批注，自动发布 Hugo 读书笔记。附安卓、Kindle 与 Windows WSL 朗读插件下载、跨页整句朗读和网络设置教程。"
 date: 2026-02-28T19:00:00+08:00
-lastmod: 2026-12-31T01:31:04+08:00
+lastmod: 2027-01-01T00:36:34+08:00
 draft: false
 toc: true
 weight: false
@@ -11,6 +11,140 @@ image: ""
 categories: ["技术"]
 tags: ["hugo", "KOReader"]
 ---
+
+## 新版 HugoSync · 安装、发布与 VPS 迁移
+
+HugoSync 把 KOReader 划线和想法同步到自己的 VPS。WSL 和安卓打开同一份 EPUB，可以互相看到笔记。VPS 收到新书摘后立即尝试推送，网站仍需等待 GitHub Actions 构建部署。书摘沿用本站的独立卡片。下方原有的 FolderSync、Rsync 和朗读教程继续保留。旧脚本和 HugoSync 建议只选一套负责发布。
+
+- [下载 KOReader 插件，WSL 和安卓通用](/downloads/hugosync/hugosync.koplugin.zip)
+- [下载 Debian VPS 安装包](/downloads/hugosync/hugosync-debian.tar.gz)
+- [Debian 安装 Docker Engine 和 Compose 插件](https://docs.docker.com/engine/install/debian/)
+
+### 一、在 Debian VPS 安装
+
+准备一台 Debian x86_64 VPS，安装 Nginx 和 Docker Compose v2。把同步域名的 A 记录指向 VPS 公网 IPv4，开放 TCP 80 和 443。残留的 AAAA 记录也要更新或删除。使用 Cloudflare 管理 DNS 时，初次配置可以用「仅 DNS」。下文用 `x.bore.vip` 举例，换成自己的域名时，设备配置也用相同地址。
+
+```bash
+sudo apt-get update
+sudo apt-get install -y nginx certbot python3 curl git openssh-client ca-certificates util-linux
+docker compose version
+sudo systemctl enable --now nginx
+```
+
+进入 VPS 的 root shell 下载并解压。**迁移旧 VPS 时，先备份和恢复数据，再运行 install.sh。**
+
+```bash
+sudo -i
+umask 077
+curl -fL https://bore.vip/downloads/hugosync/hugosync-debian.tar.gz -o /tmp/hugosync-debian.tar.gz
+mkdir -p /opt/hugosync-x
+tar -xzf /tmp/hugosync-debian.tar.gz -C /opt/hugosync-x
+cd /opt/hugosync-x
+bash install.sh x.bore.vip
+```
+
+也可在命令末尾加上新 VPS 的 IPv4，安装时会先检查 DNS。Certbot 首次运行会询问邮箱和条款。安装器通过 Nginx 提供 `https://x.bore.vip/sync`，API 仅绑定在 `127.0.0.1:8877`。如果 Nginx 已配置同一个域名，安装器会停止，保留已有站点。可先用 `nginx -T` 查配置，再合并本包的反代规则。容器首次构建需要从 Docker Hub 拉取 Python 镜像，并从 PyPI 安装依赖。
+
+在电脑上验证 HTTPS：
+
+```powershell
+curl.exe -i -H "Content-Type: application/json" -d "[]" https://x.bore.vip/sync
+```
+
+返回 **HTTP 401** 和 `Unauthorized` 表示接口可访问，且正确拒绝了没有携带设备令牌的请求。根路径返回 404 属于正常行为。此时可以测试同步，博客自动发布还没开启。
+
+### 二、安装 WSL 和安卓插件
+
+1. 完全退出两台设备的 KOReader，把解压得到的整个 `hugosync.koplugin` 放到各自数据目录的 `plugins/`。
+2. 通过 SSH/SFTP 从 VPS 下载设备配置。WSL 使用 `/opt/hugosync-x/devices/wsl/config.json`，安卓使用 `/opt/hugosync-x/devices/android/config.json`。两边都把文件放在自己的 `hugosync/config.json`。安卓数据目录通常为 `内部存储/koreader/`。WSL 可运行 `find "$HOME" /opt -name settings.reader.lua -print 2>/dev/null` 确认实际数据目录。
+3. 两台设备打开**同一份 EPUB 文件**。先在已有笔记的旧设备点 **工具 → HugoSync → 立即同步**，然后在新设备打开同一本书，点 **只拉取本书标注**。先拿一本书验证，再迁移其他书。
+4. 如果找不到配置，按插件弹窗里的完整路径检查。更新插件时保留 `hugosync/` 数据目录。`config.json` 中的设备令牌留在本机和 VPS，勿上传 GitHub。
+
+| 菜单 | 用途 |
+|---|---|
+| 立即同步 | 上传本书改动并拉取其他设备笔记。 |
+| 只拉取本书标注 | 拉取更新，不上传本机的新改动。 |
+| 自动同步设置 | 分别控制自动上传、自动拉取和 EPUB 双向同步。 |
+| 博客与删除 | 处理说明冲突，控制删除划线时是否撤下博客卡片。 |
+
+开书后约 1 秒开始自动拉取，阅读时约每 15 秒检查一次。保存划线或想法后约 1 秒尝试上传。断网时，保留本机笔记，恢复后可回到本书点「立即同步」。双向同步适用于同版本 EPUB 的划线和想法。电子书文件、PDF 双向标注和阅读进度需要另行处理。
+
+### 三、启用博客发布
+
+本站的 VPS 会向 `iwyang/iwyang.github.io` 的 `develop` 分支推送。使用其他仓库时，需要先调整安装包的 `enable-publish.sh`、`publish.sh` 和内容目录。启用之前，先为当前仓库创建一把独立部署密钥。已有密钥请保留。
+
+```bash
+install -d -m 700 /root/.ssh
+test -e /root/.ssh/hugosync-blog || ssh-keygen -t ed25519 -f /root/.ssh/hugosync-blog -N '' -C hugosync
+cat /root/.ssh/hugosync-blog.pub
+```
+
+把公钥加入 GitHub 仓库的 **Settings → Deploy keys → Add deploy key**，勾选 **Allow write access**。首次 SSH 连接时，核对 GitHub 的主机指纹再确认。GitHub 会报告是否成功认证，它不提供交互式 SSH shell。然后在 VPS 执行以下命令。 [GitHub 官方 SSH 指纹](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints)
+
+```bash
+ssh -T -o IdentitiesOnly=yes -i /root/.ssh/hugosync-blog git@github.com
+cd /opt/hugosync-x
+bash enable-publish.sh
+```
+
+只在一台 VPS 上启用发布。用一条测试划线验证 **KOReader 同步 → VPS 收到 → develop 有提交 → GitHub Actions 部署 → 博客出现卡片**。新书摘使用旧版中文目录命名，已发布的书摘保留原链接。只划线也会发布，含 `#私密` 或 `#草稿` 的说明仍只保存在 VPS。
+
+要从 GitHub 同步修改，在 `develop` 编辑 HugoSync 生成的 `index.md`，只改 `<hr class="note-divider"><p>…</p>` 中的说明文字，换行用 `<br>`。标题、标签、原文和排版照常保留。两处同时修改时，在设备端的 **博客与删除 → 处理本书说明冲突** 选择版本。删除整条划线和删除已关联的 GitHub 书摘都能联动。旧脚本生成的文章没有标注关联，仍按原方式管理。
+
+### 四、更换 VPS 或公网 IP
+
+**只是同一台 VPS 换 IP**：更新同步域名的 A 记录，检查 AAAA、防火墙和 Nginx。证书签给域名，机器和域名都没变时通常无需重签。KOReader 用域名连接，设备配置通常不用改。SSH、SFTP 和服务商防火墙中写死的 IP 要换成新值。
+
+**更换整台 VPS**：GitHub 上已发布的文章会保留。两台阅读设备之间的历史标注、令牌及冲突记录在 VPS 的数据库里，要一起迁移。先在新机准备 Docker、Nginx 和安装包，暂缓发布。
+
+1. 在旧设备先完成一次同步。然后在旧 VPS 停止发布和同步接口，以免复制过程中仍有数据写入。新版安装包中的 `backup-state.sh` 可复制到旧 VPS 的安装目录使用。
+
+   ```bash
+   sudo -i
+   cd /opt/hugosync-x
+   systemctl disable --now hugosync-publish.path hugosync-publish.timer
+   systemctl stop hugosync-publish.service
+   docker compose stop api
+   bash backup-state.sh /root/hugosync-state.tgz
+   ```
+
+2. 用自己的 SSH/SFTP 把备份传到新 VPS 的 /root/。它包含 SQLite 数据、设备配置和令牌，请私下保存。也可以从电脑中转：
+
+   ```powershell
+   scp root@旧VPS地址:/root/hugosync-state.tgz .
+   scp .\hugosync-state.tgz root@新VPS地址:/root/
+   ```
+
+   新机装好软件、解压安装包后，在 API 尚未启动时恢复。
+
+   ```bash
+   sudo -i
+   cd /opt/hugosync-x
+   if [ ! -e data/notes.db ] && [ ! -e .env ]; then
+       tar -xzf /root/hugosync-state.tgz -C /opt/hugosync-x &&
+           sed -i -E 's/^PUBLISH=.*/PUBLISH=no/; s/^PUBLISH_IMMEDIATE=.*/PUBLISH_IMMEDIATE=no/' .env
+   else
+       echo '已有数据库或配置，未恢复备份'
+   fi
+   ```
+
+   如果检查不通过，请先核对已有数据。备份使用 SQLite 的在线备份接口，不需要另外搬运 WAL 文件。备份不包含 GitHub 私钥、TLS 证书或电子书文件。
+
+3. 把 DNS 指到新 IP。确认解析生效后，在新 VPS 运行 `bash install.sh x.bore.vip 新VPS的IPv4`，把最后一项替换为实际 IPv4。Certbot 会在新机申请证书。**保留原同步域名，并恢复旧令牌时，客户端无需更改。** 如果同步域名也变了，改两台设备 `config.json` 的 `url` 即可。只换设备令牌时，则重新下载对应设备配置。
+4. 在新 VPS 验证接口，并用 WSL、安卓拉取旧书笔记。为新机配置仓库部署密钥，再运行 `enable-publish.sh`。确认同步与发布正常后，下线旧服务器并撤销旧部署密钥。同一时间只让一台 VPS 写博客。
+
+### 五、常见问题
+
+| 现象 | 先检查 |
+|---|---|
+| 安卓 HTTPS 失败 | 域名、证书和安卓系统时间。手机切换 Wi-Fi 或移动网络对照，检查是否留有旧 AAAA。 |
+| HTTP 401 | 检查设备令牌是否来自当前 VPS。如果是全新安装，重新复制对应配置。 |
+| 笔记没有在另一台设备出现 | 确认两边打开的是同一份 EPUB，且启用了双向同步。先上传，再到另一台只拉取。 |
+| VPS 收到了但网站没更新 | 运行 `journalctl -u hugosync-publish.service -n 50 --no-pager`，再看 GitHub Actions 的构建结果。 |
+| 更换 VPS 后客户端还连到旧 IP | 核对 DNS 缓存与 AAAA，并确认旧服务器已暂停发布。 |
+
+---
+
 
 对于习惯使用 KOReader 阅读（比如追《剑来》等网文）的极客来说，如何优雅地将高亮笔记汇集并展示出来，一直是个不断优化的命题。
 
