@@ -18,7 +18,8 @@
 .shuoshuo-list { display: flex; gap: 20px; align-items: flex-start; box-sizing: border-box; }
 .waterfall-column { display: flex; flex-direction: column; gap: 20px; flex: 1; min-width: 0; }
 
-.shuoshuo-card {
+.shuoshuo-card,
+.reading-card {
     background: var(--card-background);
     padding: 25px 30px; border-radius: var(--card-border-radius);
     box-shadow: var(--shadow-l1); border: none; overflow-wrap: break-word;
@@ -209,7 +210,7 @@
 @media (max-width: 768px) {
     .shuoshuo-list { flex-direction: column; }
     .waterfall-column { display: contents; }
-    .shuoshuo-card { padding: 20px; }
+    .shuoshuo-card, .reading-card { padding: 20px; }
     .shuoshuo-content { font-size: 1.5rem; }
 }
 
