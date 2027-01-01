@@ -4,24 +4,42 @@
 <script defer src="{{ "reading/shelf.js" | relURL }}"></script>
 <main class="main list-container reading-book-page">
 {{ $books := partial "reading/books.html" . }}
-{{ partial "shuoshuo/filter-styles.html" . }}
 <div class="reading-book-layout">
-<nav class="shuoshuo-tags-nav reading-book-tabs" aria-label="按书查看书摘">
-  {{ range $name, $book := $books }}
-    <a class="filter-tab" href="#{{ md5 $name }}">{{ $name }} <span class="filter-count">{{ len $book.notes }}</span></a>
-  {{ end }}
-</nav>
 <div class="reading-book-groups">
 {{ range $name, $book := $books }}
-<section class="reading-group" id="{{ md5 $name }}" aria-label="{{ $name }}的书摘">
-  <div class="shuoshuo-list">
-    <div class="waterfall-column">
-      {{ range sort $book.notes "Date" "desc" }}
-        {{ partial "shuoshuo/card.html" . }}
-      {{ end }}
+{{ $bookID := md5 $name }}
+{{ $notes := sort $book.notes "Date" "desc" }}
+{{ $size := 10 }}
+{{ $total := div (add (len $notes) (sub $size 1)) $size }}
+{{ $pagers := slice }}
+{{ range seq $total }}
+  {{ $pagers = $pagers | append (dict "PageNumber" . "URL" (printf "?page=%d#%s" . $bookID)) }}
+{{ end }}
+<section class="reading-group" id="{{ $bookID }}" aria-label="{{ $name }}的书摘">
+  {{ range $index, $pager := $pagers }}
+  <div class="reading-excerpt-page"{{ if $index }} hidden{{ end }}>
+    <div class="shuoshuo-list">
+      <div class="waterfall-column">
+        {{ range first $size (after (mul $index $size) $notes) }}
+          {{ partial "shuoshuo/card.html" . }}
+        {{ end }}
+      </div>
+      <div class="waterfall-column"></div>
     </div>
-    <div class="waterfall-column"></div>
+    {{ if gt $total 1 }}
+      {{ $prev := false }}
+      {{ $next := false }}
+      {{ if gt $index 0 }}{{ $prev = index $pagers (sub $index 1) }}{{ end }}
+      {{ if lt (add $index 1) $total }}{{ $next = index $pagers (add $index 1) }}{{ end }}
+      <div class="shuoshuo-pagination">
+        {{ partial "pagination.html" (dict "Paginator" (dict
+          "TotalPages" $total "PageNumber" $pager.PageNumber "Prev" $prev "Next" $next
+          "First" (index $pagers 0) "Last" (index $pagers (sub $total 1)) "Pagers" $pagers
+        )) }}
+      </div>
+    {{ end }}
   </div>
+  {{ end }}
 </section>
 {{ end }}
 </div>

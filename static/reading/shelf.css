@@ -23,4 +23,5 @@
 .reading-filters .reading-state-tabs{margin:0!important}
 .reading-cover:has(img:not([hidden])){background:transparent}
 .reading-cover:has(img:not([hidden])) span{visibility:hidden}
-.reading-book-layout .shuoshuo-tags-nav{margin-bottom:20px!important}
+.reading-excerpt-page[hidden]{display:none}
+.reading-excerpt-page .shuoshuo-pagination{margin-top:20px}

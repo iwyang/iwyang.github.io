@@ -25,22 +25,19 @@ for(const button of buttons)button.addEventListener('click',()=>{
 search?.addEventListener('input',updateFilter);
 if(groups.length){
   const layouts=new Map();
-  const bookTabs=[...shelf.querySelectorAll('.reading-book-tabs a')];
   updateShuoshuoTimes(shelf);
   function prepareBook(){
     const group=groups.find(item=>'#'+item.id===location.hash)||groups[0];
-    for(const tab of bookTabs){
-      const active=tab.hash==='#'+group.id;
-      tab.classList.toggle('active',active);
-      if(active)tab.setAttribute('aria-current','location');
-      else tab.removeAttribute('aria-current');
-    }
-    const list=group.querySelector('.shuoshuo-list');
-    if(!layouts.has(group)){
+    const pages=[...group.querySelectorAll('.reading-excerpt-page')];
+    const number=Number(new URLSearchParams(location.search).get('page'));
+    const selected=pages[Number.isInteger(number)&&number>0&&number<=pages.length?number-1:0];
+    for(const page of pages)page.hidden=page!==selected;
+    const list=selected.querySelector('.shuoshuo-list');
+    if(!layouts.has(list)){
       const [left,right]=list.querySelectorAll('.waterfall-column');
       const cards=[...left.querySelectorAll('.shuoshuo-card')];
       const layout=createShuoshuoLayout(list,left,right,cards);
-      layouts.set(group,layout);
+      layouts.set(list,layout);
       for(const image of list.querySelectorAll('img')){
         if(!image.complete){
           image.addEventListener('load',prepareBook,{once:true});
@@ -48,7 +45,7 @@ if(groups.length){
         }
       }
     }
-    const layout=layouts.get(group);
+    const layout=layouts.get(list);
     initShuoshuoExpand(list,layout);
     layout();
   }
