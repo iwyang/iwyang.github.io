@@ -3,20 +3,9 @@
 <script defer src="{{ "js/shuoshuo-expand.js" | relURL }}"></script>
 <script defer src="{{ "reading/shelf.js" | relURL }}"></script>
 <section class="reading-shelf">
-<header class="reading-heading reading-index-heading">
-  <div class="reading-index-row">
-    <h1>{{ .Title }}</h1>
-    <a href="{{ "reading/" | relURL }}">← 读书</a>
-  </div>
-  <div class="reading-filters reading-index-row">
-    <p>按书名或作者查找，展开一本书查看收录的书摘。</p>
-    {{ partial "reading/search.html" . }}
-  </div>
-</header>
 <div class="reading-book-groups">
 {{ range $name, $book := partial "reading/books.html" . }}
-<details class="reading-group" id="{{ md5 $name }}" data-search="{{ $name }} {{ $book.author }}">
-  <summary><strong>{{ $name }}</strong>{{ with $book.author }} · {{ . }}{{ end }} <small>{{ len $book.notes }} 条</small></summary>
+<section class="reading-group" id="{{ md5 $name }}" aria-label="{{ $name }}的书摘">
   <ul class="reading-excerpts">
     {{ range sort $book.notes "Date" "desc" }}
     <li class="reading-excerpt-card">
@@ -24,10 +13,10 @@
     </li>
     {{ end }}
   </ul>
-</details>
+</section>
 {{ end }}
 </div>
-<p class="reading-empty" hidden>没有匹配的书摘。</p>
+<p class="reading-no-book"><a href="{{ "reading/" | relURL }}">返回读书，选择一本书查看书摘</a></p>
 </section>
 {{ partialCached "footer/footer" . }}
 {{ end }}

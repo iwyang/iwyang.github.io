@@ -9,7 +9,6 @@
   {{ $metadata = merge $metadata (dict .title .) }}
 {{ end }}
 {{ $titles := merge $indexed $metadata }}
-<header class="reading-links"><a href="{{ "excerpts/" | relURL }}">书摘 →</a></header>
 <div class="reading-filters">
   <div class="shuoshuo-tags-nav reading-state-tabs" role="group" aria-label="阅读状态">
     {{ range slice "全部" "在读" "已读" "想读" }}
