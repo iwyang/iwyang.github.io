@@ -13,7 +13,7 @@ books: []
 #     source: https://book.douban.com/subject/书籍编号/
 menu:
   main:
-    weight: -55
+    weight: -9
     params:
       icon: book
 ---
