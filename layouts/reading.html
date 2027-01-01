@@ -1,5 +1,6 @@
 {{ define "main" }}
 <link rel="stylesheet" href="{{ "reading/shelf.css" | relURL }}">
+{{ partial "shuoshuo/filter-styles.html" . }}
 <script defer src="{{ "reading/shelf.js" | relURL }}"></script>
 <section class="reading-shelf">
 {{ $indexed := partial "reading/books.html" . }}
@@ -9,10 +10,23 @@
 {{ end }}
 {{ $titles := merge $indexed $metadata }}
 <header class="reading-heading"><div><h1>{{ .Title }}</h1><p>按阅读状态查看书目，也可以从这里打开每本书的书摘。</p></div><a href="{{ "excerpts/" | relURL }}">书摘 →</a></header>
-<div class="reading-filters" aria-label="阅读状态">
-  {{ range slice "全部" "在读" "已读" "想读" }}
-    <button type="button" aria-pressed="{{ eq . "全部" }}">{{ . }}</button>
-  {{ end }}
+<div class="reading-filters">
+  <div class="shuoshuo-tags-nav reading-state-tabs" role="group" aria-label="阅读状态">
+    {{ range slice "全部" "在读" "已读" "想读" }}
+      {{ $status := . }}
+      {{ $count := 0 }}
+      {{ if eq $status "全部" }}
+        {{ $count = len $titles }}
+      {{ else }}
+        {{ range $metadata }}
+          {{ if eq .status $status }}{{ $count = add $count 1 }}{{ end }}
+        {{ end }}
+      {{ end }}
+      <button type="button" class="filter-tab{{ if eq $status "全部" }} active{{ end }}" data-filter="{{ $status }}" aria-pressed="{{ eq $status "全部" }}">
+        {{ $status }} <span class="filter-count">{{ $count }}</span>
+      </button>
+    {{ end }}
+  </div>
   {{ partial "reading/search.html" . }}
 </div>
 <div class="reading-grid">

@@ -1,0 +1,42 @@
+<style>
+    .shuoshuo-tags-nav {
+        --tab-bg: #ffffff; --tab-border: #e2e8f0; --tab-text: #64748b;
+        --tab-active-bg: #1e90ff; --tab-active-text: #ffffff;
+        --count-bg: #f1f5f9; --count-text: #64748b;
+        --count-active-bg: #ffffff; --count-active-text: #1e90ff;
+        display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+        margin-bottom: 20px !important;
+    }
+    [data-scheme="dark"] .shuoshuo-tags-nav {
+        --tab-bg: rgba(255, 255, 255, 0.04); --tab-border: rgba(255, 255, 255, 0.15); --tab-text: #a1a1aa;
+        --tab-active-bg: #1e90ff; --tab-active-text: #ffffff;
+        --count-bg: rgba(255, 255, 255, 0.12); --count-text: #e4e4e7;
+        --count-active-bg: #ffffff; --count-active-text: #1e90ff;
+    }
+    .shuoshuo-tags-nav .filter-tab {
+        text-decoration: none; cursor: pointer; padding: 5px 12px 5px 16px;
+        border-radius: 50px; font-size: 1.35rem; font-weight: 500;
+        color: var(--tab-text); background: var(--tab-bg);
+        border: 1px solid var(--tab-border); transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        display: inline-flex; align-items: center; gap: 8px; user-select: none; line-height: 1.2;
+    }
+    .shuoshuo-tags-nav .filter-tab:hover {
+        border-color: #1e90ff; color: #1e90ff; background: rgba(30, 144, 255, 0.05);
+    }
+    .shuoshuo-tags-nav .filter-tab:active {
+        transform: scale(0.96); opacity: 0.8;
+    }
+    .shuoshuo-tags-nav .filter-tab.active {
+        background: var(--tab-active-bg); border-color: var(--tab-active-bg);
+        color: var(--tab-active-text); font-weight: 600;
+        box-shadow: 0 4px 12px rgba(30, 144, 255, 0.3); pointer-events: none;
+    }
+    .shuoshuo-tags-nav .filter-count {
+        font-size: 1.15rem; padding: 3px 8px; border-radius: 50px;
+        background: var(--count-bg); color: var(--count-text);
+        font-weight: 600; min-width: 24px; text-align: center;
+    }
+    .shuoshuo-tags-nav .filter-tab.active .filter-count {
+        background: var(--count-active-bg); color: var(--count-active-text);
+    }
+</style>

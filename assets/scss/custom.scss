@@ -156,7 +156,7 @@
 /* 说说专属标签栏 */
 .shuoshuo-tags-nav {
     display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 15px;
-    a {
+    a, button.filter-tab {
         display: inline-flex; align-items: center; padding: 6px 16px; border-radius: 20px;
         background: var(--card-background); color: var(--card-text-color-secondary);
         font-size: 14px; text-decoration: none; transition: all 0.3s ease;

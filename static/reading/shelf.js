@@ -6,7 +6,7 @@ function filter(items, matches){
   for(const item of items)item.hidden=!matches(item);
   empty.hidden=items.some(item=>!item.hidden);
 }
-const buttons=[...shelf.querySelectorAll('.reading-filters button')];
+const buttons=[...shelf.querySelectorAll('.reading-state-tabs button')];
 const search=shelf.querySelector('input[type=search]');
 let status='全部';
 function updateFilter(){
@@ -19,8 +19,11 @@ function updateFilter(){
   }
 }
 for(const button of buttons)button.addEventListener('click',()=>{
-  for(const item of buttons)item.setAttribute('aria-pressed',String(item===button));
-  status=button.textContent;
+  for(const item of buttons){
+    item.setAttribute('aria-pressed',String(item===button));
+    item.classList.toggle('active',item===button);
+  }
+  status=button.dataset.filter;
   updateFilter();
 });
 search?.addEventListener('input',updateFilter);
