@@ -10,7 +10,8 @@
   <ul class="reading-excerpts">
     {{ range sort $book.notes "Date" "desc" }}
     <li>
-      {{ $title := .Title }}
+      {{ $title := replaceRE "\\s*[(（][0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}[-:][0-9]{2}[)）]$" "" .Title }}
+      {{ $content := .Content }}
       {{ with findRESubmatch "(?is)<h[1-6]\\b[^>]*>[^\\r\\n]*?🔖\\s*([^<·📍\\r\\n]+)" .Content 1 }}
         {{ $chapter := index (index . 0) 1 | htmlUnescape | strings.TrimSpace }}
         {{ with $chapter }}
@@ -26,7 +27,12 @@
       <a href="{{ .RelPermalink }}">{{ $title }}</a>
       {{ with findRESubmatch "(?is)<blockquote(?:\\s[^>]*)?>(.*?)</blockquote>" .Content 1 }}
         {{ $quote := index (index . 0) 1 | replaceRE "</p>|<br\\s*/?>" " " | plainify | htmlUnescape | strings.TrimSpace }}
-        {{ with $quote }}<p class="reading-excerpt-preview">{{ truncate 105 . }}</p>{{ end }}
+        {{ with $quote }}
+          <details class="reading-excerpt-expand">
+            <summary class="reading-excerpt-preview">{{ truncate 105 . }}</summary>
+            <div class="reading-excerpt-full">{{ $content }}</div>
+          </details>
+        {{ end }}
       {{ end }}
     </li>
     {{ end }}
