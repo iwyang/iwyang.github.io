@@ -25,9 +25,16 @@ for(const button of buttons)button.addEventListener('click',()=>{
 search?.addEventListener('input',updateFilter);
 if(groups.length){
   const layouts=new Map();
+  const bookTabs=[...shelf.querySelectorAll('.reading-book-tabs a')];
+  updateShuoshuoTimes(shelf);
   function prepareBook(){
-    const group=groups.find(item=>'#'+item.id===location.hash);
-    if(!group)return;
+    const group=groups.find(item=>'#'+item.id===location.hash)||groups[0];
+    for(const tab of bookTabs){
+      const active=tab.hash==='#'+group.id;
+      tab.classList.toggle('active',active);
+      if(active)tab.setAttribute('aria-current','location');
+      else tab.removeAttribute('aria-current');
+    }
     const list=group.querySelector('.shuoshuo-list');
     if(!layouts.has(group)){
       const [left,right]=list.querySelectorAll('.waterfall-column');
@@ -45,7 +52,10 @@ if(groups.length){
     initShuoshuoExpand(list,layout);
     layout();
   }
-  window.addEventListener('hashchange',prepareBook);
+  window.addEventListener('hashchange',()=>{
+    prepareBook();
+    window.scrollTo(0,0);
+  });
   window.addEventListener('resize',prepareBook);
   window.addEventListener('load',prepareBook,{once:true});
   requestAnimationFrame(prepareBook);
