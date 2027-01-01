@@ -7,9 +7,15 @@
 {{ range $name, $book := partial "reading/books.html" . }}
 <details class="reading-group" id="{{ md5 $name }}" data-search="{{ $name }} {{ $book.author }}">
   <summary><strong>{{ $name }}</strong>{{ with $book.author }} · {{ . }}{{ end }} <small>{{ len $book.notes }} 条</small></summary>
-  <ul>
+  <ul class="reading-excerpts">
     {{ range sort $book.notes "Date" "desc" }}
-    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    <li>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{ with findRESubmatch "(?is)<blockquote(?:\\s[^>]*)?>(.*?)</blockquote>" .Content 1 }}
+        {{ $quote := index (index . 0) 1 | replaceRE "</p>|<br\\s*/?>" " " | plainify | htmlUnescape | strings.TrimSpace }}
+        {{ with $quote }}<p class="reading-excerpt-preview">{{ truncate 105 . }}</p>{{ end }}
+      {{ end }}
+    </li>
     {{ end }}
   </ul>
 </details>
