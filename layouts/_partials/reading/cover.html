@@ -1,0 +1,8 @@
+<div class="reading-cover">
+  <span>{{ .title }}</span>
+  {{ with .image }}
+    {{ with $.page.Resources.GetMatch . }}
+      <img src="{{ .RelPermalink }}" alt="" loading="lazy">
+    {{ end }}
+  {{ end }}
+</div>
