@@ -39,7 +39,7 @@
       <h2>{{ $name }}</h2>
       {{ with $info.author | default $book.author }}<p>{{ . }}</p>{{ end }}
       {{ with $info.status }}<p>{{ . }}{{ with $info.rating }} · {{ . }} / 5{{ end }}</p>{{ end }}
-      {{ with $book.notes }}<a href="{{ "excerpts/" | relURL }}#{{ md5 $name }}">{{ len . }} 条书摘 →</a>{{ end }}
+      {{ with $book.notes }}<a href="{{ "shuoshuotags/书摘/" | relLangURL }}#{{ md5 $name }}">{{ len . }} 条书摘 →</a>{{ end }}
       {{ with $info.source }}<p><a href="{{ . }}" target="_blank" rel="noopener noreferrer">豆瓣条目</a></p>{{ end }}
     </div>
   </article>

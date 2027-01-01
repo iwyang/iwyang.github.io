@@ -24,8 +24,13 @@
                 {{ end }}
             </div>
 
-            <div class="shuoshuo-list" id="masonry-container" style="opacity: 0; transition: opacity 0.15s ease;">
-                {{ $paginator := .Paginate .Pages }}
+            {{ $paginator := .Paginate .Pages }}
+            {{ $hasBookView := and (eq .Data.Term "书摘") (eq $paginator.PageNumber 1) }}
+            {{ if $hasBookView }}
+                <link rel="stylesheet" href="{{ "reading/shelf.css" | relURL }}">
+                {{ partial "reading/excerpts.html" . }}
+            {{ end }}
+            <div class="shuoshuo-list reading-tag-default" id="masonry-container" style="opacity: 0; transition: opacity 0.15s ease;">
                 <div class="waterfall-column" id="waterfall-left">
                     {{ range $paginator.Pages }}
                         {{ partial "shuoshuo/card.html" . }}
@@ -36,7 +41,7 @@
             
         </div>
 
-        <div class="shuoshuo-pagination">
+        <div class="shuoshuo-pagination reading-tag-default">
             {{ partial "pagination.html" . }}
         </div>
 
@@ -46,6 +51,9 @@
         <script src="/js/fancybox.umd.js"></script>
 
         <script defer src="{{ "js/shuoshuo-expand.js" | relURL }}"></script>
+        {{ if $hasBookView }}
+            <script defer src="{{ "reading/shelf.js" | relURL }}"></script>
+        {{ end }}
         <script>
             document.addEventListener('DOMContentLoaded', () => {
                 const masonryContainer = document.getElementById('masonry-container');
@@ -113,6 +121,7 @@
                 };
 
                 window.addEventListener('resize', debouncedLayout);
+                if (document.querySelector('.reading-book-page')) window.addEventListener('hashchange', debouncedLayout);
                 
                 setTimeout(() => {
                     initShuoshuoExpand(masonryContainer, applyMasonryLayout);

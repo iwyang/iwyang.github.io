@@ -18,8 +18,9 @@
 .reading-search-input{appearance:none;font:inherit;background:var(--card-background);color:var(--card-text-color-main);border:1px solid var(--card-separator-color,#a59f91);padding:6px 12px;border-radius:6px}
 .reading-search-input::placeholder{color:var(--card-text-color-secondary)}
 .reading-state-tabs button{font-family:inherit}
-.reading-group:target,.reading-book-groups:not(:has(.reading-group:target)) > .reading-group:first-child{display:block}
-.reading-book-groups:has(.reading-group)+.reading-no-book{display:none}
+.reading-group:target{display:block}
+.reading-book-page:has(.reading-group:target) ~ .reading-tag-default,
+.shuoshuo-layout-wrapper:has(.reading-group:target) + .reading-tag-default{display:none}
 .reading-filters .reading-state-tabs{margin:0!important}
 .reading-cover:has(img:not([hidden])){background:transparent}
 .reading-cover:has(img:not([hidden])) span{visibility:hidden}
