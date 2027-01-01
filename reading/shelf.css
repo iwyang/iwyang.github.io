@@ -39,3 +39,8 @@
 .reading-book-groups > .reading-group{margin:0;min-width:0}
 .reading-book-groups > .reading-group[open]{grid-column:1/-1}
 @media(max-width:850px){.reading-book-groups{grid-template-columns:minmax(0,1fr)}}
+.reading-shelf .reading-index-heading{display:block}
+.reading-index-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.reading-index-row.reading-filters{margin:9px 0 0}
+.reading-index-row p{margin:0}
+@media(max-width:650px){.reading-index-row .reading-search-input{margin-left:0;width:100%}}
