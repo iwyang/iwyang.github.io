@@ -11,6 +11,10 @@
     {{ range sort $book.notes "Date" "desc" }}
     <li>
       <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{ with findRESubmatch "(?is)<h[1-6]\\b[^>]*>[^\\r\\n]*?🔖\\s*([^<·📍\\r\\n]+)" .Content 1 }}
+        {{ $chapter := index (index . 0) 1 | htmlUnescape | strings.TrimSpace }}
+        {{ with $chapter }}<span class="reading-excerpt-chapter">{{ . }}</span>{{ end }}
+      {{ end }}
       {{ with findRESubmatch "(?is)<blockquote(?:\\s[^>]*)?>(.*?)</blockquote>" .Content 1 }}
         {{ $quote := index (index . 0) 1 | replaceRE "</p>|<br\\s*/?>" " " | plainify | htmlUnescape | strings.TrimSpace }}
         {{ with $quote }}<p class="reading-excerpt-preview">{{ truncate 105 . }}</p>{{ end }}
