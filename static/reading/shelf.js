@@ -1,4 +1,4 @@
-const shelf=document.querySelector('.reading-shelf');
+const shelf=document.querySelector('.reading-shelf, .reading-book-page');
 const groups=[...shelf.querySelectorAll('.reading-group')];
 const cards=[...shelf.querySelectorAll('.reading-card')];
 const empty=shelf.querySelector('.reading-empty');
@@ -24,13 +24,31 @@ for(const button of buttons)button.addEventListener('click',()=>{
 });
 search?.addEventListener('input',updateFilter);
 if(groups.length){
+  const layouts=new Map();
   function prepareBook(){
     const group=groups.find(item=>'#'+item.id===location.hash);
-    if(group)initShuoshuoExpand(group);
+    if(!group)return;
+    const list=group.querySelector('.shuoshuo-list');
+    if(!layouts.has(group)){
+      const [left,right]=list.querySelectorAll('.waterfall-column');
+      const cards=[...left.querySelectorAll('.shuoshuo-card')];
+      const layout=createShuoshuoLayout(list,left,right,cards);
+      layouts.set(group,layout);
+      for(const image of list.querySelectorAll('img')){
+        if(!image.complete){
+          image.addEventListener('load',prepareBook,{once:true});
+          image.addEventListener('error',prepareBook,{once:true});
+        }
+      }
+    }
+    const layout=layouts.get(group);
+    initShuoshuoExpand(list,layout);
+    layout();
   }
   window.addEventListener('hashchange',prepareBook);
   window.addEventListener('resize',prepareBook);
-  prepareBook();
+  window.addEventListener('load',prepareBook,{once:true});
+  requestAnimationFrame(prepareBook);
 }
 for(const image of shelf.querySelectorAll('.reading-cover img')){
   image.addEventListener('error',()=>{image.hidden=true;});
