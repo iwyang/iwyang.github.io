@@ -33,3 +33,18 @@ function initShuoshuoExpand(container, relayout = () => {}) {
         });
     }
 }
+
+function createShuoshuoLayout(container, left, right, cards) {
+    return () => {
+        if (window.innerWidth <= 768) {
+            left.append(...cards);
+        } else {
+            left.replaceChildren();
+            right.replaceChildren();
+            for (const card of cards) {
+                (left.offsetHeight <= right.offsetHeight ? left : right).appendChild(card);
+            }
+        }
+        container.style.opacity = 1;
+    };
+}
