@@ -1,23 +1,16 @@
 .reading-shelf{color:var(--card-text-color-main);font-size:1.6rem}
-.reading-shelf header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .reading-shelf h1,.reading-shelf h2{margin:0}
 .reading-shelf a{color:var(--accent-color);text-underline-offset:3px}
 .reading-shelf a:hover{text-decoration:underline}
 .reading-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}
-.reading-card,.reading-group{background:var(--card-background);border-radius:var(--card-border-radius,12px);padding:15px}
+.reading-card{background:var(--card-background);border-radius:var(--card-border-radius,12px);padding:15px}
 .reading-card{display:flex;align-items:center;gap:14px}
 .reading-card h2{font-size:1.9rem}.reading-card p{margin:4px 0}
 .reading-cover{width:72px;height:102px;flex:none;display:grid;place-items:center;position:relative;overflow:hidden;background:#3f5a51;color:#fff4df;text-align:center;border-radius:4px;padding:7px}
 .reading-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.reading-filters{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
-.reading-group{margin-bottom:10px;scroll-margin-top:12px}
-.reading-group > summary{cursor:pointer}
-.reading-group > summary > small{float:right;color:var(--card-text-color-secondary)}
-.reading-group > ul > li+li{margin-top:5px}
+.reading-filters{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.reading-group{display:none;scroll-margin-top:12px}
 .reading-shelf [hidden]{display:none}
-.reading-heading{padding:10px 0 8px}.reading-heading h1{font:700 clamp(2.3rem,5vw,3.6rem)/1.25 "Noto Serif CJK SC","Songti SC",Georgia,serif;letter-spacing:-.04em}
-.reading-heading p,.reading-card p{color:var(--card-text-color-secondary)}
-.reading-heading p{margin:9px 0 0}
 .reading-search-input{margin-left:auto;width:min(100%,235px)}
 .reading-card{border:1px solid var(--card-separator-color,#d8d4c9)}
 .reading-card h2{font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif}
@@ -31,15 +24,7 @@
 .reading-excerpts .book-note-card{margin:0}
 .reading-excerpts .book-note-card h3 small{float:none;text-align:start}
 @media(max-width:850px){.reading-excerpts{columns:1}}
-.reading-book-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px}
-.reading-book-groups > .reading-group{margin:0;min-width:0}
-.reading-book-groups > .reading-group[open]{grid-column:1/-1}
-@media(max-width:850px){.reading-book-groups{grid-template-columns:minmax(0,1fr)}}
-.reading-shelf .reading-index-heading{display:block}
-.reading-index-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.reading-index-row.reading-filters{margin:9px 0 0}
-.reading-index-row p{margin:0}
-@media(max-width:650px){.reading-index-row .reading-search-input{margin-left:0;width:100%}}
-.reading-filters .reading-state-tabs{margin-bottom:0!important}
 .reading-state-tabs button{font-family:inherit}
-.reading-shelf .reading-links{justify-content:flex-end}
+.reading-group:target{display:block}
+.reading-book-groups:has(.reading-group:target)+.reading-no-book{display:none}
+.reading-filters .reading-state-tabs{margin:0!important}

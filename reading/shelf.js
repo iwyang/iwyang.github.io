@@ -11,12 +11,8 @@ const search=shelf.querySelector('input[type=search]');
 let status='全部';
 function updateFilter(){
   const query=search.value.trim().toLowerCase();
-  if(buttons.length){
-    filter(cards,card=>(status==='全部'||card.dataset.status===status)&&
-      card.dataset.search.toLowerCase().includes(query));
-  }else{
-    filter(groups,group=>group.dataset.search.toLowerCase().includes(query));
-  }
+  filter(cards,card=>(status==='全部'||card.dataset.status===status)&&
+    card.dataset.search.toLowerCase().includes(query));
 }
 for(const button of buttons)button.addEventListener('click',()=>{
   for(const item of buttons){
@@ -27,25 +23,15 @@ for(const button of buttons)button.addEventListener('click',()=>{
   updateFilter();
 });
 search?.addEventListener('input',updateFilter);
-function openGroup(){
-  const group=groups.find(item=>'#'+item.id===location.hash);
-  if(group){
-    group.open=true;
-    group.scrollIntoView({block:'start'});
+if(groups.length){
+  function prepareBook(){
+    const group=groups.find(item=>'#'+item.id===location.hash);
+    if(group)initShuoshuoExpand(group);
   }
+  window.addEventListener('hashchange',prepareBook);
+  window.addEventListener('resize',prepareBook);
+  prepareBook();
 }
-for(const group of groups){
-  group.addEventListener('toggle',()=>{
-    if(group.open)initShuoshuoExpand(group);
-  });
-}
-window.addEventListener('resize',()=>{
-  for(const group of groups){
-    if(group.open&&!group.hidden)initShuoshuoExpand(group);
-  }
-});
-window.addEventListener('hashchange',openGroup);
-openGroup();
 for(const image of shelf.querySelectorAll('.reading-cover img')){
   image.addEventListener('error',()=>{image.hidden=true;});
   if(image.complete&&!image.naturalWidth)image.hidden=true;
