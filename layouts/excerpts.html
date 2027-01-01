@@ -10,30 +10,7 @@
   <ul class="reading-excerpts">
     {{ range sort $book.notes "Date" "desc" }}
     <li>
-      {{ $title := replaceRE "\\s*[(（][0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}[-:][0-9]{2}[)）]$" "" .Title }}
-      {{ $content := .Content }}
-      {{ with findRESubmatch "(?is)<h[1-6]\\b[^>]*>[^\\r\\n]*?🔖\\s*([^<·📍\\r\\n]+)" .Content 1 }}
-        {{ $chapter := index (index . 0) 1 | htmlUnescape | strings.TrimSpace }}
-        {{ with $chapter }}
-          {{ $page := findRE "第\\s*[0-9]+\\s*页" $title 1 }}
-          {{ if $page }}
-            {{ $pageText := index $page 0 }}
-            {{ $title = replace $title $pageText (printf "%s · %s" . $pageText) 1 }}
-          {{ else }}
-            {{ $title = printf "%s · %s" $title . }}
-          {{ end }}
-        {{ end }}
-      {{ end }}
-      <a href="{{ .RelPermalink }}">{{ $title }}</a>
-      {{ with findRESubmatch "(?is)<blockquote(?:\\s[^>]*)?>(.*?)</blockquote>" .Content 1 }}
-        {{ $quote := index (index . 0) 1 | replaceRE "</p>|<br\\s*/?>" " " | plainify | htmlUnescape | strings.TrimSpace }}
-        {{ with $quote }}
-          <details class="reading-excerpt-expand">
-            <summary class="reading-excerpt-preview">{{ truncate 105 . }}</summary>
-            <div class="reading-excerpt-full">{{ partial "shuoshuo/content.html" $content }}</div>
-          </details>
-        {{ end }}
-      {{ end }}
+      {{ partial "shuoshuo/content.html" .Content }}
     </li>
     {{ end }}
   </ul>
