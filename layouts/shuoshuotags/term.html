@@ -1,3 +1,9 @@
+{{ define "head" }}
+    {{ if eq .Data.Term "书摘" }}
+        <link rel="stylesheet" href="{{ "reading/shelf.css" | relURL }}">
+        <script>document.documentElement.classList.add('reading-excerpts-loading');</script>
+    {{ end }}
+{{ end }}
 {{ define "main" }}
     <main class="main list-container">
 
@@ -27,7 +33,6 @@
             {{ $paginator := .Paginate .Pages }}
             {{ $hasBookView := and (eq .Data.Term "书摘") (eq $paginator.PageNumber 1) }}
             {{ if $hasBookView }}
-                <link rel="stylesheet" href="{{ "reading/shelf.css" | relURL }}">
                 {{ partial "reading/excerpts.html" . }}
             {{ end }}
             <div class="shuoshuo-list reading-tag-default" id="masonry-container" style="opacity: 0; transition: opacity 0.15s ease;">
