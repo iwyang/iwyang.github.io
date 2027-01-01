@@ -34,13 +34,22 @@ if(groups.length){
     for(const page of pages)page.hidden=page!==selected;
     initShuoshuoExpand(selected);
   }
-  window.addEventListener('hashchange',()=>{
+  window.addEventListener('hashchange',prepareBook);
+  window.addEventListener('popstate',prepareBook);
+  shelf.addEventListener('click',event=>{
+    const link=event.target.closest('.shuoshuo-pagination a');
+    if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    const url=new URL(link.href);
+    if(url.origin!==location.origin||url.pathname!==location.pathname||url.hash!==location.hash)return;
+    event.preventDefault();
+    history.pushState(null,'',url);
     prepareBook();
     window.scrollTo(0,0);
   });
   window.addEventListener('resize',prepareBook);
   window.addEventListener('load',prepareBook,{once:true});
   prepareBook();
+  document.documentElement.classList.remove('reading-excerpts-loading');
 }
 for(const image of shelf.querySelectorAll('.reading-cover img')){
   image.addEventListener('error',()=>{image.hidden=true;});
