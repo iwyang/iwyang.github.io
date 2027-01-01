@@ -13,7 +13,7 @@
   {{ range slice "全部" "在读" "已读" "想读" }}
     <button type="button" aria-pressed="{{ eq . "全部" }}">{{ . }}</button>
   {{ end }}
-  <input type="search" aria-label="搜索书名或作者" placeholder="搜索书名或作者">
+  {{ partial "reading/search.html" . }}
 </div>
 <div class="reading-grid">
 {{ range $name, $_ := $titles }}
