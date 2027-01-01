@@ -14,9 +14,9 @@
 .reading-filters button{cursor:pointer}
 .reading-filters button[aria-pressed=true]{background:var(--accent-color);color:var(--accent-color-text,#fff)}
 .reading-group{margin-bottom:10px;scroll-margin-top:12px}
-.reading-group summary{cursor:pointer}
+.reading-group > summary,.reading-excerpt-expand > summary{cursor:pointer}
 .reading-group small{float:right;color:var(--card-text-color-secondary)}
-.reading-group li+li{margin-top:5px}
+.reading-group > ul > li+li{margin-top:5px}
 .reading-shelf [hidden]{display:none}
 .reading-heading{padding:10px 0 8px}.reading-heading h1{font:700 clamp(3.6rem,7vw,6rem)/1.12 "Noto Serif CJK SC","Songti SC",Georgia,serif;letter-spacing:-.04em}
 .reading-heading p,.reading-card p{color:var(--card-text-color-secondary)}
@@ -32,7 +32,7 @@
 .reading-card h2{font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif}
 @media(max-width:550px){.reading-feature{padding:20px;gap:21px}.reading-feature .reading-cover{width:76px;height:105px;font-size:1.5rem}.reading-filters input{margin-left:0;width:100%}}
 .reading-excerpts{list-style:none;margin:12px 0 0;padding:0}
-.reading-excerpts li{padding:11px 0;border-top:1px solid var(--card-separator-color,#dedbcf)}
+.reading-excerpts > li{padding:11px 0;border-top:1px solid var(--card-separator-color,#dedbcf)}
 .reading-excerpt-preview{margin:6px 0 0;padding-left:12px;border-left:3px solid #aa6d5d;color:var(--card-text-color-secondary);line-height:1.65}
 .reading-heading h1{font-size:clamp(2.3rem,5vw,3.6rem);line-height:1.25}
 .reading-filters input,.reading-search input{appearance:none;font:inherit;background:var(--card-background);color:var(--card-text-color-main);border:1px solid var(--card-separator-color,#a59f91);padding:6px 12px;border-radius:6px}

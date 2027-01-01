@@ -30,7 +30,7 @@
         {{ with $quote }}
           <details class="reading-excerpt-expand">
             <summary class="reading-excerpt-preview">{{ truncate 105 . }}</summary>
-            <div class="reading-excerpt-full">{{ $content }}</div>
+            <div class="reading-excerpt-full">{{ partial "shuoshuo/content.html" $content }}</div>
           </details>
         {{ end }}
       {{ end }}

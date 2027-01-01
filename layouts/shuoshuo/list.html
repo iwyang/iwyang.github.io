@@ -333,9 +333,7 @@
         </div>
     </div>
 
-    <div class="shuoshuo-content style-cs-content article-post">
-        {{ .Content }}
-    </div>
+    {{ partial "shuoshuo/content.html" .Content }}
 
     <div class="shuoshuo-footer-info" style="border-top: 1px dashed rgba(128, 128, 128, 0.15); margin-top: 12px; padding-top: 12px;">
         <div class="shuoshuo-edit-link meta-wrapper" style="gap: 15px !important;">
