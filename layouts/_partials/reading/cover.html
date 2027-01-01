@@ -1,8 +1,12 @@
+{{ if .source }}
+<a class="reading-cover" href="{{ .source }}" target="_blank" rel="noopener noreferrer" title="前往豆瓣查看" aria-label="{{ .title }}，前往豆瓣查看">
+{{ else }}
 <div class="reading-cover">
+{{ end }}
   <span>{{ .title }}</span>
   {{ with .image }}
     {{ with $.page.Resources.GetMatch . }}
       <img src="{{ .RelPermalink }}" alt="" loading="lazy">
     {{ end }}
   {{ end }}
-</div>
+{{ if .source }}</a>{{ else }}</div>{{ end }}
