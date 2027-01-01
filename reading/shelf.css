@@ -3,10 +3,11 @@
 .reading-shelf a{color:var(--accent-color);text-underline-offset:3px}
 .reading-shelf a:hover{text-decoration:underline}
 .reading-grid{display:grid;grid-template-columns:minmax(0,600px);gap:14px}
-.reading-card{background:var(--card-background);border-radius:var(--card-border-radius,12px);padding:15px}
 .reading-card{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:14px}
 .reading-card-status{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
 .reading-card-status span{padding:2px 7px;border-radius:100px;background:var(--body-background);color:var(--accent-color);font-size:.8em}
+.reading-card[data-status="在读"] .reading-card-status span{padding:3px 9px;background:#1464b0;color:#fff;font-weight:700}
+[data-scheme="dark"] .reading-card[data-status="在读"] .reading-card-status span{background:#a9d4ff;color:#102f50}
 .reading-card-description{grid-column:1/-1;margin:0;padding-top:10px;border-top:1px solid var(--card-separator-color,#d8d4c9);color:var(--card-text-color-secondary);font-size:.9em;line-height:1.65;overflow-wrap:anywhere}
 @container (min-width: 540px){
   .reading-card:has(.reading-card-description){grid-template-columns:72px minmax(0,.85fr) minmax(0,1.15fr)}
@@ -25,7 +26,6 @@
 .reading-group{display:none;scroll-margin-top:100vh}
 .reading-shelf [hidden]{display:none}
 .reading-search-input{margin-left:auto;width:min(100%,235px)}
-.reading-card{border:1px solid var(--card-separator-color,#d8d4c9)}
 .reading-card h2{font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif}
 .reading-search-input{appearance:none;font:inherit;background:var(--card-background);color:var(--card-text-color-main);border:1px solid var(--card-separator-color,#a59f91);padding:6px 12px;border-radius:6px}
 .reading-search-input::placeholder{color:var(--card-text-color-secondary)}
