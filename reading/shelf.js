@@ -31,6 +31,16 @@ function openGroup(){
     group.scrollIntoView({block:'start'});
   }
 }
+for(const group of groups){
+  group.addEventListener('toggle',()=>{
+    if(group.open)initShuoshuoExpand(group);
+  });
+}
+window.addEventListener('resize',()=>{
+  for(const group of groups){
+    if(group.open&&!group.hidden)initShuoshuoExpand(group);
+  }
+});
 window.addEventListener('hashchange',openGroup);
 openGroup();
 for(const image of shelf.querySelectorAll('.reading-cover img')){

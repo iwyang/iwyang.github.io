@@ -18,20 +18,14 @@
 .reading-group > summary > small{float:right;color:var(--card-text-color-secondary)}
 .reading-group > ul > li+li{margin-top:5px}
 .reading-shelf [hidden]{display:none}
-.reading-heading{padding:10px 0 8px}.reading-heading h1{font:700 clamp(3.6rem,7vw,6rem)/1.12 "Noto Serif CJK SC","Songti SC",Georgia,serif;letter-spacing:-.04em}
+.reading-heading{padding:10px 0 8px}.reading-heading h1{font:700 clamp(2.3rem,5vw,3.6rem)/1.25 "Noto Serif CJK SC","Songti SC",Georgia,serif;letter-spacing:-.04em}
 .reading-heading p,.reading-card p{color:var(--card-text-color-secondary)}
 .reading-heading p{margin:9px 0 0}
-.reading-feature{display:flex;align-items:center;gap:35px;padding:28px 36px;margin:6px 0 25px;border-radius:14px;background:#284039;color:#f9f1df}
-.reading-feature .reading-cover{width:111px;height:149px;background:#a65845;transform:rotate(-5deg);font-size:2rem}
-.reading-feature h2{font:700 clamp(2.3rem,5vw,3.6rem)/1.25 "Noto Serif CJK SC","Songti SC",Georgia,serif;margin:5px 0}
-.reading-feature small,.reading-feature p{color:#e8dbba}.reading-feature p{margin:5px 0 9px}
-.reading-feature a{color:#f9f1df;text-decoration:underline}
 .reading-filters button{border-radius:22px}
 .reading-filters input{margin-left:auto;width:min(100%,235px)}
 .reading-card{border:1px solid var(--card-separator-color,#d8d4c9)}
 .reading-card h2{font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif}
-@media(max-width:550px){.reading-feature{padding:20px;gap:21px}.reading-feature .reading-cover{width:76px;height:105px;font-size:1.5rem}.reading-filters input{margin-left:0;width:100%}}
-.reading-heading h1{font-size:clamp(2.3rem,5vw,3.6rem);line-height:1.25}
+@media(max-width:550px){.reading-filters input{margin-left:0;width:100%}}
 .reading-filters input,.reading-search input{appearance:none;font:inherit;background:var(--card-background);color:var(--card-text-color-main);border:1px solid var(--card-separator-color,#a59f91);padding:6px 12px;border-radius:6px}
 .reading-filters input::placeholder,.reading-search input::placeholder{color:var(--card-text-color-secondary)}
 /* Keep each complete card in one column. */
@@ -41,3 +35,7 @@
 .reading-excerpts .book-note-card{margin:0}
 .reading-excerpts .book-note-card h3 small{float:none;text-align:start}
 @media(max-width:850px){.reading-excerpts{columns:1}}
+.reading-book-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px}
+.reading-book-groups > .reading-group{margin:0;min-width:0}
+.reading-book-groups > .reading-group[open]{grid-column:1/-1}
+@media(max-width:850px){.reading-book-groups{grid-template-columns:minmax(0,1fr)}}
