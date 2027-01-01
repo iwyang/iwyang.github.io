@@ -7,7 +7,7 @@
 .reading-card{display:flex;align-items:center;gap:14px}
 .reading-card h2{font-size:1.9rem}.reading-card p{margin:4px 0}
 .reading-cover{width:72px;height:102px;flex:none;display:grid;place-items:center;position:relative;overflow:hidden;background:#3f5a51;color:#fff4df;text-align:center;border-radius:4px;padding:7px}
-.reading-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reading-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .reading-filters{display:flex;gap:9px;align-items:flex-start;flex-wrap:wrap;margin-bottom:20px}
 .reading-group{display:none;scroll-margin-top:12px}
 .reading-shelf [hidden]{display:none}
@@ -18,6 +18,9 @@
 .reading-search-input{appearance:none;font:inherit;background:var(--card-background);color:var(--card-text-color-main);border:1px solid var(--card-separator-color,#a59f91);padding:6px 12px;border-radius:6px}
 .reading-search-input::placeholder{color:var(--card-text-color-secondary)}
 .reading-state-tabs button{font-family:inherit}
-.reading-group:target{display:block}
-.reading-book-groups:has(.reading-group:target)+.reading-no-book{display:none}
+.reading-group:target,.reading-book-groups:not(:has(.reading-group:target)) > .reading-group:first-child{display:block}
+.reading-book-groups:has(.reading-group)+.reading-no-book{display:none}
 .reading-filters .reading-state-tabs{margin:0!important}
+.reading-cover:has(img:not([hidden])){background:transparent}
+.reading-cover:has(img:not([hidden])) span{visibility:hidden}
+.reading-book-layout .shuoshuo-tags-nav{margin-bottom:20px!important}

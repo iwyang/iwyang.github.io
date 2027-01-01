@@ -129,27 +129,7 @@
                     });
                 }
 
-                const now = new Date();
-                document.querySelectorAll('.shuoshuo-time, .shuoshuo-updated-time').forEach(el => {
-                    const dateStr = el.getAttribute('datetime');
-                    if (!dateStr) return;
-                    const date = new Date(dateStr);
-                    const diff = (now - date) / 1000;
-                    
-                    if (!el.hasAttribute('title')) {
-                        const exactTime = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')} ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
-                        el.setAttribute('title', (el.classList.contains('shuoshuo-updated-time') ? "更新于 " : "发布于 ") + exactTime);
-                    }
-
-                    let text = '刚刚';
-                    if (diff >= 31536000) text = Math.floor(diff / 31536000) + ' 年前';
-                    else if (diff >= 2592000) text = Math.floor(diff / 2592000) + ' 个月前';
-                    else if (diff >= 86400) text = Math.floor(diff / 86400) + ' 天前';
-                    else if (diff >= 3600) text = Math.floor(diff / 3600) + ' 小时前';
-                    else if (diff >= 60) text = Math.floor(diff / 60) + ' 分钟前';
-                    
-                    (el.querySelector('span') || el).innerText = text;
-                });
+                updateShuoshuoTimes(masonryContainer);
 
                 /* 🌟 代码块复制功能 🌟 */
                 const highlightBlocks = document.querySelectorAll('.shuoshuo-content .highlight');
