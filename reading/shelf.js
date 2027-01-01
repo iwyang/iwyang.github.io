@@ -27,7 +27,8 @@ if(groups.length){
   const layouts=new Map();
   updateShuoshuoTimes(shelf);
   function prepareBook(){
-    const group=groups.find(item=>'#'+item.id===location.hash)||groups[0];
+    const group=groups.find(item=>'#'+item.id===location.hash);
+    if(!group)return;
     const pages=[...group.querySelectorAll('.reading-excerpt-page')];
     const number=Number(new URLSearchParams(location.search).get('page'));
     const selected=pages[Number.isInteger(number)&&number>0&&number<=pages.length?number-1:0];
