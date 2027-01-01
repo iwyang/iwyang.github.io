@@ -24,12 +24,16 @@
           {{ if eq .status $status }}{{ $count = add $count 1 }}{{ end }}
         {{ end }}
       {{ end }}
+      {{ if eq $status "想读" }}<div class="reading-last-filter">{{ end }}
       <button type="button" class="filter-tab{{ if eq $status "全部" }} active{{ end }}" data-filter="{{ $status }}" aria-pressed="{{ eq $status "全部" }}">
         {{ $status }} <span class="filter-count">{{ $count }}</span>
       </button>
+      {{ if eq $status "想读" }}
+        {{ partial "reading/search.html" $ }}
+        </div>
+      {{ end }}
     {{ end }}
   </div>
-  {{ partial "reading/search.html" . }}
 </div>
 <div class="reading-grid">
 {{ range $name, $_ := $titles }}
@@ -38,9 +42,9 @@
   <article class="reading-card" data-status="{{ $info.status }}" data-search="{{ $name }} {{ $info.author | default $book.author }}">
     {{ partial "reading/cover.html" (dict "title" $name "image" $info.image "source" $info.source "page" $) }}
     <div class="reading-card-details">
-      <h2>{{ $name }}</h2>
-      {{ with $info.author | default $book.author }}<p>{{ . }}</p>{{ end }}
-      {{ with $info.status }}<p class="reading-card-status"><span>{{ . }}</span>{{ with $info.rating }}{{ . }} / 5{{ end }}</p>{{ end }}
+      <h2><span class="reading-card-icon" aria-hidden="true">📚</span>{{ $name }}</h2>
+      {{ with $info.author | default $book.author }}<p><span class="reading-card-icon" aria-hidden="true">👤</span>{{ . }}</p>{{ end }}
+      {{ with $info.status }}<p class="reading-card-status"><span>{{ . }}</span></p>{{ end }}
       {{ with $book.notes }}<a href="{{ "shuoshuotags/书摘/" | relLangURL }}#{{ md5 $name }}">{{ len . }} 条书摘 →</a>{{ end }}
     </div>
     {{ with $info.description }}<p class="reading-card-description">{{ . }}</p>{{ end }}

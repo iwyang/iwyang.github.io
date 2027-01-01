@@ -9,7 +9,6 @@ books:
    - title: 凡人修仙传合集
      author: 忘语
      status: 在读
-     rating: 4.5
      image: fanren.jpg
      source: https://book.douban.com/subject/35022388/
      description: >-
@@ -18,7 +17,6 @@ books:
    - title: 剑来
      author: 烽火戏诸侯
      status: 在读
-     rating: 4.5
      image: jianlai.jpg
      source: https://book.douban.com/series/7968
      description: >-

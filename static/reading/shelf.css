@@ -29,11 +29,13 @@
 .reading-card h2{font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif}
 .reading-search-input{appearance:none;font:inherit;background:var(--card-background);color:var(--card-text-color-main);border:1px solid var(--card-separator-color,#a59f91);padding:6px 12px;border-radius:6px}
 .reading-search-input::placeholder{color:var(--card-text-color-secondary)}
-.reading-state-tabs button{font-family:inherit}
+.reading-state-tabs button{font-family:inherit;white-space:nowrap}
+.reading-card-icon{margin-inline-end:.35em;font-size:.85em}
+.reading-last-filter{display:contents}
 .reading-group:target{display:block}
 .reading-book-page:has(.reading-group:target) ~ .reading-tag-default,
 .shuoshuo-layout-wrapper:has(.reading-group:target) + .reading-tag-default{display:none}
-.reading-filters .reading-state-tabs{margin:0!important}
+.reading-filters .reading-state-tabs{width:100%;margin:0!important}
 .reading-cover:has(img:not([hidden])){background:transparent}
 .reading-cover:has(img:not([hidden])) span{visibility:hidden}
 .reading-excerpt-page[hidden]{display:none}
@@ -41,21 +43,20 @@
 @media(max-width:768px){.reading-excerpt-item{width:100%}}
 
 @media (max-width: 767px) {
-  .reading-filters { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .reading-filters .reading-state-tabs {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
+  .reading-last-filter {
+    display: flex;
+    flex: 1 1 190px;
+    min-width: 0;
+    align-items: center;
+    gap: 10px;
   }
-  .reading-state-tabs .filter-tab {
-    justify-content: center;
-    gap: 4px;
-    padding: 6px 3px;
-    font-size: clamp(1.15rem, 3.3vw, 1.35rem);
-    white-space: nowrap;
+  .reading-search-input {
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    margin-left: 0;
   }
-  .reading-state-tabs .filter-count { min-width: 0; padding: 3px 5px; }
-  .reading-search-input { box-sizing: border-box; margin-left: 0; width: 100%; }
 }
 
 .reading-excerpts-loading .reading-book-page .shuoshuo-content {
