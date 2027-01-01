@@ -3,7 +3,7 @@ title: "KOReader 笔记 (安卓+Win11) 无缝自动发布至 Hugo 博客"
 slug: "koreader-sync-ultimate-guide"
 description: "在安卓与 Windows 上同步 KOReader 批注，自动发布 Hugo 读书笔记。附安卓、Kindle 与 Windows WSL 朗读插件下载、跨页整句朗读和网络设置教程。"
 date: 2026-02-28T19:00:00+08:00
-lastmod: 2027-01-01T00:36:34+08:00
+lastmod: 2027-01-01T18:34:10+08:00
 draft: false
 toc: true
 weight: false
@@ -16,7 +16,7 @@ tags: ["hugo", "KOReader"]
 
 HugoSync 把 KOReader 划线和想法同步到自己的 VPS。WSL 和安卓打开同一份 EPUB，可以互相看到笔记。VPS 收到新书摘后立即尝试推送，网站仍需等待 GitHub Actions 构建部署。书摘沿用本站的独立卡片。下方原有的 FolderSync、Rsync 和朗读教程继续保留。旧脚本和 HugoSync 建议只选一套负责发布。
 
-- [下载 KOReader 插件，WSL 和安卓通用](/downloads/hugosync/hugosync.koplugin.zip) · [**GitHub 备用下载**](https://raw.githubusercontent.com/iwyang/iwyang.github.io/develop/static/downloads/hugosync/hugosync.koplugin.zip)
+- [下载 KOReader 插件，Kindle、安卓和 WSL 通用](/downloads/hugosync/hugosync.koplugin.zip) · [**GitHub 备用下载**](https://raw.githubusercontent.com/iwyang/iwyang.github.io/develop/static/downloads/hugosync/hugosync.koplugin.zip)
 - [下载 Debian VPS 安装包](/downloads/hugosync/hugosync-debian.tar.gz) · [**GitHub 备用下载**](https://raw.githubusercontent.com/iwyang/iwyang.github.io/develop/static/downloads/hugosync/hugosync-debian.tar.gz)
 - [Debian 安装 Docker Engine 和 Compose 插件](https://docs.docker.com/engine/install/debian/)
 
@@ -53,7 +53,7 @@ curl.exe -i -H "Content-Type: application/json" -d "[]" https://x.bore.vip/sync
 
 返回 **HTTP 401** 和 `Unauthorized` 表示接口可访问，且正确拒绝了没有携带设备令牌的请求。根路径返回 404 属于正常行为。此时可以测试同步，博客自动发布还没开启。
 
-### 二、安装 WSL 和安卓插件
+### 二、安装 WSL、安卓和 Kindle 插件
 
 1. 完全退出两台设备的 KOReader，把解压得到的整个 `hugosync.koplugin` 放到各自数据目录的 `plugins/`。
 2. 通过 SSH/SFTP 从 VPS 下载设备配置。WSL 使用 `/opt/hugosync-x/devices/wsl/config.json`，安卓使用 `/opt/hugosync-x/devices/android/config.json`。两边都把文件放在自己的 `hugosync/config.json`。安卓数据目录通常为 `内部存储/koreader/`。WSL 可运行 `find "$HOME" /opt -name settings.reader.lua -print 2>/dev/null` 确认实际数据目录。
@@ -68,6 +68,15 @@ curl.exe -i -H "Content-Type: application/json" -d "[]" https://x.bore.vip/sync
 | 博客与删除 | 处理说明冲突，控制删除划线时是否撤下博客卡片。 |
 
 开书后约 1 秒开始自动拉取，阅读时约每 15 秒检查一次。保存划线或想法后约 1 秒尝试上传。断网时，保留本机笔记，恢复后可回到本书点「立即同步」。双向同步适用于同版本 EPUB 的划线和想法。电子书文件、PDF 双向标注和阅读进度需要另行处理。
+
+#### Kindle 安装与 CA 证书修复
+
+如果同步时提示「TLS：找不到 KOReader 的 CA 证书文件」，从文章顶部重新下载插件。新版在插件内附带 CA 证书，设备找不到可读的 CA 文件时会用它继续校验 HTTPS。
+
+1. 完全退出 Kindle 上的 KOReader，用 USB 将 Kindle 接到电脑。
+2. 解压后把整个 `hugosync.koplugin` 文件夹复制到 Kindle 的 `koreader/plugins/`，覆盖同名目录。确认 `ca-bundle.crt` 与 `main.lua` 在同一层。
+3. 已配置过同步时，保留 `koreader/hugosync/config.json`。首次安装时，将 VPS 上的 `/opt/hugosync-x/devices/kindle/config.json` 复制到这个位置。
+4. 安全弹出 Kindle，重新打开 KOReader。打开与另一台设备相同版本的 EPUB，选择 **工具 → HugoSync → 立即同步**。
 
 ### 三、启用博客发布
 
