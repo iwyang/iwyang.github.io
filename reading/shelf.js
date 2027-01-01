@@ -7,12 +7,23 @@ function filter(items, matches){
   empty.hidden=items.some(item=>!item.hidden);
 }
 const buttons=[...shelf.querySelectorAll('.reading-filters button')];
+const search=shelf.querySelector('input[type=search]');
+let status='全部';
+function updateFilter(){
+  const query=search.value.trim().toLowerCase();
+  if(buttons.length){
+    filter(cards,card=>(status==='全部'||card.dataset.status===status)&&
+      card.dataset.search.toLowerCase().includes(query));
+  }else{
+    filter(groups,group=>group.dataset.search.toLowerCase().includes(query));
+  }
+}
 for(const button of buttons)button.addEventListener('click',()=>{
   for(const item of buttons)item.setAttribute('aria-pressed',String(item===button));
-  filter(cards,card=>button.textContent==='全部'||card.dataset.status===button.textContent);
+  status=button.textContent;
+  updateFilter();
 });
-const search=shelf.querySelector('input[type=search]');
-search?.addEventListener('input',()=>filter(groups,group=>group.dataset.search.toLowerCase().includes(search.value.trim().toLowerCase())));
+search?.addEventListener('input',updateFilter);
 function openGroup(){
   const group=groups.find(item=>'#'+item.id===location.hash);
   if(group){
