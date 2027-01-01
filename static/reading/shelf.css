@@ -42,3 +42,4 @@
 @media(max-width:650px){.reading-index-row .reading-search-input{margin-left:0;width:100%}}
 .reading-filters .reading-state-tabs{margin-bottom:0!important}
 .reading-state-tabs button{font-family:inherit}
+.reading-shelf .reading-links{justify-content:flex-end}
