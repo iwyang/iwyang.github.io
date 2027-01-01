@@ -37,25 +37,3 @@ for(const image of shelf.querySelectorAll('.reading-cover img')){
   image.addEventListener('error',()=>{image.hidden=true;});
   if(image.complete&&!image.naturalWidth)image.hidden=true;
 }
-for(const detail of shelf.querySelectorAll('.reading-excerpt-expand')){
-  let openedByHover=false;
-  detail.addEventListener('pointerenter',event=>{
-    if(event.pointerType==='mouse'&&!detail.open){
-      openedByHover=true;
-      detail.open=true;
-    }
-  });
-  detail.addEventListener('pointerleave',()=>{
-    if(openedByHover){
-      openedByHover=false;
-      detail.open=false;
-    }
-  });
-  detail.addEventListener('keydown',event=>{
-    if(event.key==='Escape'&&detail.open){
-      detail.open=false;
-      openedByHover=false;
-      detail.querySelector('summary').focus();
-    }
-  });
-}
