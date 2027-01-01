@@ -24,7 +24,6 @@ for(const button of buttons)button.addEventListener('click',()=>{
 });
 search?.addEventListener('input',updateFilter);
 if(groups.length){
-  const layouts=new Map();
   updateShuoshuoTimes(shelf);
   function prepareBook(){
     const group=groups.find(item=>'#'+item.id===location.hash);
@@ -33,22 +32,7 @@ if(groups.length){
     const number=Number(new URLSearchParams(location.search).get('page'));
     const selected=pages[Number.isInteger(number)&&number>0&&number<=pages.length?number-1:0];
     for(const page of pages)page.hidden=page!==selected;
-    const list=selected.querySelector('.shuoshuo-list');
-    if(!layouts.has(list)){
-      const [left,right]=list.querySelectorAll('.waterfall-column');
-      const cards=[...left.querySelectorAll('.shuoshuo-card')];
-      const layout=createShuoshuoLayout(list,left,right,cards);
-      layouts.set(list,layout);
-      for(const image of list.querySelectorAll('img')){
-        if(!image.complete){
-          image.addEventListener('load',prepareBook,{once:true});
-          image.addEventListener('error',prepareBook,{once:true});
-        }
-      }
-    }
-    const layout=layouts.get(list);
-    initShuoshuoExpand(list,layout);
-    layout();
+    initShuoshuoExpand(selected);
   }
   window.addEventListener('hashchange',()=>{
     prepareBook();
@@ -56,7 +40,7 @@ if(groups.length){
   });
   window.addEventListener('resize',prepareBook);
   window.addEventListener('load',prepareBook,{once:true});
-  requestAnimationFrame(prepareBook);
+  prepareBook();
 }
 for(const image of shelf.querySelectorAll('.reading-cover img')){
   image.addEventListener('error',()=>{image.hidden=true;});
