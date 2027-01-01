@@ -1,5 +1,5 @@
 ---
-title: 书摘索引
+title: 书摘
 layout: excerpts
 url: /excerpts/
 ---

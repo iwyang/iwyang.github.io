@@ -1,5 +1,5 @@
 ---
-title: 读书主页
+title: 读书
 layout: reading
 url: /reading/
 # 添加时把 books: [] 改为 books:，再按下面格式逐本填写。
@@ -14,4 +14,6 @@ books: []
 menu:
   main:
     weight: -55
+    params:
+      icon: book
 ---
