@@ -31,3 +31,6 @@
 .reading-card{border:1px solid var(--card-separator-color,#d8d4c9)}
 .reading-card h2{font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif}
 @media(max-width:550px){.reading-feature{padding:20px;gap:21px}.reading-feature .reading-cover{width:76px;height:105px;font-size:1.5rem}.reading-filters input{margin-left:0;width:100%}}
+.reading-excerpts{list-style:none;margin:12px 0 0;padding:0}
+.reading-excerpts li{padding:11px 0;border-top:1px solid var(--card-separator-color,#dedbcf)}
+.reading-excerpt-preview{margin:6px 0 0;padding-left:12px;border-left:3px solid #aa6d5d;color:var(--card-text-color-secondary);line-height:1.65}
