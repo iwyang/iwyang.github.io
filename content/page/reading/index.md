@@ -10,7 +10,7 @@ books:
      author: 忘语
      status: 在读
      image: fanren.jpg
-     source: https://book.douban.com/subject/35022388/
+     source: https://book.douban.com/series/7968
      description: >-
        山村少年韩立机缘巧合踏入修仙界，凭着谨慎与耐心，在资源有限、强者环伺的世界里一步步走出自己的修行之路。
 
@@ -18,7 +18,7 @@ books:
      author: 烽火戏诸侯
      status: 在读
      image: jianlai.jpg
-     source: https://book.douban.com/series/7968
+     source: https://book.douban.com/subject/35022388/
      description: >-
        小镇少年陈平安走出骊珠洞天，背剑远游，在山水之间遇见形形色色的人，也逐渐弄明白自己想守住怎样的道理。
 menu:
