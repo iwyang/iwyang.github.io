@@ -1,0 +1,16 @@
+{{- $books := dict -}}
+{{- range where site.RegularPages "Section" "shuoshuo" -}}
+  {{- $match := findRESubmatch "^书摘[：:]\\s*《([^》]+)》" .Title 1 -}}
+  {{- if $match -}}
+    {{- $name := index (index $match 0) 1 -}}
+    {{- $entry := index $books $name | default (dict "author" "" "notes" slice) -}}
+    {{- $author := $entry.author -}}
+    {{- if not $author -}}
+      {{- with findRESubmatch "👤\\s*([^·<\\r\\n]+)" .RawContent 1 -}}
+        {{- $author = strings.TrimSpace (index (index . 0) 1) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $books = merge $books (dict $name (dict "author" $author "notes" ($entry.notes | append .))) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $books -}}
