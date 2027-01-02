@@ -21,6 +21,7 @@
 .reading-filters{display:flex;gap:9px;align-items:flex-start;flex-wrap:wrap;margin-bottom:20px}
 .reading-group{display:none;scroll-margin-top:100vh}
 .reading-shelf [hidden]{display:none}
+.reading-search-summary{margin:0 0 14px;color:var(--card-text-color-secondary);font-size:1.4rem}
 .reading-empty{
   background:var(--card-background);
   border-radius:var(--card-border-radius);

@@ -5,6 +5,7 @@ if(shelf.matches('.reading-shelf')){
   const buttons=[...shelf.querySelectorAll('.reading-state-tabs button')];
   const search=shelf.querySelector('input[type=search]');
   const empty=shelf.querySelector('.reading-empty');
+  const summary=shelf.querySelector('.reading-search-summary');
   const pagination=shelf.querySelector('.reading-pagination');
   const nav=pagination.querySelector('nav');
   const [previousIcon,dotsIcon,nextIcon]=pagination.querySelector('template').content.children;
@@ -54,8 +55,16 @@ if(shelf.matches('.reading-shelf')){
 
   function updateFilter(){
     const query=search.value.trim().toLowerCase();
-    const matches=cards.filter(card=>card.dataset.status===status&&
-      card.dataset.search.toLowerCase().includes(query));
+    const matches=cards.filter(card=>query
+      ? card.dataset.search.toLowerCase().includes(query)
+      : card.dataset.status===status);
+    for(const button of buttons){
+      const active=!query&&button.dataset.filter===status;
+      button.setAttribute('aria-pressed',String(active));
+      button.classList.toggle('active',active);
+    }
+    summary.hidden=!query;
+    summary.textContent=query ? '搜索结果 · '+matches.length+' 本' : '';
     const offset=(currentPage-1)*pageSize;
     const visible=new Set(matches.slice(offset,offset+pageSize));
     for(const card of cards)card.hidden=!visible.has(card);
@@ -69,11 +78,8 @@ if(shelf.matches('.reading-shelf')){
   }
 
   for(const button of buttons)button.addEventListener('click',()=>{
-    for(const item of buttons){
-      item.setAttribute('aria-pressed',String(item===button));
-      item.classList.toggle('active',item===button);
-    }
     status=button.dataset.filter;
+    search.value='';
     resetPage();
   });
   search.addEventListener('input',resetPage);
