@@ -105,7 +105,7 @@ docker-compose up -d
 
 KOReader 上传阅读进度后，VPS 每 10 秒读取一次同步服务里已保存的数据。只要读书页显示的**整数百分比**发生变化，VPS 就会请求 GitHub Actions 部署。一次部署触发后，接下来一分钟内的变化会合并处理。GitHub Actions 构建并部署完成后，读书页才会显示新的百分比，所以阅读时可以只在遇到精彩片段时发表书摘。
 
-本站保留约每半小时运行一次的定时部署。主动触发服务停了或 GitHub 令牌过期时，只要 KOReader 已成功上传进度，定时部署仍可通过 GitHub 仓库中已有的同步凭据更新页面。发表书摘也会随正常部署刷新进度。
+本站保留每天运行一次的定时部署。主动触发服务停了或 GitHub 令牌过期时，只要 KOReader 已成功上传进度，定时部署仍可通过 GitHub 仓库中已有的同步凭据更新页面。发表书摘也会随正常部署刷新进度。
 
 ### 1. 确认同步服务和博客已连通
 
@@ -182,13 +182,13 @@ sudo journalctl -u koreader-progress-trigger -f
 3. VPS 日志出现 `GitHub deployment requested.` 后，去仓库的 **Actions** 查看部署记录。触发事件应为 `workflow_dispatch`，等待部署成功。按 Ctrl+C 只退出日志查看。
 4. 刷新博客的读书页，核对百分比。本站实测一次部署约 21 秒，《剑来》成功更新至 12%。 [部署记录](https://github.com/iwyang/iwyang.github.io/actions/runs/53268519975) · [读书页](/reading/)
 
-本站的部署工作流仍保留以下定时配置。它在 UTC 每小时第 17 和 47 分钟排程，实际开跑时间取决于 GitHub Actions 的调度。
+本站的部署工作流仍保留以下定时配置。它每天在北京时间 03:17（UTC 19:17）排程，实际开跑时间取决于 GitHub Actions 的调度。
 
 ```yaml
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17,47 * * * *"
+    - cron: "17 19 * * *"
 ```
 
 ### 6. 常见问题和后续维护
@@ -200,7 +200,7 @@ on:
 | 日志提示 `GitHub Actions: HTTP 401/403` | 检查令牌是否过期、仓库范围是否正确，以及 **Actions** 是否为 **Read and write**。 |
 | GitHub 已部署成功，读书页仍显示旧值 | 查看 Actions 的读取进度步骤，核对仓库中的三项同步配置，以及书目的 `progress_id` 与实际上传的书籍是否一致。 |
 | 修改了配置、更新了令牌 | 保存后执行 `sudo systemctl restart koreader-progress-trigger`，再用 `sudo journalctl -u koreader-progress-trigger -n 30 --no-pager` 查看日志。 |
-| 想暂停主动触发 | 执行 `sudo systemctl stop koreader-progress-trigger`。半小时定时部署仍可继续从同步服务取进度。 |
+| 想暂停主动触发 | 执行 `sudo systemctl stop koreader-progress-trigger`。每日定时部署仍可继续从同步服务取进度。 |
 
 换 VPS 时，先确认新服务器已接收书籍进度，再按本节重新安装触发服务。若沿用域名和同步账号，原 GitHub 仓库变量和 Secrets 可继续使用。同步域名、用户名或 `userkey` 有变化时，把 VPS 配置和 GitHub Actions 中对应的值一起更新。
 
