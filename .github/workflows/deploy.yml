@@ -6,17 +6,20 @@ on:
       - develop
   # 【优化1】新增手动触发按钮
   workflow_dispatch:
+  schedule:
+    - cron: "17,47 * * * *"
 
 # 👇 新增：完美的防并发“排队”机制，杜绝 Git 冲突报错 👇
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}
 
 env:
   TZ: Asia/Shanghai
 
 jobs:
   build-deploy:
+    if: github.event_name != 'schedule' || vars.KOREADER_PROGRESS_URL != ''
     runs-on: ubuntu-latest
     steps:
       - name: Checkout develop
@@ -55,6 +58,14 @@ jobs:
           echo "$HOME/.local/dart-sass" >> "$GITHUB_PATH"
           "$HOME/.local/dart-sass/sass" --version
         
+      - name: Fetch KOReader reading progress
+        if: vars.KOREADER_PROGRESS_URL != ''
+        run: python3 .github/scripts/export-koreader-progress.py
+        env:
+          KOREADER_PROGRESS_URL: ${{ vars.KOREADER_PROGRESS_URL }}
+          KOREADER_PROGRESS_USER: ${{ secrets.KOREADER_PROGRESS_USER }}
+          KOREADER_PROGRESS_KEY: ${{ secrets.KOREADER_PROGRESS_KEY }}
+
       - name: Build Hugo
         # 👇 核心修改：在这里加上了 --buildFuture，强制渲染刚发出来的“未来”文章
         run: hugo --gc --minify --logLevel info --buildFuture
