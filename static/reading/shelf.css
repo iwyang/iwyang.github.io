@@ -25,17 +25,22 @@
 .reading-filters{display:flex;gap:9px;align-items:flex-start;flex-wrap:wrap;margin-bottom:20px}
 .reading-group{display:none;scroll-margin-top:100vh}
 .reading-shelf [hidden]{display:none}
-.reading-search-input{margin-left:auto;width:min(100%,235px)}
 .reading-card h2{font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif}
-.reading-search-input{appearance:none;font:inherit;background:var(--tab-bg);color:var(--card-text-color-main);border:1px solid var(--tab-border);padding:5px 14px;border-radius:50px;font-size:1.35rem}
+.reading-search-input{appearance:none;box-sizing:border-box;width:100%;min-width:0;text-align:center;font:inherit;background:var(--tab-bg);color:var(--card-text-color-main);border:1px solid var(--tab-border);padding:5px 14px;border-radius:50px;font-size:1.35rem}
 .reading-search-input::placeholder{color:var(--card-text-color-secondary)}
 .reading-state-tabs button{font-family:inherit;white-space:nowrap}
 .reading-card-icon{margin-inline-end:.35em;font-size:.85em}
-.reading-last-filter{display:contents}
 .reading-group:target{display:block}
 .reading-book-page:has(.reading-group:target) ~ .reading-tag-default,
 .shuoshuo-layout-wrapper:has(.reading-group:target) + .reading-tag-default{display:none}
-.reading-filters .reading-state-tabs{width:100%;margin:0!important}
+.reading-filters .reading-state-tabs{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  align-items:stretch;
+  width:min(100%,400px);
+  margin:0!important;
+}
+.reading-state-tabs .filter-tab{justify-content:center}
 .reading-cover:has(img:not([hidden])){background:transparent}
 .reading-cover:has(img:not([hidden])) span{visibility:hidden}
 .reading-excerpt-page[hidden]{display:none}
@@ -43,19 +48,10 @@
 @media(max-width:768px){.reading-excerpt-item{width:100%}}
 
 @media (max-width: 767px) {
-  .reading-filters .reading-state-tabs {
-    display: grid;
-    width: min(100%, 304px);
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .reading-state-tabs .filter-tab { justify-content: center; }
-  .reading-search-input {
-    box-sizing: border-box;
-    grid-column: 2 / -1;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-  }
+  .reading-filters .reading-state-tabs { gap: 7px; }
+  .reading-state-tabs .filter-tab { gap: 4px; padding-inline: 4px; }
+  .reading-state-tabs .filter-count { min-width: 0; padding-inline: 5px; }
+  .reading-search-input { padding-inline: 4px; }
 }
 
 .reading-excerpts-loading .reading-book-page .shuoshuo-content {

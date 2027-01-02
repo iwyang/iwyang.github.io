@@ -1,5 +1,6 @@
 {{ define "head" }}
-<link rel="stylesheet" href="{{ "reading/shelf.css" | relURL }}">
+{{ $shelfCSS := readFile "static/reading/shelf.css" | sha256 }}
+<link rel="stylesheet" href="{{ "reading/shelf.css" | relURL }}?v={{ substr $shelfCSS 0 12 }}">
 {{ partial "shuoshuo/filter-styles.html" . }}
 {{ end }}
 {{ define "main" }}
@@ -20,15 +21,11 @@
       {{ range $metadata }}
         {{ if eq .status $status }}{{ $count = add $count 1 }}{{ end }}
       {{ end }}
-      {{ if eq $status "想读" }}<div class="reading-last-filter">{{ end }}
       <button type="button" class="filter-tab{{ if eq $status "在读" }} active{{ end }}" data-filter="{{ $status }}" aria-pressed="{{ eq $status "在读" }}">
         {{ $status }} <span class="filter-count">{{ $count }}</span>
       </button>
-      {{ if eq $status "想读" }}
-        {{ partial "reading/search.html" $ }}
-        </div>
-      {{ end }}
     {{ end }}
+    {{ partial "reading/search.html" . }}
   </div>
 </div>
 <div class="reading-grid">
