@@ -78,7 +78,11 @@
 .reading-excerpt-page .shuoshuo-pagination{margin-top:20px}
 @media(max-width:768px){.reading-excerpt-item{width:100%}}
 
-.reading-excerpts-loading .reading-book-page .reading-excerpt-page {
+.reading-excerpts-opening .reading-tag-default,
+.reading-excerpts-opening .shuoshuo-layout-wrapper > .shuoshuo-tags-nav {
+  display: none;
+}
+.reading-excerpts-opening .reading-excerpt-page {
   visibility: hidden;
 }
 
