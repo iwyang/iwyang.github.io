@@ -183,7 +183,7 @@ document.addEventListener("DOMContentLoaded", () => {
         };
         setTxt("count-all", cAll); setTxt("count-article", cArt); setTxt("count-shuoshuo", cShuo);
 
-        let emptyDiv = document.querySelector(".bore-search-empty-state");
+        let emptyDiv = list.querySelector(".bore-search-empty-state");
         const isInputEmpty = document.querySelector(searchInputSelector)?.value.trim() === "";
         
         let shouldShowEmpty = false;

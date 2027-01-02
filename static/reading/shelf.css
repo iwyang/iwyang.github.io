@@ -25,6 +25,11 @@
 .reading-filters{display:flex;gap:9px;align-items:flex-start;flex-wrap:wrap;margin-bottom:20px}
 .reading-group{display:none;scroll-margin-top:100vh}
 .reading-shelf [hidden]{display:none}
+.reading-empty{
+  background:var(--card-background);
+  border-radius:var(--card-border-radius);
+  box-shadow:var(--shadow-l1);
+}
 .reading-card h2{font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif}
 .reading-search-input{appearance:none;box-sizing:border-box;width:9rem;min-width:0;text-align:center;font:inherit;background:var(--tab-bg);color:var(--card-text-color-main);border:1px solid var(--tab-border);padding:5px 14px;border-radius:50px;font-size:1.35rem}
 .reading-search-input::placeholder{color:var(--card-text-color-secondary)}
