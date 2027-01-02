@@ -18,6 +18,7 @@ books:
    - title: 剑来
      author: 烽火戏诸侯
      status: 在读
+     progress_id: "968f93dd68c32ec63a63be5ffb39154e"
      image: jianlai.jpg
      source: https://book.douban.com/subject/35022388/
      description: >-
