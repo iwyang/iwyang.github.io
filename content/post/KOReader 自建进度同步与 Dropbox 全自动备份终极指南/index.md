@@ -134,7 +134,49 @@ KOReader 上传阅读进度后，VPS 每 10 秒读取一次同步服务里已保
 
 `userkey` 位于 KOReader 数据目录的 **`settings/kosync.lua`**。安卓通常在内部存储的 `koreader/settings/kosync.lua`，WSL 或 Linux 常见位置是 `~/.config/koreader/settings/kosync.lua`。打开文件，搜索 `userkey`，复制引号里的完整值。名字写在同一文件的 `username` 字段里。找不到文件时，在阅读界面确认进度同步菜单显示「注销」，然后通过应用菜单正常退出一次，再检查数据目录。 想核对 `userkey` 的保存位置，可以查看 KOReader 官方仓库中的实现。按教程配置时，直接在自己的 `settings/kosync.lua` 里查找即可。 [KOReader 进度同步源码（参考）](https://github.com/koreader/koreader/blob/master/plugins/kosync.koplugin/main.lua)
 
-安装包里的 `documents` 预填了本站《剑来》和《凡人修仙传合集》的绑定。给其他书启用时，用 KOReader 的「文档匹配方法 → 二进制匹配」，从书籍旁的 `.sdr/metadata.epub.lua` 找到 `partial_md5_checksum`，将这个值同时填入博客书目的 `progress_id` 和 VPS 配置的 `documents` 数组。换了 EPUB 版本后，若标识变化，两个地方都要更新。
+#### 第一步：在博客绑定新书，显示阅读百分比
+
+1. 在 KOReader 打开新书，确认「进度同步 → 文档匹配方法」选择了「二进制匹配」，然后正常退出以保存设置。
+2. 在书籍旁边的同名 `.sdr` 文件夹打开 `metadata.epub.lua`，搜索 `partial_md5_checksum`，复制引号内的值。下面以《遮天》为例。
+3. 编辑本地博客仓库的 `content/page/reading/index.md`，在 `books:` 下找到对应书目，把 `progress_id` 加到 `status` 下一行，两者缩进相同。保留原来的封面、简介等字段。
+
+```yaml
+books:
+   - title: 遮天
+     author: 辰东
+     status: 在读
+     progress_id: "0c8b4ed1422abd755e92673abfbcb92f"
+```
+
+4. 在 KOReader 为这本书点「立即上传本设备的进度」。提交博客文件并推送到部署分支（本站为 `develop`）。部署完成后，打开读书页确认这本书显示已同步的百分比。
+
+#### 第二步：在 VPS 添加同一个标识，启用自动部署
+
+第一步配置读书页要读取哪本书的进度。第二步让 VPS 监测这本书，并在整数百分比变化时主动请求 GitHub 部署。首次装服务时，在第 4 节填写配置文件时加入标识即可。已经安装则登录 VPS，执行以下命令打开配置文件。
+
+```bash
+sudo nano /etc/koreader-progress-trigger/config.json
+```
+
+找到 `documents` 数组，保留已有书籍标识，在最后加上与博客 `progress_id` 完全相同的值。每项用双引号，项与项之间用逗号，最后一项后面不加逗号。以本站添加《遮天》为例，修改后 `documents` 字段如下，其余配置照旧。
+
+```json
+"documents": [
+  "9f2a9176bfa74f29469f53ce9a651bbe",
+  "968f93dd68c32ec63a63be5ffb39154e",
+  "0c8b4ed1422abd755e92673abfbcb92f"
+]
+```
+
+按 Ctrl+O、回车保存，再按 Ctrl+X 退出。先检查 JSON 格式，再重启服务并查看日志。
+
+```bash
+sudo /usr/bin/python3 -m json.tool /etc/koreader-progress-trigger/config.json >/dev/null &&
+sudo systemctl restart koreader-progress-trigger
+sudo journalctl -u koreader-progress-trigger -f
+```
+
+测试时，在 KOReader 读到整数百分比变化，再点「立即上传本设备的进度」。日志出现 `GitHub deployment requested.` 后，到 GitHub **Actions** 确认 `workflow_dispatch` 部署成功，再刷新读书页。刚把新书加入监听时，如果已有同步进度，重启后也可能立即触发一次部署。换了 EPUB 版本且标识发生变化时，博客 `progress_id` 和 VPS `documents` 都要更新。
 
 ### 4. 下载并在 VPS 安装
 
