@@ -35,9 +35,9 @@
 .shuoshuo-layout-wrapper:has(.reading-group:target) + .reading-tag-default{display:none}
 .reading-filters .reading-state-tabs{
   display:grid;
-  grid-template-columns:max-content max-content minmax(0,235px);
+  grid-template-columns:repeat(3,minmax(0,1fr));
   align-items:stretch;
-  width:100%;
+  width:min(100%,320px);
   margin:0!important;
 }
 .reading-state-tabs .filter-tab{justify-content:center}
@@ -49,7 +49,7 @@
 
 @media (max-width: 767px) {
   .reading-filters .reading-state-tabs {
-    grid-template-columns: max-content max-content minmax(0, 1fr);
+    width: 100%;
     gap: 7px;
   }
   .reading-state-tabs .filter-tab { gap: 4px; padding-inline: 4px; }
