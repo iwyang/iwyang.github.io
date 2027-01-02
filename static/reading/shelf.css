@@ -27,7 +27,7 @@
 .reading-shelf [hidden]{display:none}
 .reading-search-input{margin-left:auto;width:min(100%,235px)}
 .reading-card h2{font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif}
-.reading-search-input{appearance:none;font:inherit;background:var(--card-background);color:var(--card-text-color-main);border:1px solid var(--card-separator-color,#a59f91);padding:6px 12px;border-radius:6px}
+.reading-search-input{appearance:none;font:inherit;background:var(--tab-bg);color:var(--card-text-color-main);border:1px solid var(--tab-border);padding:5px 14px;border-radius:50px;font-size:1.35rem}
 .reading-search-input::placeholder{color:var(--card-text-color-secondary)}
 .reading-state-tabs button{font-family:inherit;white-space:nowrap}
 .reading-card-icon{margin-inline-end:.35em;font-size:.85em}
@@ -46,7 +46,7 @@
   .reading-filters .reading-state-tabs {
     display: grid;
     width: min(100%, 304px);
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .reading-state-tabs .filter-tab { justify-content: center; }
   .reading-search-input {

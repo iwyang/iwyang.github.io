@@ -14,18 +14,14 @@
 {{ $titles := merge $indexed $metadata }}
 <div class="reading-filters">
   <div class="shuoshuo-tags-nav reading-state-tabs" role="group" aria-label="阅读状态">
-    {{ range slice "全部" "在读" "已读" "想读" }}
+    {{ range slice "在读" "已读" "想读" }}
       {{ $status := . }}
       {{ $count := 0 }}
-      {{ if eq $status "全部" }}
-        {{ $count = len $titles }}
-      {{ else }}
-        {{ range $metadata }}
-          {{ if eq .status $status }}{{ $count = add $count 1 }}{{ end }}
-        {{ end }}
+      {{ range $metadata }}
+        {{ if eq .status $status }}{{ $count = add $count 1 }}{{ end }}
       {{ end }}
       {{ if eq $status "想读" }}<div class="reading-last-filter">{{ end }}
-      <button type="button" class="filter-tab{{ if eq $status "全部" }} active{{ end }}" data-filter="{{ $status }}" aria-pressed="{{ eq $status "全部" }}">
+      <button type="button" class="filter-tab{{ if eq $status "在读" }} active{{ end }}" data-filter="{{ $status }}" aria-pressed="{{ eq $status "在读" }}">
         {{ $status }} <span class="filter-count">{{ $count }}</span>
       </button>
       {{ if eq $status "想读" }}

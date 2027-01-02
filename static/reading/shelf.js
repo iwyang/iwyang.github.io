@@ -9,7 +9,7 @@ if(shelf.matches('.reading-shelf')){
   const nav=pagination.querySelector('nav');
   const [previousIcon,dotsIcon,nextIcon]=pagination.querySelector('template').content.children;
   const pageSize=10;
-  let status='全部';
+  let status=buttons.find(button=>button.getAttribute('aria-pressed')==='true').dataset.filter;
   let currentPage=1;
 
   function pageLink(number,label,icon,disabled=false){
@@ -54,7 +54,7 @@ if(shelf.matches('.reading-shelf')){
 
   function updateFilter(){
     const query=search.value.trim().toLowerCase();
-    const matches=cards.filter(card=>(status==='全部'||card.dataset.status===status)&&
+    const matches=cards.filter(card=>card.dataset.status===status&&
       card.dataset.search.toLowerCase().includes(query));
     const offset=(currentPage-1)*pageSize;
     const visible=new Set(matches.slice(offset,offset+pageSize));
