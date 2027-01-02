@@ -45,7 +45,13 @@
           {{- if eq . "在读" -}}
             <span class="reading-card-icon" aria-hidden="true">📖</span>{{ . }}
             {{- $progress := hugo.Data.reading_progress | default dict -}}
-            {{- if isset $progress $name }} · {{ index $progress $name }}%{{ end -}}
+            {{- $byTitle := $progress.by_title | default dict -}}
+            {{- $byDocument := $progress.by_document | default dict -}}
+            {{- with $info.progress_id -}}
+              {{- if isset $byDocument . }} · {{ index $byDocument . }}%{{ end -}}
+            {{- else -}}
+              {{- if isset $byTitle $name }} · {{ index $byTitle $name }}%{{ end -}}
+            {{- end -}}
           {{- else if eq . "已读" -}}
             <span class="reading-card-icon" aria-hidden="true">📗</span>{{ . }}
           {{- else -}}

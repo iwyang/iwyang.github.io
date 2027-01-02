@@ -5,6 +5,7 @@ url: /reading/
 # 添加时把 books: [] 改为 books:，再按下面格式逐本填写。
 # 封面放在 index.md 同目录，image 写文件名；没有封面可省略 image。
 # 简介写在每本书的 description 字段，可省略。
+# KOReader 使用二进制匹配时，可把书籍旁 .sdr/metadata.epub.lua 里的 partial_md5_checksum 填到 progress_id。
 books:
    - title: 凡人修仙传合集
      author: 忘语

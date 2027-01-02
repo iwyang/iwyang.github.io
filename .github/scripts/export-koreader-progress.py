@@ -22,7 +22,8 @@ def normalize_title(title):
 
 
 def summarize(documents):
-    latest = {}
+    by_title = {}
+    by_document = {}
     for document in documents:
         percentage = document.get("percentage")
         timestamp = document.get("timestamp")
@@ -32,9 +33,17 @@ def summarize(documents):
             continue
         title = document.get("title") or document.get("filename")
         title = normalize_title(title) if isinstance(title, str) else ""
-        if title and (title not in latest or timestamp > latest[title][0]):
-            latest[title] = (timestamp, int(percentage * 100 + 0.5))
-    return {title: entry[1] for title, entry in latest.items()}
+        document_id = document.get("document")
+        value = int(percentage * 100 + 0.5)
+        if isinstance(document_id, str) and document_id:
+            if document_id not in by_document or timestamp > by_document[document_id][0]:
+                by_document[document_id] = (timestamp, value)
+        if title and (title not in by_title or timestamp > by_title[title][0]):
+            by_title[title] = (timestamp, value)
+    return {
+        "by_title": {title: entry[1] for title, entry in by_title.items()},
+        "by_document": {document_id: entry[1] for document_id, entry in by_document.items()},
+    }
 
 
 def main():
