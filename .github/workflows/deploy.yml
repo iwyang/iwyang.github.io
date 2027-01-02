@@ -6,20 +6,17 @@ on:
       - develop
   # 【优化1】新增手动触发按钮
   workflow_dispatch:
-  schedule:
-    - cron: "17 19 * * *"
 
 # 👇 新增：完美的防并发“排队”机制，杜绝 Git 冲突报错 👇
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name != 'schedule' }}
+  cancel-in-progress: true
 
 env:
   TZ: Asia/Shanghai
 
 jobs:
   build-deploy:
-    if: github.event_name != 'schedule' || vars.KOREADER_PROGRESS_URL != ''
     runs-on: ubuntu-latest
     steps:
       - name: Checkout develop
