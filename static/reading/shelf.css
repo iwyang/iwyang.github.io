@@ -82,8 +82,9 @@
 .reading-excerpts-opening .shuoshuo-layout-wrapper > .shuoshuo-tags-nav {
   display: none;
 }
-.reading-excerpts-opening .reading-excerpt-page {
-  visibility: hidden;
+.reading-excerpts-preparing .reading-book-page .shuoshuo-content {
+  max-height: 300px;
+  overflow: hidden;
 }
 
 @view-transition { navigation: auto; }

@@ -8,7 +8,14 @@
         {{ end }}
         <script>
             if ({{ $bookIDs }}.includes(location.hash)) {
-                document.documentElement.classList.add('reading-excerpts-opening');
+                const root = document.documentElement;
+                root.classList.add('reading-excerpts-opening', 'reading-excerpts-preparing');
+                const firstBookStyle = document.createElement('style');
+                firstBookStyle.textContent = '.reading-excerpts-opening .reading-group#' + CSS.escape(location.hash.slice(1)) + ' { display: block; }';
+                document.currentScript.after(firstBookStyle);
+                window.addEventListener('hashchange', () => {
+                    root.classList.remove('reading-excerpts-opening', 'reading-excerpts-preparing');
+                }, { once: true });
             }
         </script>
         <style>@view-transition { navigation: none; }</style>
