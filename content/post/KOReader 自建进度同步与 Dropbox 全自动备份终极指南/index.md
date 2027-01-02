@@ -101,6 +101,112 @@ docker-compose up -d
 
 ---
 
+## 第二部分补充：同步后自动更新博客读书进度
+
+KOReader 上传阅读进度后，VPS 每 10 秒读取一次同步服务里已保存的数据。只要读书页显示的**整数百分比**发生变化，VPS 就会请求 GitHub Actions 部署。一次部署触发后，接下来一分钟内的变化会合并处理。GitHub Actions 构建并部署完成后，读书页才会显示新的百分比，所以阅读时可以只在遇到精彩片段时发表书摘。
+
+本站保留约每半小时运行一次的定时部署。主动触发服务停了或 GitHub 令牌过期时，只要 KOReader 已成功上传进度，定时部署仍可通过 GitHub 仓库中已有的同步凭据更新页面。发表书摘也会随正常部署刷新进度。
+
+### 1. 确认同步服务和博客已连通
+
+先在 KOReader 阅读界面的「进度同步」里确认已登录，然后打开一本在读的书，点一次 **「立即上传本设备的进度」**。本站使用 `https://book.bore.vip`。要用本节脚本，VPS 和 GitHub Actions 都应能通过 HTTPS 访问同步服务，且服务提供 `GET /syncs/documents` 接口。
+
+博客需已支持 KOReader 百分比显示。本站的 `.github/workflows/deploy.yml` 支持 `workflow_dispatch`，部署时先读取进度，再构建 Hugo。到仓库 **Settings → Secrets and variables → Actions** 检查以下三项。
+
+| 位置 | 名称 | 填写内容 |
+| --- | --- | --- |
+| Variables | `KOREADER_PROGRESS_URL` | 同步服务地址，如 `https://book.bore.vip` |
+| Secrets | `KOREADER_PROGRESS_USER` | KOReader 进度同步用户名 |
+| Secrets | `KOREADER_PROGRESS_KEY` | KOReader 进度同步的 `userkey` |
+
+如果读书页已经能显示正确百分比，可以沿用现有值。VPS 脚本使用单独的 GitHub 令牌触发部署，稍后填到 VPS 上。
+
+### 2. 在 GitHub 的 Permissions 里添加 Actions 权限
+
+1. 登录 GitHub，点右上角头像 → **Settings** → 左侧 **Developer settings** → **Personal access tokens** → **Fine-grained tokens** → **Generate new token**。也可以直接打开 [New fine-grained personal access token 页面](https://github.com/settings/personal-access-tokens/new)。
+2. 在 **Token name** 填 `KOReader Progress Deploy`。**Resource owner** 选仓库所属账号，**Expiration** 按自己方便续期的时间设置。
+3. 在 **Repository access** 选 **Only select repositories**，再选博客仓库。本站的仓库为 `iwyang/iwyang.github.io`。
+4. **在同一个 New fine-grained personal access token 页面向下滚到 Permissions 区域，点右上角的 `+ Add permissions`。** 在弹出的权限列表中搜索 **Actions**，勾选仓库的 **Actions** 权限。
+5. 回到 **Permissions** 列表，找到 **Actions** 这一行，点右侧 **Access** 下拉框，选择 **Read and write**。GitHub 自动添加的 **Metadata** 保持 **Read-only**。**Account** 权限无需添加。
+6. 确认仓库范围和 **Actions → Read and write** 后，点页面底部的 **Generate token**。复制生成的令牌值，稍后直接填到 VPS 配置的 `github_token`。离开页面后 GitHub 不会再显示完整令牌值。
+
+### 3. 找到新版 KOReader 的 userkey 和书籍绑定
+
+`userkey` 位于 KOReader 数据目录的 **`settings/kosync.lua`**。安卓通常在内部存储的 `koreader/settings/kosync.lua`，WSL 或 Linux 常见位置是 `~/.config/koreader/settings/kosync.lua`。打开文件，搜索 `userkey`，复制引号里的完整值。名字写在同一文件的 `username` 字段里。找不到文件时，在阅读界面确认进度同步菜单显示「注销」，然后通过应用菜单正常退出一次，再检查数据目录。 [KOReader 进度同步源码](https://github.com/koreader/koreader/blob/master/plugins/kosync.koplugin/main.lua)
+
+安装包里的 `documents` 预填了本站《剑来》和《凡人修仙传合集》的绑定。给其他书启用时，用 KOReader 的「文档匹配方法 → 二进制匹配」，从书籍旁的 `.sdr/metadata.epub.lua` 找到 `partial_md5_checksum`，将这个值同时填入博客书目的 `progress_id` 和 VPS 配置的 `documents` 数组。换了 EPUB 版本后，若标识变化，两个地方都要更新。
+
+### 4. 下载并在 VPS 安装
+
+脚本适用于装有 Python 3 和支持 `LoadCredential=` 的 systemd（247 或更新版本）的 Linux VPS。先在终端用 `/usr/bin/python3 --version` 和 `systemctl --version` 确认。脚本使用 Python 标准库，独立于前面安装的 Docker 同步服务运行。
+
+在有 sudo 权限的 VPS 终端执行下面的命令。也可以先下载 [安装包](/downloads/koreader-progress-trigger.tar.gz)，上传到 VPS 的家目录，再从 `tar` 那一行执行。
+
+```bash
+cd ~
+curl -fL https://bore.vip/downloads/koreader-progress-trigger.tar.gz -o koreader-progress-trigger.tar.gz
+tar -xzf koreader-progress-trigger.tar.gz
+cd koreader-progress-trigger
+
+sudo install -d -m 0755 /opt/koreader-progress-trigger
+sudo install -m 0644 watch.py /opt/koreader-progress-trigger/watch.py
+sudo install -m 0644 koreader-progress-trigger.service /etc/systemd/system/
+sudo install -d -m 0700 /etc/koreader-progress-trigger
+sudo test -e /etc/koreader-progress-trigger/config.json || sudo install -m 0600 config.example.json /etc/koreader-progress-trigger/config.json
+sudo vi /etc/koreader-progress-trigger/config.json
+```
+
+| 配置字段 | 填写内容 |
+| --- | --- |
+| `url` | 同步服务的 HTTPS 地址 |
+| `user` | KOReader 进度同步账号 |
+| `key` | `kosync.lua` 里 `userkey` 的值 |
+| `github_token` | 上一步生成的 GitHub 令牌值 |
+| `documents` | 要追踪的书籍标识数组，每个值用双引号包住 |
+
+凭据只写在 VPS 的配置文件。用 `vi` 编辑时按 `i` 开始编辑，填完按 Esc，再输入 `:wq` 并回车保存。使用 `nano` 也可以。
+
+这份安装包以本站为例。若给自己的博客使用，安装前先编辑解压目录中的 `watch.py`，把请求地址里的 `iwyang/iwyang.github.io`、`deploy.yml` 和请求体的 `develop` 改成自己的仓库、工作流文件名和部署分支。工作流需要启用 `workflow_dispatch`。
+
+### 5. 启动服务并验证整条链路
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now koreader-progress-trigger
+sudo systemctl status koreader-progress-trigger --no-pager
+sudo journalctl -u koreader-progress-trigger -f
+```
+
+1. 首次出现 `KOReader progress baseline saved.`，表示脚本已成功读取同步接口并保存对照数据。
+2. 在已绑定的书里读到整数百分比跨档，例如从 11% 到 12%，再点 **「立即上传本设备的进度」**。
+3. VPS 日志出现 `GitHub deployment requested.` 后，去仓库的 **Actions** 查看部署记录。触发事件应为 `workflow_dispatch`，等待部署成功。按 Ctrl+C 只退出日志查看。
+4. 刷新博客的读书页，核对百分比。本站实测一次部署约 21 秒，《剑来》成功更新至 12%。 [部署记录](https://github.com/iwyang/iwyang.github.io/actions/runs/53268519975) · [读书页](/reading/)
+
+本站的部署工作流仍保留以下定时配置。它在 UTC 每小时第 17 和 47 分钟排程，实际开跑时间取决于 GitHub Actions 的调度。
+
+```yaml
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17,47 * * * *"
+```
+
+### 6. 常见问题和后续维护
+
+| 看到的现象 | 从哪里查起 |
+| --- | --- |
+| 只有 `baseline saved` | 确认刚上传的是 `documents` 中的一本书，且整数百分比确实跨档。如果刚触发过，等一分钟的间隔结束再看日志。 |
+| 日志提示 `KOReader: HTTP 401` | 核对 VPS 配置的同步地址、用户名和 `userkey`，确认对应 KOReader 当前登录的服务。 |
+| 日志提示 `GitHub Actions: HTTP 401/403` | 检查令牌是否过期、仓库范围是否正确，以及 **Actions** 是否为 **Read and write**。 |
+| GitHub 已部署成功，读书页仍显示旧值 | 查看 Actions 的读取进度步骤，核对仓库中的三项同步配置，以及书目的 `progress_id` 与实际上传的书籍是否一致。 |
+| 修改了配置、更新了令牌 | 保存后执行 `sudo systemctl restart koreader-progress-trigger`，再用 `sudo journalctl -u koreader-progress-trigger -n 30 --no-pager` 查看日志。 |
+| 想暂停主动触发 | 执行 `sudo systemctl stop koreader-progress-trigger`。半小时定时部署仍可继续从同步服务取进度。 |
+
+换 VPS 时，先确认新服务器已接收书籍进度，再按本节重新安装触发服务。若沿用域名和同步账号，原 GitHub 仓库变量和 Secrets 可继续使用。同步域名、用户名或 `userkey` 有变化时，把 VPS 配置和 GitHub Actions 中对应的值一起更新。
+
+---
+
+
 ## 第三部分：云端备份配置 (Dropbox 仅保留最新一份)  
 
 VPS 可能会宕机，但存在 Dropbox 里的数据丢不了。由于我们的 VPS 是没有图形界面的（Headless），这一步的授权接力需要用到你的本地电脑。
