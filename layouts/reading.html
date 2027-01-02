@@ -1,6 +1,7 @@
 {{ define "head" }}
 {{ $shelfCSS := readFile "static/reading/shelf.css" | sha256 }}
 <link rel="stylesheet" href="{{ "reading/shelf.css" | relURL }}?v={{ substr $shelfCSS 0 12 }}">
+<style>@view-transition { navigation: none; }</style>
 {{ partial "shuoshuo/filter-styles.html" . }}
 {{ end }}
 {{ define "main" }}
