@@ -28,6 +28,7 @@ books:
    - title: 遮天
      author: 辰东
      status: 在读
+     progress_id: "0c8b4ed1422abd755e92673abfbcb92f"
      image: zhetian.jpg
      source: https://book.douban.com/series/20437
      description: >-
