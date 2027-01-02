@@ -78,9 +78,8 @@
 .reading-excerpt-page .shuoshuo-pagination{margin-top:20px}
 @media(max-width:768px){.reading-excerpt-item{width:100%}}
 
-.reading-excerpts-loading .reading-book-page .shuoshuo-content {
-  max-height: 320px;
-  overflow: hidden;
+.reading-excerpts-loading .reading-book-page .reading-excerpt-page {
+  visibility: hidden;
 }
 
 @view-transition { navigation: auto; }
