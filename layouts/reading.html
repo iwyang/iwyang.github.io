@@ -40,7 +40,24 @@
     <div class="reading-card-details">
       <h2><span class="reading-card-icon" aria-hidden="true">📚</span>{{ $name }}</h2>
       {{ with $info.author | default $book.author }}<p><span class="reading-card-icon" aria-hidden="true">👤</span>{{ . }}</p>{{ end }}
-      {{ with $info.status }}<p>{{ if eq . "在读" }}<span class="reading-card-icon" aria-hidden="true">📖</span>{{ else if eq . "已读" }}<span class="reading-card-icon" aria-hidden="true">📗</span>{{ end }}{{ . }}</p>{{ end }}
+      {{ with $info.status }}
+        <p>
+          {{- if eq . "在读" -}}
+            <span class="reading-card-icon" aria-hidden="true">📖</span>{{ . }}
+            {{- range first 1 (sort ($book.notes | default slice) "Date" "desc") -}}
+              {{- $location := findRESubmatch `👤[^<\r\n]*?[🔖🏷][ 	]*([^·📍<\r\n]+)` .RawContent 1 -}}
+              {{- if not $location -}}
+                {{- $location = findRESubmatch `(第[ 	]*[0-9]+[ 	]*页)` .Title 1 -}}
+              {{- end -}}
+              {{- with $location }} · {{ strings.TrimSpace (index (index . 0) 1) }}{{ end -}}
+            {{- end -}}
+          {{- else if eq . "已读" -}}
+            <span class="reading-card-icon" aria-hidden="true">📗</span>{{ . }}
+          {{- else -}}
+            {{ . }}
+          {{- end -}}
+        </p>
+      {{ end }}
       {{ with $book.notes }}<a href="{{ "shuoshuotags/书摘/" | relLangURL }}#{{ md5 $name }}"><span class="reading-card-icon" aria-hidden="true">📝</span>{{ len . }} 条书摘<svg class="reading-excerpt-arrow" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M9 3.5a.5.5 0 0 1 .85-.35l4.5 4.5a.5.5 0 0 1 0 .7l-4.5 4.5A.5.5 0 0 1 9 12.5V9H2a1 1 0 0 1 0-2h7z"/></svg></a>{{ end }}
     </div>
     {{ with $info.description }}<p class="reading-card-description">{{ . }}</p>{{ end }}
