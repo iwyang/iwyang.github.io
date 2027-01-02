@@ -51,6 +51,14 @@
   </article>
 {{ end }}
 </div>
+<div class="shuoshuo-pagination reading-pagination" hidden>
+  <nav class="pagination" aria-label="书目分页"></nav>
+  <template class="reading-pagination-icons">
+    {{ partial "helper/icon" "chevron-left" }}
+    {{ partial "helper/icon" "dots" }}
+    {{ partial "helper/icon" "chevron-right" }}
+  </template>
+</div>
 <p class="reading-empty" hidden>没有匹配的书目。</p>
 </section>
 {{ partialCached "footer/footer" . }}
