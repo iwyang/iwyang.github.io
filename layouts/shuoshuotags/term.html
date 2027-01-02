@@ -2,7 +2,16 @@
     {{ if eq .Data.Term "书摘" }}
         {{ $shelfCSS := readFile "static/reading/shelf.css" | sha256 }}
         <link rel="stylesheet" href="{{ "reading/shelf.css" | relURL }}?v={{ substr $shelfCSS 0 12 }}">
-        <script>document.documentElement.classList.add('reading-excerpts-loading');</script>
+        {{ $bookIDs := slice }}
+        {{ range $title, $_ := partial "reading/books.html" . }}
+            {{ $bookIDs = $bookIDs | append (printf "#%s" (md5 $title)) }}
+        {{ end }}
+        <script>
+            if ({{ $bookIDs }}.includes(location.hash)) {
+                document.documentElement.classList.add('reading-excerpts-opening');
+            }
+        </script>
+        <style>@view-transition { navigation: none; }</style>
     {{ end }}
 {{ end }}
 {{ define "main" }}
