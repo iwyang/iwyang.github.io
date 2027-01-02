@@ -71,7 +71,14 @@
           {{- end -}}
         </p>
       {{ end }}
-      {{ with $book.notes }}<a href="{{ "shuoshuotags/书摘/" | relLangURL }}#{{ md5 $name }}"><span class="reading-card-icon" aria-hidden="true">📝</span>{{ len . }} 条书摘<svg class="reading-excerpt-arrow" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M9 3.5a.5.5 0 0 1 .85-.35l4.5 4.5a.5.5 0 0 1 0 .7l-4.5 4.5A.5.5 0 0 1 9 12.5V9H2a1 1 0 0 1 0-2h7z"/></svg></a>{{ end }}
+      {{ with $book.notes }}
+        {{ $excerptURL := printf "%s#%s" ("shuoshuotags/书摘/" | relLangURL) (md5 $name) }}
+        {{ with $info.excerpts_slug }}
+          {{ with site.GetPage (printf "/page/reading-excerpts-%s" .) }}
+            {{ $excerptURL = .RelPermalink }}
+          {{ end }}
+        {{ end }}
+        <a href="{{ $excerptURL }}"><span class="reading-card-icon" aria-hidden="true">📝</span>{{ len . }} 条书摘<svg class="reading-excerpt-arrow" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M9 3.5a.5.5 0 0 1 .85-.35l4.5 4.5a.5.5 0 0 1 0 .7l-4.5 4.5A.5.5 0 0 1 9 12.5V9H2a1 1 0 0 1 0-2h7z"/></svg></a>{{ end }}
     </div>
     {{ with $info.description }}<p class="reading-card-description">{{ . }}</p>{{ end }}
   </article>

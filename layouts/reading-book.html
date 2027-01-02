@@ -1,0 +1,54 @@
+{{ define "head" }}
+{{ $shelfCSS := readFile "static/reading/shelf.css" | sha256 }}
+<link rel="stylesheet" href="{{ "reading/shelf.css" | relURL }}?v={{ substr $shelfCSS 0 12 }}">
+<style>@view-transition { navigation: none; }</style>
+<noscript><style>.reading-book-standalone .shuoshuo-content:not(.is-expanded) { max-height: none; }</style></noscript>
+<link rel="stylesheet" href="{{ "css/fancybox.css" | relURL }}">
+<script>{{ readFile "static/js/shuoshuo-expand.js" | safeJS }}</script>
+<script defer src="{{ "js/fancybox.umd.js" | relURL }}"></script>
+{{ end }}
+
+{{ define "main" }}
+{{ $book := index (partial "reading/books.html" .) .Title | default dict }}
+{{ $notes := $book.notes | default slice }}
+{{ $pager := .Paginator }}
+<main class="main list-container">
+  <section class="reading-book-standalone">
+    <header class="reading-book-header">
+      <h1>《{{ .Title }}》<span> · {{ len $notes }} 条书摘</span></h1>
+      <a href="{{ "reading/" | relLangURL }}">← 返回读书</a>
+    </header>
+    {{ partial "reading/excerpt-columns.html" $pager.Pages }}
+    <script>
+      {
+        const bookPage = document.currentScript.closest('.reading-book-standalone');
+        initShuoshuoExpand(bookPage);
+        updateShuoshuoTimes(bookPage);
+        window.addEventListener('resize', () => initShuoshuoExpand(bookPage));
+        window.addEventListener('load', () => {
+          initShuoshuoExpand(bookPage);
+          if (typeof Fancybox === 'undefined') return;
+          bookPage.querySelectorAll('.shuoshuo-content').forEach((content, index) => {
+            for (const img of content.querySelectorAll('img')) {
+              let link = img.closest('a');
+              if (!link) {
+                link = document.createElement('a');
+                link.href = img.src;
+                img.before(link);
+                link.append(img);
+              }
+              link.dataset.fancybox = 'book-excerpt-' + index;
+              link.dataset.caption ||= img.alt || img.title;
+            }
+          });
+          Fancybox.bind('[data-fancybox^="book-excerpt-"]', { Hash: false });
+        }, {once: true});
+      }
+    </script>
+    {{ if gt $pager.TotalPages 1 }}
+      <div class="shuoshuo-pagination">{{ partial "pagination.html" . }}</div>
+    {{ end }}
+  </section>
+  {{ partial "footer/footer.html" . }}
+</main>
+{{ end }}

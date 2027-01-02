@@ -8,6 +8,7 @@ url: /reading/
 # KOReader 使用二进制匹配时，可把书籍旁 .sdr/metadata.epub.lua 里的 partial_md5_checksum 填到 progress_id。
 books:
    - title: 凡人修仙传合集
+     excerpts_slug: fanren
      author: 忘语
      status: 在读
      progress_id: "9f2a9176bfa74f29469f53ce9a651bbe"
@@ -17,6 +18,7 @@ books:
        山村少年韩立机缘巧合踏入修仙界，凭着谨慎与耐心，在资源有限、强者环伺的世界里一步步走出自己的修行之路。
 
    - title: 剑来
+     excerpts_slug: jianlai
      author: 烽火戏诸侯
      status: 在读
      progress_id: "968f93dd68c32ec63a63be5ffb39154e"
@@ -26,6 +28,7 @@ books:
        小镇少年陈平安走出骊珠洞天，背剑远游，在山水之间遇见形形色色的人，也逐渐弄明白自己想守住怎样的道理。
 
    - title: 遮天
+     excerpts_slug: zhetian
      author: 辰东
      status: 在读
      progress_id: "0c8b4ed1422abd755e92673abfbcb92f"
