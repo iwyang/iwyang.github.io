@@ -21,9 +21,12 @@ books:
      source: https://book.douban.com/subject/35022388/
      description: >-
        小镇少年陈平安走出骊珠洞天，背剑远游，在山水之间遇见形形色色的人，也逐渐弄明白自己想守住怎样的道理。
+
    - title: 遮天
      author: 辰东
      status: 在读
+     image: zhetian.jpg
+     source: https://book.douban.com/series/20437
      description: >-
        太空探测器在寂静的宇宙深处捕捉到九龙拉棺的奇景。青铜古棺究竟来自上古，还是驶向星空彼岸？叶凡由此踏入一个浩瀚而神秘的仙侠世界，沿着古老的星空之路探寻真相。
 menu:
