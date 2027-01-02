@@ -132,7 +132,7 @@ KOReader 上传阅读进度后，VPS 每 10 秒读取一次同步服务里已保
 
 ### 3. 找到新版 KOReader 的 userkey 和书籍绑定
 
-`userkey` 位于 KOReader 数据目录的 **`settings/kosync.lua`**。安卓通常在内部存储的 `koreader/settings/kosync.lua`，WSL 或 Linux 常见位置是 `~/.config/koreader/settings/kosync.lua`。打开文件，搜索 `userkey`，复制引号里的完整值。名字写在同一文件的 `username` 字段里。找不到文件时，在阅读界面确认进度同步菜单显示「注销」，然后通过应用菜单正常退出一次，再检查数据目录。 [KOReader 进度同步源码](https://github.com/koreader/koreader/blob/master/plugins/kosync.koplugin/main.lua)
+`userkey` 位于 KOReader 数据目录的 **`settings/kosync.lua`**。安卓通常在内部存储的 `koreader/settings/kosync.lua`，WSL 或 Linux 常见位置是 `~/.config/koreader/settings/kosync.lua`。打开文件，搜索 `userkey`，复制引号里的完整值。名字写在同一文件的 `username` 字段里。找不到文件时，在阅读界面确认进度同步菜单显示「注销」，然后通过应用菜单正常退出一次，再检查数据目录。 想核对 `userkey` 的保存位置，可以查看 KOReader 官方仓库中的实现。按教程配置时，直接在自己的 `settings/kosync.lua` 里查找即可。 [KOReader 进度同步源码（参考）](https://github.com/koreader/koreader/blob/master/plugins/kosync.koplugin/main.lua)
 
 安装包里的 `documents` 预填了本站《剑来》和《凡人修仙传合集》的绑定。给其他书启用时，用 KOReader 的「文档匹配方法 → 二进制匹配」，从书籍旁的 `.sdr/metadata.epub.lua` 找到 `partial_md5_checksum`，将这个值同时填入博客书目的 `progress_id` 和 VPS 配置的 `documents` 数组。换了 EPUB 版本后，若标识变化，两个地方都要更新。
 
