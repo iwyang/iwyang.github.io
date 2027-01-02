@@ -35,7 +35,7 @@
 .shuoshuo-layout-wrapper:has(.reading-group:target) + .reading-tag-default{display:none}
 .reading-filters .reading-state-tabs{
   display:grid;
-  grid-template-columns:max-content max-content minmax(0,1fr);
+  grid-template-columns:max-content max-content minmax(0,235px);
   align-items:stretch;
   width:100%;
   margin:0!important;
@@ -48,7 +48,10 @@
 @media(max-width:768px){.reading-excerpt-item{width:100%}}
 
 @media (max-width: 767px) {
-  .reading-filters .reading-state-tabs { gap: 7px; }
+  .reading-filters .reading-state-tabs {
+    grid-template-columns: max-content max-content minmax(0, 1fr);
+    gap: 7px;
+  }
   .reading-state-tabs .filter-tab { gap: 4px; padding-inline: 4px; }
   .reading-state-tabs .filter-count { min-width: 0; padding-inline: 5px; }
   .reading-search-input { padding-inline: 4px; }
