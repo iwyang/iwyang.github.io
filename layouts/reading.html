@@ -15,6 +15,17 @@
   {{ $metadata = merge $metadata (dict .title .) }}
 {{ end }}
 {{ $titles := merge $indexed $metadata }}
+{{ $books := slice }}
+{{ range $name, $_ := $titles }}
+  {{ $book := index $indexed $name | default dict }}
+  {{ $latestExcerpt := "" }}
+  {{ with $book.notes }}
+    {{ with index (sort . "PublishDate" "desc") 0 }}
+      {{ $latestExcerpt = .PublishDate.UTC.Format "2006-01-02T15:04:05.000000000" }}
+    {{ end }}
+  {{ end }}
+  {{ $books = $books | append (dict "title" $name "latestExcerpt" $latestExcerpt) }}
+{{ end }}
 <div class="reading-filters">
   <div class="shuoshuo-tags-nav reading-state-tabs" role="group" aria-label="阅读状态">
     {{ range slice "在读" "已读" }}
@@ -32,7 +43,8 @@
 </div>
 <p class="reading-search-summary" role="status" hidden></p>
 <div class="reading-grid">
-{{ range $name, $_ := $titles }}
+{{ range sort $books "latestExcerpt" "desc" }}
+  {{ $name := .title }}
   {{ $book := index $indexed $name | default dict }}
   {{ $info := index $metadata $name | default dict }}
   <article class="reading-card" data-status="{{ $info.status }}" data-search="{{ $name }} {{ $info.author | default $book.author }}">
