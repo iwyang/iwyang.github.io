@@ -140,7 +140,12 @@ KOReader 上传阅读进度后，VPS 每 10 秒读取一次同步服务里已保
 
 脚本适用于装有 Python 3 和支持 `LoadCredential=` 的 systemd（247 或更新版本）的 Linux VPS。先在终端用 `/usr/bin/python3 --version` 和 `systemctl --version` 确认。脚本使用 Python 标准库，独立于前面安装的 Docker 同步服务运行。
 
-在有 sudo 权限的 VPS 终端执行下面的命令。也可以先下载 [安装包](/downloads/koreader-progress-trigger.tar.gz)，上传到 VPS 的家目录，再从 `tar` 那一行执行。
+安装包 `koreader-progress-trigger.tar.gz` 有两个下载入口，任选其一。
+
+- [博客直接下载](/downloads/koreader-progress-trigger.tar.gz)
+- [GitHub 备用下载](https://raw.githubusercontent.com/iwyang/iwyang.github.io/develop/static/downloads/koreader-progress-trigger.tar.gz)
+
+在有 sudo 权限的 VPS 终端执行下面的命令。若 VPS 无法从博客下载，把 `curl` 命令中的地址换成 GitHub 备用链接。也可以在电脑上下载后上传到 VPS 的家目录，再从 `tar` 那一行执行。
 
 ```bash
 cd ~
