@@ -35,6 +35,34 @@
 .reading-excerpt-arrow{width:.8em;height:.8em;margin-inline-start:.35em;vertical-align:-.05em;color:#526b82}
 [data-scheme="dark"] .reading-excerpt-arrow{color:#a6bfd5}
 .reading-group:target{display:block}
+.reading-book-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 20px;
+}
+.reading-book-header h1 {
+  margin: 0;
+  color: var(--card-text-color-main);
+  font-size: 2rem;
+}
+.reading-book-header h1 span {
+  color: var(--card-text-color-secondary);
+  font-size: 1.4rem;
+  font-weight: normal;
+  white-space: nowrap;
+}
+.reading-book-header a {
+  color: var(--accent-color);
+  font-size: 1.4rem;
+  white-space: nowrap;
+}
+.reading-book-header a:hover {
+  text-decoration: underline;
+}
+.shuoshuo-layout-wrapper:has(.reading-group:target) > .shuoshuo-tags-nav,
 .reading-book-page:has(.reading-group:target) ~ .reading-tag-default,
 .shuoshuo-layout-wrapper:has(.reading-group:target) + .reading-tag-default{display:none}
 .reading-filters .reading-state-tabs{align-items:stretch;flex-wrap:nowrap;margin:0!important}

@@ -11,6 +11,10 @@
   {{ $pagers = $pagers | append (dict "PageNumber" . "URL" (printf "?page=%d#%s" . $bookID)) }}
 {{ end }}
 <section class="reading-group" id="{{ $bookID }}" aria-label="{{ $name }}的书摘">
+  <header class="reading-book-header">
+    <h1>《{{ $name }}》<span> · {{ len $notes }} 条书摘</span></h1>
+    <a href="{{ "reading/" | relLangURL }}">← 返回读书</a>
+  </header>
   {{ range $index, $pager := $pagers }}
   <div class="reading-excerpt-page"{{ if $index }} hidden{{ end }}>
     <div class="shuoshuo-list">

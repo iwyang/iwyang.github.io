@@ -1,6 +1,7 @@
 {{ define "head" }}
     {{ if eq .Data.Term "书摘" }}
-        <link rel="stylesheet" href="{{ "reading/shelf.css" | relURL }}">
+        {{ $shelfCSS := readFile "static/reading/shelf.css" | sha256 }}
+        <link rel="stylesheet" href="{{ "reading/shelf.css" | relURL }}?v={{ substr $shelfCSS 0 12 }}">
         <script>document.documentElement.classList.add('reading-excerpts-loading');</script>
     {{ end }}
 {{ end }}
