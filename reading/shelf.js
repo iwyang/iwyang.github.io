@@ -120,7 +120,7 @@ if(groups.length){
   window.addEventListener('load',prepareBook,{once:true});
   document.addEventListener('DOMContentLoaded', () => {
     prepareBook();
-    document.documentElement.classList.remove('reading-excerpts-opening');
+    document.documentElement.classList.remove('reading-excerpts-preparing');
   }, {once:true});
 }
 for(const image of shelf.querySelectorAll('.reading-cover img')){

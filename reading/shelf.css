@@ -82,18 +82,11 @@
 .reading-excerpts-opening .shuoshuo-layout-wrapper > .shuoshuo-tags-nav {
   display: none;
 }
-.reading-excerpts-opening .reading-excerpt-page {
-  visibility: hidden;
+.reading-excerpts-preparing .reading-book-page .shuoshuo-content {
+  max-height: 300px;
+  overflow: hidden;
 }
 
 @view-transition { navigation: auto; }
 ::view-transition-old(root) { display: none; }
 ::view-transition-new(root) { animation: none; }
-
-.reading-book-standalone .shuoshuo-content:not(.is-expanded) {
-  max-height: 300px;
-  overflow: hidden;
-}
-.reading-book-standalone .shuoshuo-pagination {
-  margin-top: 20px;
-}
