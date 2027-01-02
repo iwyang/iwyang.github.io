@@ -46,10 +46,12 @@
             <span class="reading-card-icon" aria-hidden="true">📖</span>{{ . }}
             {{- range first 1 (sort ($book.notes | default slice) "Date" "desc") -}}
               {{- $location := findRESubmatch `👤[^<\r\n]*?[🔖🏷][ 	]*([^·📍<\r\n]+)` .RawContent 1 -}}
+              {{- $locationIcon := "🔖" -}}
               {{- if not $location -}}
+                {{- $locationIcon = "📍" -}}
                 {{- $location = findRESubmatch `(第[ 	]*[0-9]+[ 	]*页)` .Title 1 -}}
               {{- end -}}
-              {{- with $location }} · {{ strings.TrimSpace (index (index . 0) 1) }}{{ end -}}
+              {{- with $location }} · <span class="reading-card-icon" aria-hidden="true">{{ $locationIcon }}</span>{{ strings.TrimSpace (index (index . 0) 1) }}{{ end -}}
             {{- end -}}
           {{- else if eq . "已读" -}}
             <span class="reading-card-icon" aria-hidden="true">📗</span>{{ . }}
