@@ -37,7 +37,7 @@
     <div class="reading-card-details">
       <h2><span class="reading-card-icon" aria-hidden="true">📚</span>{{ $name }}</h2>
       {{ with $info.author | default $book.author }}<p><span class="reading-card-icon" aria-hidden="true">👤</span>{{ . }}</p>{{ end }}
-      {{ with $info.status }}<p class="reading-card-status"><span>{{ if eq . "在读" }}<span class="reading-card-icon" aria-hidden="true">📖</span>{{ end }}{{ . }}</span></p>{{ end }}
+      {{ with $info.status }}<p>{{ if eq . "在读" }}<span class="reading-card-icon" aria-hidden="true">📖</span>{{ end }}{{ . }}</p>{{ end }}
       {{ with $book.notes }}<a href="{{ "shuoshuotags/书摘/" | relLangURL }}#{{ md5 $name }}"><span class="reading-card-icon" aria-hidden="true">📝</span>{{ len . }} 条书摘 →</a>{{ end }}
     </div>
     {{ with $info.description }}<p class="reading-card-description">{{ . }}</p>{{ end }}
