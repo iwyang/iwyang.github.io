@@ -15,7 +15,7 @@
 {{ $titles := merge $indexed $metadata }}
 <div class="reading-filters">
   <div class="shuoshuo-tags-nav reading-state-tabs" role="group" aria-label="阅读状态">
-    {{ range slice "在读" "已读" "想读" }}
+    {{ range slice "在读" "已读" }}
       {{ $status := . }}
       {{ $count := 0 }}
       {{ range $metadata }}

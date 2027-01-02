@@ -35,9 +35,9 @@
 .shuoshuo-layout-wrapper:has(.reading-group:target) + .reading-tag-default{display:none}
 .reading-filters .reading-state-tabs{
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-columns:max-content max-content minmax(0,1fr);
   align-items:stretch;
-  width:min(100%,400px);
+  width:100%;
   margin:0!important;
 }
 .reading-state-tabs .filter-tab{justify-content:center}
