@@ -105,9 +105,7 @@ docker-compose up -d
 
 KOReader 上传阅读进度后，VPS 每 10 秒读取一次同步服务里已保存的数据。只要读书页显示的**整数百分比**发生变化，VPS 就会请求 GitHub Actions 部署。一次部署触发后，接下来一分钟内的变化会合并处理。GitHub Actions 构建并部署完成后，读书页才会显示新的百分比，所以阅读时可以只在遇到精彩片段时发表书摘。
 
-**当前已暂停定时部署，如果 KOReader 进度已上传但博客自动更新异常，可按第 5 节的示例在 `.github/workflows/deploy.yml` 中重新启用每日定时部署。**
-
-本站保留每天运行一次的定时部署。主动触发服务停了或 GitHub 令牌过期时，只要 KOReader 已成功上传进度，定时部署仍可通过 GitHub 仓库中已有的同步凭据更新页面。发表书摘也会随正常部署刷新进度。
+主动触发服务停了或 GitHub 令牌过期时，只要 KOReader 已成功上传进度，定时部署仍可通过 GitHub 仓库中已有的同步凭据更新页面。发表书摘也会随正常部署刷新进度。
 
 ### 1. 确认同步服务和博客已连通
 
@@ -184,14 +182,25 @@ sudo journalctl -u koreader-progress-trigger -f
 3. VPS 日志出现 `GitHub deployment requested.` 后，去仓库的 **Actions** 查看部署记录。触发事件应为 `workflow_dispatch`，等待部署成功。按 Ctrl+C 只退出日志查看。
 4. 刷新博客的读书页，核对百分比。本站实测一次部署约 21 秒，《剑来》成功更新至 12%。 [部署记录](https://github.com/iwyang/iwyang.github.io/actions/runs/53268519975) · [读书页](/reading/)
 
-本站的部署工作流仍保留以下定时配置。它每天在北京时间 03:17（UTC 19:17）排程，实际开跑时间取决于 GitHub Actions 的调度。
+#### 重新启用每日定时部署
+
+1. 打开 GitHub 的 [`deploy.yml`](https://github.com/iwyang/iwyang.github.io/blob/develop/.github/workflows/deploy.yml)，确认分支为 `develop`，点击右上角的铅笔图标编辑。
+2. 找到文件开头现有的 `on:`。在它下面的 `workflow_dispatch:` 后面加上 `schedule:` 和 `cron` 两行。用空格缩进，`schedule:` 与 `workflow_dispatch:` 对齐，`- cron:` 再多缩进两格。改完后这一段如下。
 
 ```yaml
 on:
+  push:
+    branches:
+      - develop
   workflow_dispatch:
   schedule:
     - cron: "17 19 * * *"
 ```
+
+3. 点 **Commit changes**，将改动提交到默认分支 `develop`。如果通过 PR 提交，合并到 `develop` 后才会启用定时触发。
+4. 此设置每天在北京时间 **03:17**（UTC **19:17**）排程。到点后可在仓库的 **Actions → GitHub Page Deploy** 查看触发事件为 `schedule` 的运行记录。实际开始时间取决于 GitHub Actions 的调度。
+
+**当前已暂停定时部署，如果 KOReader 进度已上传但博客自动更新异常，可按第 5 节的示例在 `.github/workflows/deploy.yml` 中重新启用每日定时部署。**
 
 ### 6. 常见问题和后续维护
 
