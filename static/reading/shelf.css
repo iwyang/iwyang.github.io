@@ -32,6 +32,8 @@
 .reading-search-input::placeholder{color:var(--card-text-color-secondary)}
 .reading-state-tabs button{font-family:inherit;white-space:nowrap}
 .reading-card-icon{margin-inline-end:.35em;font-size:.85em}
+.reading-excerpt-arrow{width:.8em;height:.8em;margin-inline-start:.35em;vertical-align:-.05em;color:#526b82}
+[data-scheme="dark"] .reading-excerpt-arrow{color:#a6bfd5}
 .reading-group:target{display:block}
 .reading-book-page:has(.reading-group:target) ~ .reading-tag-default,
 .shuoshuo-layout-wrapper:has(.reading-group:target) + .reading-tag-default{display:none}
