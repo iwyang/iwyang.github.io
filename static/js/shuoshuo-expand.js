@@ -1,7 +1,6 @@
 function initShuoshuoExpand(container, relayout = () => {}) {
-    const previewHeight = container.matches('.reading-book-standalone') ? 300 : 320;
     for (const content of container.querySelectorAll('.shuoshuo-content')) {
-        if (content.nextElementSibling?.matches('.shuoshuo-expand-btn') || content.scrollHeight <= previewHeight) continue;
+        if (content.nextElementSibling?.matches('.shuoshuo-expand-btn') || content.scrollHeight <= 320) continue;
         const card = content.closest('.shuoshuo-card, .reading-excerpt-card');
         if (!card) continue;
 
@@ -17,7 +16,6 @@ function initShuoshuoExpand(container, relayout = () => {}) {
         button.addEventListener('click', () => {
             const top = card.getBoundingClientRect().top;
             const collapsed = content.classList.toggle('is-collapsed');
-            content.classList.toggle('is-expanded', !collapsed);
             button.setAttribute('aria-expanded', String(!collapsed));
             button.querySelector('span').textContent = collapsed ? '展开全文' : '收起';
             button.querySelector('svg').style.transform = collapsed ? '' : 'rotate(180deg)';

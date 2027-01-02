@@ -89,11 +89,3 @@
 @view-transition { navigation: auto; }
 ::view-transition-old(root) { display: none; }
 ::view-transition-new(root) { animation: none; }
-
-.reading-book-standalone .shuoshuo-content:not(.is-expanded) {
-  max-height: 300px;
-  overflow: hidden;
-}
-.reading-book-standalone .shuoshuo-pagination {
-  margin-top: 20px;
-}

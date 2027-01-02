@@ -17,7 +17,20 @@
   </header>
   {{ range $index, $pager := $pagers }}
   <div class="reading-excerpt-page"{{ if $index }} hidden{{ end }}>
-    {{ partial "reading/excerpt-columns.html" (first $size (after (mul $index $size) $notes)) }}
+    <div class="shuoshuo-list">
+      {{ $pageNotes := first $size (after (mul $index $size) $notes) }}
+      {{ range $column := slice 0 1 }}
+        <div class="waterfall-column">
+          {{ range $position, $note := $pageNotes }}
+            {{ if eq (mod $position 2) $column }}
+              <div class="reading-excerpt-item" style="order: {{ $position }}">
+                {{ partial "shuoshuo/card.html" $note }}
+              </div>
+            {{ end }}
+          {{ end }}
+        </div>
+      {{ end }}
+    </div>
     {{ if gt $total 1 }}
       {{ $prev := false }}
       {{ $next := false }}
