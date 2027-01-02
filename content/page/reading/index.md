@@ -10,6 +10,7 @@ books:
    - title: 凡人修仙传合集
      author: 忘语
      status: 在读
+     progress_id: "9f2a9176bfa74f29469f53ce9a651bbe"
      image: fanren.jpg
      source: https://book.douban.com/series/7968
      description: >-
