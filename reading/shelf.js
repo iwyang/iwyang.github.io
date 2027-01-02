@@ -1,28 +1,92 @@
 const shelf=document.querySelector('.reading-shelf, .reading-book-page');
 const groups=[...shelf.querySelectorAll('.reading-group')];
-const cards=[...shelf.querySelectorAll('.reading-card')];
-const empty=shelf.querySelector('.reading-empty');
-function filter(items, matches){
-  for(const item of items)item.hidden=!matches(item);
-  empty.hidden=items.some(item=>!item.hidden);
-}
-const buttons=[...shelf.querySelectorAll('.reading-state-tabs button')];
-const search=shelf.querySelector('input[type=search]');
-let status='全部';
-function updateFilter(){
-  const query=search.value.trim().toLowerCase();
-  filter(cards,card=>(status==='全部'||card.dataset.status===status)&&
-    card.dataset.search.toLowerCase().includes(query));
-}
-for(const button of buttons)button.addEventListener('click',()=>{
-  for(const item of buttons){
-    item.setAttribute('aria-pressed',String(item===button));
-    item.classList.toggle('active',item===button);
+if(shelf.matches('.reading-shelf')){
+  const cards=[...shelf.querySelectorAll('.reading-card')];
+  const buttons=[...shelf.querySelectorAll('.reading-state-tabs button')];
+  const search=shelf.querySelector('input[type=search]');
+  const empty=shelf.querySelector('.reading-empty');
+  const pagination=shelf.querySelector('.reading-pagination');
+  const nav=pagination.querySelector('nav');
+  const [previousIcon,dotsIcon,nextIcon]=pagination.querySelector('template').content.children;
+  const pageSize=10;
+  let status='全部';
+  let currentPage=1;
+
+  function pageLink(number,label,icon,disabled=false){
+    const link=document.createElement('a');
+    link.className='page-link';
+    link.setAttribute('aria-label',label);
+    link.append(icon ? icon.cloneNode(true) : String(number));
+    if(disabled){
+      link.classList.add('disabled');
+      link.setAttribute('aria-disabled','true');
+    }else if(number===currentPage){
+      link.classList.add('current');
+      link.setAttribute('aria-current','page');
+    }else{
+      link.href='#';
+      link.dataset.page=number;
+    }
+    return link;
   }
-  status=button.dataset.filter;
+
+  function renderPagination(total){
+    pagination.hidden=total<=1;
+    nav.replaceChildren();
+    if(total<=1)return;
+    nav.append(pageLink(currentPage-1,'上一页',previousIcon,currentPage===1));
+    let previous=0;
+    const numbers=[...new Set([1,currentPage-1,currentPage,currentPage+1,total])]
+      .filter(number=>number>=1&&number<=total).sort((a,b)=>a-b);
+    for(const number of numbers){
+      if(number-previous>1){
+        const dots=document.createElement('span');
+        dots.className='page-link pagination-link';
+        dots.setAttribute('aria-hidden','true');
+        dots.append(dotsIcon.cloneNode(true));
+        nav.append(dots);
+      }
+      nav.append(pageLink(number,'第 '+number+' 页'));
+      previous=number;
+    }
+    nav.append(pageLink(currentPage+1,'下一页',nextIcon,currentPage===total));
+  }
+
+  function updateFilter(){
+    const query=search.value.trim().toLowerCase();
+    const matches=cards.filter(card=>(status==='全部'||card.dataset.status===status)&&
+      card.dataset.search.toLowerCase().includes(query));
+    const offset=(currentPage-1)*pageSize;
+    const visible=new Set(matches.slice(offset,offset+pageSize));
+    for(const card of cards)card.hidden=!visible.has(card);
+    empty.hidden=matches.length>0;
+    renderPagination(Math.ceil(matches.length/pageSize));
+  }
+
+  function resetPage(){
+    currentPage=1;
+    updateFilter();
+  }
+
+  for(const button of buttons)button.addEventListener('click',()=>{
+    for(const item of buttons){
+      item.setAttribute('aria-pressed',String(item===button));
+      item.classList.toggle('active',item===button);
+    }
+    status=button.dataset.filter;
+    resetPage();
+  });
+  search.addEventListener('input',resetPage);
+  nav.addEventListener('click',event=>{
+    const link=event.target.closest('[data-page]');
+    if(!link)return;
+    event.preventDefault();
+    currentPage=Number(link.dataset.page);
+    updateFilter();
+    shelf.scrollIntoView({block:'start'});
+  });
   updateFilter();
-});
-search?.addEventListener('input',updateFilter);
+}
 if(groups.length){
   updateShuoshuoTimes(shelf);
   function prepareBook(){
