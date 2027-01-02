@@ -58,7 +58,8 @@
 
         <script defer src="{{ "js/shuoshuo-expand.js" | relURL }}"></script>
         {{ if $hasBookView }}
-            <script defer src="{{ "reading/shelf.js" | relURL }}"></script>
+            {{ $shelfJS := readFile "static/reading/shelf.js" | sha256 }}
+            <script defer src="{{ "reading/shelf.js" | relURL }}?v={{ substr $shelfJS 0 12 }}"></script>
         {{ end }}
         <script>
             document.addEventListener('DOMContentLoaded', () => {
